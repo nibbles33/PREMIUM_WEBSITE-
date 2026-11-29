@@ -1,0 +1,266 @@
+.page {
+  background: #f3f0e8;
+  color: #202728;
+}
+
+.stage {
+  display: grid;
+  min-height: calc(100dvh - 7.4rem);
+}
+
+.photo {
+  position: relative;
+  min-height: 16.5rem;
+  height: 34vh;
+  overflow: hidden;
+  background: #15191a;
+}
+
+.scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(12, 14, 15, 0.15) 0%,
+    rgba(12, 14, 15, 0.05) 40%,
+    rgba(12, 14, 15, 0.78) 100%
+  );
+  pointer-events: none;
+}
+
+.copy {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1;
+  padding: 1.15rem 1.15rem 1.2rem;
+  color: #fff;
+}
+
+.kicker,
+.instrumentKicker {
+  margin: 0;
+  color: #e4c558;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.instrumentKicker {
+  color: #b8940f;
+}
+
+.display {
+  margin: 0.4rem 0 0;
+  max-width: 12ch;
+  font-size: clamp(2.15rem, 8vw, 2.8rem);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 0.94;
+}
+
+.lede {
+  margin: 0.65rem 0 0;
+  max-width: 28rem;
+  color: rgba(250, 250, 248, 0.86);
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.instrument {
+  display: grid;
+  align-content: start;
+  gap: 1rem;
+  background: #f3f0e8;
+  padding: 1rem 1rem 1.5rem;
+  border-top: 2px solid #d0ad26;
+}
+
+.instrumentHead {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.instrumentMeta {
+  margin: 0;
+  color: #726f66;
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+.switcher {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.line {
+  display: grid;
+  grid-template-columns: 2.2rem minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  min-height: 3.35rem;
+  border: 0;
+  border-bottom: 1px solid rgba(32, 39, 40, 0.12);
+  background: transparent;
+  padding: 0.55rem 0.15rem 0.7rem;
+  color: #202728;
+  text-align: left;
+  cursor: pointer;
+}
+
+.index {
+  padding-top: 0.15rem;
+  color: #b8940f;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+
+.lineBody {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.lineName {
+  font-size: 1.2rem;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+
+.lineHint {
+  color: #726f66;
+  font-size: 0.8125rem;
+  line-height: 1.35;
+}
+
+.lineOn,
+.lineHot {
+  box-shadow: inset 2px 0 0 #d0ad26;
+  padding-left: 0.55rem;
+}
+
+.lineOn .lineName {
+  font-weight: 600;
+}
+
+@media (max-width: 979px) {
+  .lineHint {
+    display: none;
+  }
+
+  .line {
+    align-items: center;
+    min-height: 3rem;
+    padding-top: 0.4rem;
+    padding-bottom: 0.4rem;
+  }
+
+  :global(body:has(.pib-consent-banner)) .photo {
+    height: 8rem;
+    min-height: 0;
+  }
+}
+
+.committed .lineHint {
+  display: none;
+}
+
+.committed .line {
+  min-height: 2.75rem;
+  padding-top: 0.35rem;
+  padding-bottom: 0.35rem;
+}
+
+.committed .switcher {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.committed .line {
+  width: auto;
+  grid-template-columns: auto auto;
+  align-items: center;
+  border: 1px solid rgba(32, 39, 40, 0.14);
+  border-radius: 999px;
+  padding: 0.35rem 0.8rem 0.35rem 0.65rem;
+  box-shadow: none;
+}
+
+.committed .lineOn {
+  border-color: #d0ad26;
+  background: rgba(208, 173, 38, 0.14);
+}
+
+@media (min-width: 980px) {
+  .stage {
+    grid-template-columns: minmax(0, 1.18fr) minmax(22rem, 0.82fr);
+    min-height: calc(100dvh - 6.9rem);
+  }
+
+  .photo {
+    height: auto;
+    min-height: calc(100dvh - 6.9rem);
+  }
+
+  .scrim {
+    background: linear-gradient(
+      180deg,
+      rgba(12, 14, 15, 0.12) 0%,
+      rgba(12, 14, 15, 0) 42%,
+      rgba(12, 14, 15, 0.72) 100%
+    );
+  }
+
+  .copy {
+    padding: 2.75rem;
+  }
+
+  .display {
+    font-size: clamp(3.8rem, 4.8vw, 5.4rem);
+  }
+
+  .lede {
+    font-size: 1.05rem;
+  }
+
+  .instrument {
+    max-height: calc(100dvh - 6.9rem);
+    overflow: auto;
+    gap: 1.15rem;
+    border-top: 0;
+    border-left: 1px solid rgba(208, 173, 38, 0.55);
+    padding: 1.6rem 1.7rem 1.8rem;
+  }
+
+  .line {
+    min-height: 4.4rem;
+    padding-top: 0.7rem;
+    padding-bottom: 0.75rem;
+  }
+
+  .lineName {
+    font-size: 1.45rem;
+  }
+
+  .committed .switcher {
+    display: flex;
+  }
+
+  .committed .line {
+    min-height: 2.7rem;
+  }
+
+  .committed .lineName {
+    font-size: 0.95rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo,
+  .line {
+    transition: none;
+  }
+}
