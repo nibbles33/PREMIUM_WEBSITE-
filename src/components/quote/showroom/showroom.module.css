@@ -1,0 +1,306 @@
+.page {
+  background: #121416;
+  color: #fafaf8;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.4rem;
+  padding: 0.4rem;
+  background: #121416;
+}
+
+.panel {
+  position: relative;
+  display: block;
+  min-height: 9.5rem;
+  overflow: hidden;
+  border: 0;
+  padding: 0;
+  color: #fff;
+  text-align: left;
+  background: #1a1d1e;
+  cursor: pointer;
+}
+
+.feature {
+  grid-column: 1 / -1;
+  min-height: 58vw;
+}
+
+.home,
+.business,
+.fleet,
+.farm {
+  min-height: 42vw;
+}
+
+.panelPhoto {
+  object-fit: cover;
+  object-position: var(--pos-m, 50% 40%);
+  transform: scale(1.02);
+  transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.panel:hover .panelPhoto,
+.panel:focus-visible .panelPhoto {
+  transform: scale(1.06);
+}
+
+.panelShade,
+.campaignShade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(12, 14, 15, 0.05) 20%,
+    rgba(12, 14, 15, 0.2) 48%,
+    rgba(12, 14, 15, 0.82) 100%
+  );
+}
+
+.panelCopy {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1;
+  padding: 1rem 0.9rem 0.85rem;
+}
+
+.panelCopy::after {
+  content: "";
+  display: block;
+  width: 2.25rem;
+  height: 2px;
+  margin-top: 0.7rem;
+  background: #d0ad26;
+  transition: width 420ms ease;
+}
+
+.panel:hover .panelCopy::after,
+.panel:focus-visible .panelCopy::after {
+  width: 4.75rem;
+}
+
+.kicker {
+  display: block;
+  color: #e4c558;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.panelTitle {
+  margin: 0.35rem 0 0;
+  max-width: 14ch;
+  color: #fff;
+  font-size: clamp(1.35rem, 4.6vw, 2rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+}
+
+.feature .panelTitle {
+  font-size: clamp(2.2rem, 8vw, 3.1rem);
+}
+
+.galleryNote {
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.85rem 1rem 1.1rem;
+  color: rgba(250, 250, 248, 0.78);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+
+.galleryNote p {
+  margin: 0;
+}
+
+.galleryNote a {
+  color: #fff;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: rgba(208, 173, 38, 0.7);
+  text-underline-offset: 0.18em;
+}
+
+.campaign {
+  display: grid;
+  background: #fafaf8;
+  color: #202728;
+}
+
+.campaignPhoto {
+  position: relative;
+  min-height: 38vh;
+  background: #121416;
+}
+
+.campaignCopy {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1;
+  padding: 1.25rem 1.15rem 1.35rem;
+  color: #fff;
+}
+
+.campaignTitle {
+  margin: 0.4rem 0 0;
+  max-width: 12ch;
+  font-size: clamp(2.2rem, 8vw, 3.4rem);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 0.94;
+}
+
+.campaignLede {
+  margin: 0.75rem 0 0;
+  max-width: 34rem;
+  color: rgba(250, 250, 248, 0.86);
+  font-size: 0.98rem;
+  line-height: 1.45;
+}
+
+.sheet {
+  display: grid;
+  align-content: start;
+  gap: 1.35rem;
+  padding: 1.1rem 1.15rem 2rem;
+}
+
+.back {
+  justify-self: start;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  color: #202728;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.back::before {
+  content: "";
+  display: inline-block;
+  width: 1.5rem;
+  height: 2px;
+  margin-right: 0.65rem;
+  vertical-align: middle;
+  background: #d0ad26;
+}
+
+@media (min-width: 960px) {
+  .gallery {
+    height: calc(100dvh - 7.15rem - 3.4rem);
+    min-height: 34rem;
+    grid-template-columns: 1.45fr 1fr;
+    grid-template-rows: 1.15fr 0.95fr 0.72fr;
+    gap: 0.5rem;
+    padding: 0.5rem;
+  }
+
+  .feature {
+    grid-column: 1;
+    grid-row: 1 / 3;
+    min-height: 0;
+  }
+
+  .home {
+    grid-column: 2;
+    grid-row: 1;
+    min-height: 0;
+  }
+
+  .business {
+    grid-column: 2;
+    grid-row: 2;
+    min-height: 0;
+  }
+
+  .fleet {
+    grid-column: 1;
+    grid-row: 3;
+    min-height: 0;
+  }
+
+  .farm {
+    grid-column: 2;
+    grid-row: 3;
+    min-height: 0;
+  }
+
+  .panelPhoto {
+    object-position: var(--pos-d, 50% 50%);
+  }
+
+  .feature .panelTitle {
+    font-size: clamp(3.4rem, 4.6vw, 5.1rem);
+  }
+
+  .panelTitle {
+    font-size: clamp(1.7rem, 2vw, 2.15rem);
+  }
+
+  .panelCopy {
+    padding: 1.4rem 1.35rem 1.2rem;
+  }
+
+  .galleryNote {
+    display: flex;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 0.75rem 1.15rem 0.95rem;
+  }
+
+  .campaign {
+    grid-template-columns: minmax(0, 1.08fr) minmax(22rem, 0.92fr);
+    min-height: calc(100dvh - 7.15rem);
+  }
+
+  .campaignPhoto {
+    min-height: calc(100dvh - 7.15rem);
+  }
+
+  .campaignCopy {
+    padding: 2.5rem;
+  }
+
+  .campaignTitle {
+    font-size: clamp(3.6rem, 4.4vw, 5rem);
+  }
+
+  .sheet {
+    max-height: calc(100dvh - 7.15rem);
+    overflow: auto;
+    padding: 1.6rem 1.75rem 2.25rem;
+  }
+}
+
+@media (max-width: 959px) {
+  :global(body:has(.pib-consent-banner)) .feature {
+    min-height: 11.25rem;
+  }
+
+  :global(body:has(.pib-consent-banner)) .home,
+  :global(body:has(.pib-consent-banner)) .business,
+  :global(body:has(.pib-consent-banner)) .fleet,
+  :global(body:has(.pib-consent-banner)) .farm {
+    min-height: 6.4rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panelPhoto,
+  .panelCopy::after {
+    transition: none;
+    transform: none;
+  }
+}
