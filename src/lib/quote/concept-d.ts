@@ -141,8 +141,8 @@ export const FAST_LANE_WINDOWS = [
  * Copy switch only. Defaults to the demonstration wording.
  * Turning this off does not enable uploads, submissions, CRM records, or email.
  * Fast Lane never calls the quote API in either state.
- * "We've received your request." is not in this table. That sentence is reserved
- * for QuoteConfirmation after a verified backend success.
+ * The confirmation heading stays "Thanks, {firstName}. We've received your request."
+ * Preview mode adds the "Preview — not submitted" label and does not send anything.
  */
 export const QUOTE_PREVIEW_MODE = true;
 

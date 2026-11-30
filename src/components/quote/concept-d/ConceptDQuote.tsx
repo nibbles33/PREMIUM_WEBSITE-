@@ -35,7 +35,24 @@ function scrollQuoteToTop() {
   });
 }
 
+function armScriptFocusEscape() {
+  const host = window as Window & { __pibScriptFocus?: boolean };
+  if (host.__pibScriptFocus) return;
+  host.__pibScriptFocus = true;
+  window.addEventListener(
+    "keydown",
+    (event) => {
+      if (event.key !== "Tab") return;
+      document.querySelectorAll<HTMLElement>("[data-script-focus]").forEach((el) => {
+        delete el.dataset.scriptFocus;
+      });
+    },
+    true,
+  );
+}
+
 function focusHeadingQuietly(heading: HTMLElement) {
+  armScriptFocusEscape();
   heading.dataset.scriptFocus = "true";
   heading.focus({ preventScroll: true, focusVisible: false } as FocusOptions);
 }

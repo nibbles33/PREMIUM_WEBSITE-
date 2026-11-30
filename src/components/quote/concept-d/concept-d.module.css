@@ -7,7 +7,7 @@
 /* Script focus moves to the heading for screen readers. The gold ring stays for keyboard focus. */
 .stage h1[data-script-focus]:focus,
 .stage h1[data-script-focus]:focus-visible {
-  outline: none;
+  outline: none !important;
 }
 
 .opening {
@@ -1072,6 +1072,15 @@ label.field {
 }
 
 @media (max-width: 799px) {
+  .switcher {
+    flex-wrap: wrap;
+  }
+
+  .formTop {
+    flex-wrap: wrap;
+    align-items: baseline;
+  }
+
   .opening {
     min-height: calc(100dvh - var(--header));
   }
@@ -1112,6 +1121,7 @@ label.field {
   :global(body:has(.pib-consent-banner)) .opening {
     height: calc(100dvh - var(--header) - 17.8rem);
     min-height: 0;
+    margin-bottom: 18rem;
     padding-bottom: 0;
   }
 
@@ -1154,6 +1164,15 @@ label.field {
     top: 4.5rem;
   }
 
+  .fastGrid:not(.fastEntry) .fastPhoto {
+    min-height: 21.5rem;
+  }
+
+  .fastGrid:not(.fastEntry) .visualCopy {
+    top: 1.2rem;
+    bottom: auto;
+  }
+
   .fastEntry .submitBar {
     position: static;
     margin-top: 0.8rem;
@@ -1163,6 +1182,47 @@ label.field {
 
   :global(body:has(.pib-consent-banner)) .showroom {
     padding-bottom: 18rem;
+  }
+
+  :global(body:has(.pib-consent-banner)) .panelBtn {
+    min-height: 12rem;
+  }
+
+  :global(body:has(.pib-consent-banner)) .visual {
+    height: 9.25rem;
+    min-height: 0;
+    max-height: 9.25rem;
+  }
+
+  :global(body:has(.pib-consent-banner)) .visual .lede {
+    display: none;
+  }
+
+  :global(body:has(.pib-consent-banner)) .visual p.display {
+    font-size: 1.85rem;
+  }
+
+  :global(body:has(.pib-consent-banner)) .fastEntry .fastPhoto {
+    height: 11.25rem;
+    min-height: 0;
+    max-height: 11.25rem;
+  }
+
+  :global(body:has(.pib-consent-banner)) .fastEntry .fastPhoto .visualCopy {
+    top: auto;
+    bottom: 0.55rem;
+  }
+
+  :global(body:has(.pib-consent-banner)) .fastEntry .lede {
+    display: none;
+  }
+
+  :global(body:has(.pib-consent-banner)) .fastEntry .previewNote {
+    margin-top: 0.2rem;
+    overflow: hidden;
+    font-size: 0.78rem;
+    white-space: nowrap;
+    text-overflow: ellipsis;
   }
 
   :global(body:has(.pib-consent-banner)) .fastForm,
