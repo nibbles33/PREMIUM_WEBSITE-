@@ -104,3 +104,18 @@ export function validateLeadPayload(body: unknown): ValidationResult {
 export function isHoneypotTriggered(website: unknown): boolean {
   return typeof website === "string" && website.trim().length > 0;
 }
+
+const REQUEST_ID_RE =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+
+/**
+ * Client attempt id. Missing or malformed values are treated as absent so a
+ * submission without one still saves exactly as it does today.
+ */
+export function readRequestId(body: unknown): string | null {
+  if (!body || typeof body !== "object" || !("requestId" in body)) return null;
+  const value = (body as { requestId?: unknown }).requestId;
+  if (typeof value !== "string") return null;
+  const trimmed = value.trim();
+  return REQUEST_ID_RE.test(trimmed) ? trimmed : null;
+}

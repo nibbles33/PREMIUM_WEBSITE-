@@ -15,6 +15,8 @@ function getSql(): NeonQueryFunction<false, false> {
 }
 
 export async function ensureQuoteSchema(): Promise<void> {
+  // request_id is intentionally absent. Add it only with
+  // scripts/migrations/2026-11-30-quote-leads-request-id.sql.
   if (!schemaReady) {
     schemaReady = (async () => {
       const sql = getSql();
@@ -52,18 +54,75 @@ export async function ensureQuoteSchema(): Promise<void> {
 
 export type SaveLeadResult = {
   id: string;
+  duplicate: boolean;
+  emailSent: boolean;
 };
+
+export type SaveLeadInput = NormalizedLead & {
+  requestId?: string | null;
+};
+
+function asEmailSent(value: unknown): boolean {
+  return value === true;
+}
 
 /**
  * Isolated persistence entrypoint — safe to extend later (CRM push, etc.)
  * without touching the quote engine or UI.
  */
-export async function saveLead(data: NormalizedLead): Promise<SaveLeadResult> {
+export async function findLeadByRequestId(
+  requestId: string,
+): Promise<SaveLeadResult | null> {
+  const sql = getSql();
+  const existing = await sql`
+    SELECT id, email_sent
+    FROM quote_leads
+    WHERE request_id = ${requestId}
+    LIMIT 1
+  `;
+  const row = existing[0];
+  if (!row) return null;
+  return {
+    id: String(row.id),
+    duplicate: true,
+    emailSent: asEmailSent(row.email_sent),
+  };
+}
+
+export async function saveLead(data: SaveLeadInput): Promise<SaveLeadResult> {
   await ensureQuoteSchema();
   const sql = getSql();
-  const id = randomUUID();
+  const requestId = data.requestId?.trim() || null;
 
-  await sql`
+  if (!requestId) {
+    const id = randomUUID();
+    await sql`
+      INSERT INTO quote_leads (
+        id,
+        category,
+        answers,
+        name,
+        phone,
+        email,
+        preferred_contact_method,
+        email_sent
+      )
+      VALUES (
+        ${id},
+        ${data.category},
+        ${JSON.stringify(data.answers)},
+        ${data.name},
+        ${data.phone},
+        ${data.email},
+        ${data.preferredContactMethod},
+        FALSE
+      )
+    `;
+    return { id, duplicate: false, emailSent: false };
+  }
+
+  const id = randomUUID();
+  const inserted = await sql`
     INSERT INTO quote_leads (
       id,
       category,
@@ -72,7 +131,8 @@ export async function saveLead(data: NormalizedLead): Promise<SaveLeadResult> {
       phone,
       email,
       preferred_contact_method,
-      email_sent
+      email_sent,
+      request_id
     )
     VALUES (
       ${id},
@@ -82,11 +142,22 @@ export async function saveLead(data: NormalizedLead): Promise<SaveLeadResult> {
       ${data.phone},
       ${data.email},
       ${data.preferredContactMethod},
-      FALSE
+      FALSE,
+      ${requestId}
     )
+    ON CONFLICT (request_id) DO NOTHING
+    RETURNING id
   `;
 
-  return { id };
+  if (inserted.length > 0) {
+    return { id, duplicate: false, emailSent: false };
+  }
+
+  const existing = await findLeadByRequestId(requestId);
+  if (!existing) {
+    throw new Error("Quote lead insert conflicted without an existing request_id.");
+  }
+  return existing;
 }
 
 export async function markLeadEmailSent(id: string): Promise<void> {

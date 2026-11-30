@@ -20,11 +20,15 @@ import {
   QUOTE_HELP_PHONE_DISPLAY,
   submissionKeepsAnswers,
 } from "../src/lib/quote/submit";
+import { completeQuoteSubmission } from "../src/lib/quote/submitLead";
 import type { QuoteAnswers, QuoteCategory, QuoteUrlParams } from "../src/lib/quote/types";
+import type { NormalizedLead } from "../src/lib/quote/validate";
 import {
   isHoneypotTriggered,
+  readRequestId,
   validateLeadPayload,
 } from "../src/lib/quote/validate";
+import { assertMigrationTarget } from "./quote-request-id-migration";
 
 function testBusinessPrefill() {
   const steps = getCategorySteps("business");
@@ -470,6 +474,127 @@ function testProductPageQuoteLinks() {
   console.log(`✓ ${found.length} /get-a-quote/ links resolve; specialist pages stay off the form`);
 }
 
+function testRequestIdIdempotency() {
+  assert.equal(readRequestId({}), null);
+  assert.equal(readRequestId({ requestId: "not-a-uuid" }), null);
+  const requestA = "11111111-1111-4111-8111-111111111111";
+  const requestB = "22222222-2222-4222-8222-222222222222";
+  assert.equal(readRequestId({ requestId: requestA }), requestA);
+
+  const rows: {
+    id: string;
+    requestId: string | null;
+    emailSent: boolean;
+    phone: string;
+    email: string;
+  }[] = [];
+  let notifications = 0;
+  let crmPushes = 0;
+  const lead = {
+    category: "auto" as const,
+    answers: {
+      name: "Test User",
+      phone: "519-555-0100",
+      email: "test@example.com",
+      preferredContactMethod: "phone",
+    },
+    name: "Test User",
+    phone: "519-555-0100",
+    email: "test@example.com",
+    preferredContactMethod: "phone",
+  };
+  const store = {
+    async findByRequestId(requestId: string) {
+      const row = rows.find((item) => item.requestId === requestId);
+      return row
+        ? { id: row.id, duplicate: true, emailSent: row.emailSent }
+        : null;
+    },
+    async save(data: NormalizedLead & { requestId: string | null }) {
+      if (data.requestId) {
+        const row = rows.find((item) => item.requestId === data.requestId);
+        if (row) return { id: row.id, duplicate: true, emailSent: row.emailSent };
+      }
+      const id = `row-${rows.length + 1}`;
+      rows.push({
+        id,
+        requestId: data.requestId,
+        emailSent: false,
+        phone: data.phone,
+        email: data.email,
+      });
+      return { id, duplicate: false, emailSent: false };
+    },
+    async markEmailSent(id: string) {
+      const row = rows.find((item) => item.id === id);
+      if (row) row.emailSent = true;
+    },
+    async rateLimit() {
+      return { allowed: true as const };
+    },
+  };
+  const delivery = {
+    async notify() {
+      notifications += 1;
+      return true;
+    },
+    async pushCrm() {
+      crmPushes += 1;
+    },
+  };
+
+  return (async () => {
+    const first = await completeQuoteSubmission(
+      { lead, requestId: requestA, ip: "203.0.113.8" },
+      store,
+      delivery,
+    );
+    const repeat = await completeQuoteSubmission(
+      { lead, requestId: requestA, ip: "203.0.113.8" },
+      store,
+      delivery,
+    );
+    assert.equal(first.body.ok, true);
+    assert.equal(repeat.body.ok, true);
+    if (first.body.ok && repeat.body.ok) assert.equal(repeat.body.id, first.body.id);
+    assert.equal(rows.length, 1);
+    assert.equal(notifications, 1);
+    assert.equal(crmPushes, 1);
+
+    const second = await completeQuoteSubmission(
+      { lead, requestId: requestB, ip: "203.0.113.8" },
+      store,
+      delivery,
+    );
+    assert.equal(second.body.ok, true);
+    if (first.body.ok && second.body.ok) assert.notEqual(second.body.id, first.body.id);
+    assert.equal(rows.length, 2);
+    assert.equal(notifications, 2);
+    assert.equal(crmPushes, 2);
+
+    await completeQuoteSubmission(
+      { lead, requestId: null, ip: "203.0.113.8" },
+      store,
+      delivery,
+    );
+    await completeQuoteSubmission(
+      { lead, requestId: null, ip: "203.0.113.8" },
+      store,
+      delivery,
+    );
+    assert.equal(rows.length, 4);
+    assert.equal(rows.filter((row) => row.requestId === null).length, 2);
+    assert.equal(notifications, 4);
+    assert.equal(crmPushes, 4);
+    assert.throws(() =>
+      assertMigrationTarget(
+        "postgresql://user:secret@ep-example.old-forest-05095473.neon.tech/neondb",
+      ),
+    );
+    console.log("✓ same request id notifies once; a new id and a missing id each save a lead");
+  })();
+}
+
 async function main() {
   testBusinessPrefill();
   testAutoMotorcycleSkip();
@@ -482,6 +607,7 @@ async function main() {
   testProductPageQuoteLinks();
   await testHappyPaths();
   await testFailuresKeepAnswers();
+  await testRequestIdIdempotency();
   console.log("\nAll quote engine smoke tests passed.");
 }
 
