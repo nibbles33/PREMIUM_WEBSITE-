@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Header from "@/components/Header";
-import SignatureQuote from "@/components/quote/signature/SignatureQuote";
+import ConceptDQuote from "@/components/quote/concept-d/ConceptDQuote";
 import { parseQuoteSearchParams } from "@/lib/quote/showcase";
 import { buildPageMetadata } from "@/lib/seo";
 
@@ -17,16 +17,23 @@ type GetAQuotePageProps = {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 };
 
+function firstParam(value: string | string[] | undefined): string | null {
+  if (Array.isArray(value)) return value[0] ?? null;
+  return value ?? null;
+}
+
 export default async function GetAQuotePage({
   searchParams,
 }: GetAQuotePageProps) {
-  const seed = parseQuoteSearchParams(await searchParams);
+  const params = await searchParams;
+  const seed = parseQuoteSearchParams(params);
+  const view = firstParam(params.view);
 
   return (
     <>
       <Header />
       <main className="flex flex-1 flex-col">
-        <SignatureQuote seed={seed} />
+        <ConceptDQuote seed={seed} view={view} />
       </main>
     </>
   );
