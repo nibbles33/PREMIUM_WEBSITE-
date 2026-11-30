@@ -5,7 +5,23 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
+import { POST } from "../src/app/api/quote-submit/route";
+import { fastLaneCopy } from "../src/lib/quote/concept-d";
 import { getCategorySteps } from "../src/lib/quote/configs";
+import {
+  buildFastLaneAnswers,
+  crmNotesForLead,
+  FAST_LANE_CALL_LABEL,
+  FAST_LANE_NOTE_LEAD,
+  fastLaneLeadCategory,
+  fastLaneLiveEnabled,
+  fastLanePosts,
+  resolveFastLaneMode,
+} from "../src/lib/quote/fastLane";
+import {
+  quoteNotificationSubject,
+  quoteReplyTo,
+} from "../src/lib/quote/notify";
 import {
   answersForLead,
   firstUnansweredIndex,
@@ -486,7 +502,7 @@ function testRequestIdIdempotency() {
     requestId: string | null;
     emailSent: boolean;
     phone: string;
-    email: string;
+    email: string | null;
   }[] = [];
   let notifications = 0;
   let crmPushes = 0;
@@ -741,6 +757,348 @@ function testMissingRequestIdColumnStillSavesOnce() {
   })();
 }
 
+function notNullViolation(): Error {
+  const err = new Error("null value in column \"email\" of relation \"quote_leads\" violates not-null constraint");
+  return Object.assign(err, { code: "23502" });
+}
+
+function testFastLaneCallback() {
+  const fastLaneSource = fs.readFileSync(
+    path.join(process.cwd(), "src/components/quote/concept-d/FastLane.tsx"),
+    "utf8",
+  );
+  assert.equal(fastLaneSource.includes("Choose files"), false);
+  assert.equal(fastLaneSource.includes('type="file"'), false);
+  assert.equal(fastLaneSource.includes("QUOTE_PREVIEW_MODE"), false);
+  assert.equal(fastLaneSource.includes(FAST_LANE_CALL_LABEL), false);
+  assert.ok(fastLaneSource.includes("FAST_LANE_CALL_LABEL"));
+  const requestButton = fastLaneSource.indexOf("Request my insurance review");
+  const markets = fastLaneSource.indexOf("Markets we work with");
+  assert.ok(requestButton > 0 && markets > requestButton);
+
+  assert.equal(
+    resolveFastLaneMode({ vercelEnv: "production", fastLaneLive: "true" }),
+    "live",
+  );
+  assert.equal(fastLanePosts("live"), true);
+  assert.equal(fastLaneCopy("live").confirmBadge, null);
+
+  assert.equal(
+    resolveFastLaneMode({ vercelEnv: "production", fastLaneLive: undefined }),
+    "unavailable",
+  );
+  assert.equal(
+    resolveFastLaneMode({ vercelEnv: "production", fastLaneLive: "TRUE" }),
+    "unavailable",
+  );
+  assert.equal(fastLanePosts("unavailable"), false);
+  assert.equal(fastLaneCopy("unavailable").confirmBadge, null);
+  assert.equal(
+    FAST_LANE_CALL_LABEL,
+    "Please call us at 226-782-6000 for a review",
+  );
+
+  assert.equal(
+    resolveFastLaneMode({ vercelEnv: "preview", fastLaneLive: "true" }),
+    "preview",
+  );
+  assert.equal(
+    resolveFastLaneMode({ vercelEnv: "preview", fastLaneLive: undefined }),
+    "preview",
+  );
+  assert.equal(
+    resolveFastLaneMode({ vercelEnv: "development", fastLaneLive: "true" }),
+    "preview",
+  );
+  assert.equal(
+    resolveFastLaneMode({ vercelEnv: undefined, fastLaneLive: "true" }),
+    "preview",
+  );
+  assert.equal(fastLanePosts("preview"), false);
+  assert.equal(fastLaneCopy("preview").confirmBadge, "Preview — not submitted");
+
+  const guided = validateLeadPayload({
+    category: "auto",
+    name: "Test User",
+    phone: "519-555-0100",
+    preferredContactMethod: "email",
+    answers: { entry: "fast-lane" },
+  });
+  assert.equal(guided.ok, false);
+  if (!guided.ok) assert.ok(guided.fieldErrors.email);
+
+  const reviewWithoutFlag = validateLeadPayload({
+    category: "review",
+    name: "Test User",
+    phone: "519-555-0100",
+    email: "test@example.com",
+    preferredContactMethod: "email",
+    answers: {},
+  });
+  assert.equal(reviewWithoutFlag.ok, false);
+
+  const phoneOnly = validateLeadPayload({
+    entry: "fast-lane",
+    category: "review",
+    name: "Test User",
+    phone: "519-555-0100",
+    preferredContactMethod: "phone",
+    answers: buildFastLaneAnswers({
+      name: "Test User",
+      phone: "519-555-0100",
+      email: "not-used@example.com",
+      preference: "phone",
+      lineLabel: "Not sure",
+      renewalTimeframe: "Not sure",
+    }),
+  });
+  assert.equal(phoneOnly.ok, true);
+  if (phoneOnly.ok) {
+    assert.equal(phoneOnly.data.email, null);
+    assert.equal(phoneOnly.data.answers.entry, "fast-lane");
+    assert.equal(phoneOnly.data.answers.email, undefined);
+    assert.equal(phoneOnly.data.category, "review");
+  }
+
+  const emailChoice = validateLeadPayload({
+    entry: "fast-lane",
+    category: "auto",
+    name: "Jane Smith",
+    phone: "519-555-0100",
+    preferredContactMethod: "email",
+    answers: buildFastLaneAnswers({
+      name: "Jane Smith",
+      phone: "519-555-0100",
+      email: "",
+      preference: "email",
+      lineLabel: "Auto",
+      renewalTimeframe: "Within 30 days",
+    }),
+  });
+  assert.equal(emailChoice.ok, false);
+  if (!emailChoice.ok) assert.ok(emailChoice.fieldErrors.email);
+
+  const badOptionalEmail = validateLeadPayload({
+    entry: "fast-lane",
+    category: "review",
+    name: "Test User",
+    phone: "519-555-0100",
+    email: "not-an-email",
+    preferredContactMethod: "phone",
+    answers: { line: "Not sure", renewalTimeframe: "Not sure" },
+  });
+  assert.equal(badOptionalEmail.ok, false);
+
+  assert.equal(fastLaneLeadCategory("unsure"), "review");
+  assert.equal(fastLaneLeadCategory("multiple"), "review");
+  assert.equal(fastLaneLeadCategory("commercialAuto"), "commercialAuto");
+
+  const reviewLead = {
+    category: "review" as const,
+    answers: buildFastLaneAnswers({
+      name: "Jane Smith",
+      phone: "519-555-0100",
+      email: "",
+      preference: "phone",
+      lineLabel: "Multiple policies",
+      renewalTimeframe: "Not sure",
+    }),
+    name: "Jane Smith",
+    phone: "519-555-0100",
+    email: null,
+    preferredContactMethod: "phone",
+  };
+  assert.equal(
+    quoteNotificationSubject(reviewLead),
+    "New Fast Lane callback request — Jane Smith",
+  );
+  assert.equal(quoteReplyTo(reviewLead), undefined);
+  const autoLead = {
+    ...reviewLead,
+    category: "auto" as const,
+    email: "jane@example.com",
+    answers: {
+      ...reviewLead.answers,
+      line: "Auto",
+      email: "jane@example.com",
+    },
+  };
+  assert.equal(
+    quoteNotificationSubject(autoLead),
+    "New Fast Lane callback request — Jane Smith — Auto",
+  );
+  assert.equal(quoteReplyTo(autoLead), "jane@example.com");
+  const guidedLead = {
+    category: "home" as const,
+    answers: {
+      name: "Test User",
+      phone: "519-555-0100",
+      email: "test@example.com",
+      preferredContactMethod: "email",
+    },
+    name: "Test User",
+    phone: "519-555-0100",
+    email: "test@example.com",
+    preferredContactMethod: "email",
+  };
+  assert.equal(
+    quoteNotificationSubject(guidedLead),
+    "New Home quote request — Test User",
+  );
+
+  const note = crmNotesForLead(reviewLead);
+  assert.equal(note.startsWith(FAST_LANE_NOTE_LEAD), true);
+  assert.equal(note.startsWith("{"), false);
+  assert.equal(note.includes("Multiple policies"), true);
+  assert.equal(note.includes("Not sure"), true);
+  assert.equal(note.includes("Phone"), true);
+  assert.equal(crmNotesForLead(guidedLead).startsWith("{"), true);
+
+  console.log("✓ Fast Lane callback rules stay off the guided quote");
+
+  return (async () => {
+    const savedEmails: Array<string | null> = [];
+    let notifications = 0;
+    let crmPushes = 0;
+    const warnings: string[] = [];
+    const originalWarn = console.warn;
+    console.warn = (...args: unknown[]) => {
+      warnings.push(args.map(String).join(" "));
+    };
+    try {
+      const result = await completeQuoteSubmission(
+        {
+          lead: reviewLead,
+          requestId: "44444444-4444-4444-8444-444444444444",
+          ip: "203.0.113.10",
+        },
+        {
+          async findByRequestId() {
+            return null;
+          },
+          async save(data) {
+            if (data.email === null) throw notNullViolation();
+            savedEmails.push(data.email);
+            return { id: "row-blank", duplicate: false, emailSent: false };
+          },
+          async markEmailSent() {},
+          async rateLimit() {
+            return { allowed: true as const };
+          },
+        },
+        {
+          async notify() {
+            notifications += 1;
+            return true;
+          },
+          async pushCrm() {
+            crmPushes += 1;
+          },
+        },
+      );
+      assert.equal(result.status, 200);
+      assert.equal(result.body.ok, true);
+      assert.deepEqual(savedEmails, [""]);
+      assert.equal(notifications, 1);
+      assert.equal(crmPushes, 1);
+      assert.equal(warnings.length, 1);
+      assert.equal(
+        warnings[0],
+        "[quote-submit] quote_leads.email is still NOT NULL (23502). Saving this lead with a blank email.",
+      );
+      assert.equal(warnings[0]?.includes("Jane Smith"), false);
+      assert.equal(warnings[0]?.includes("519"), false);
+      assert.equal(warnings[0]?.includes("@"), false);
+
+      await assert.rejects(
+        completeQuoteSubmission(
+          {
+            lead: guidedLead,
+            requestId: "55555555-5555-4555-8555-555555555555",
+            ip: "203.0.113.11",
+          },
+          {
+            async findByRequestId() {
+              return null;
+            },
+            async save() {
+              throw notNullViolation();
+            },
+            async markEmailSent() {},
+            async rateLimit() {
+              return { allowed: true as const };
+            },
+          },
+          {
+            async notify() {
+              return true;
+            },
+            async pushCrm() {},
+          },
+        ),
+      );
+
+      const previousVercel = process.env.VERCEL_ENV;
+      const previousFlag = process.env.QUOTE_FAST_LANE_LIVE;
+      async function postFastLane() {
+        return POST(
+          new Request("http://localhost/api/quote-submit", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              entry: "fast-lane",
+              category: "review",
+              name: "Test User",
+              phone: "519-555-0100",
+              preferredContactMethod: "phone",
+              answers: reviewLead.answers,
+            }),
+          }),
+        );
+      }
+      async function expectRefused(vercelEnv: string | undefined, flag: string | undefined) {
+        if (vercelEnv === undefined) delete process.env.VERCEL_ENV;
+        else process.env.VERCEL_ENV = vercelEnv;
+        if (flag === undefined) delete process.env.QUOTE_FAST_LANE_LIVE;
+        else process.env.QUOTE_FAST_LANE_LIVE = flag;
+        const refused = await postFastLane();
+        assert.equal(refused.status, 503);
+        const refusedBody = (await refused.json()) as { ok?: boolean };
+        assert.equal(refusedBody.ok, false);
+        assert.equal(fastLaneLiveEnabled(), false);
+      }
+      try {
+        process.env.VERCEL_ENV = "production";
+        process.env.QUOTE_FAST_LANE_LIVE = "true";
+        assert.equal(fastLaneLiveEnabled(), true);
+        assert.equal(resolveFastLaneMode(), "live");
+
+        await expectRefused("production", undefined);
+        await expectRefused("preview", "true");
+        await expectRefused("preview", undefined);
+        assert.equal(
+          warnings.filter((line) =>
+            line.includes("not accepting live callbacks"),
+          ).length,
+          3,
+        );
+        assert.equal(
+          warnings.some((line) => line.includes("Test User") || line.includes("519")),
+          false,
+        );
+      } finally {
+        if (previousVercel === undefined) delete process.env.VERCEL_ENV;
+        else process.env.VERCEL_ENV = previousVercel;
+        if (previousFlag === undefined) delete process.env.QUOTE_FAST_LANE_LIVE;
+        else process.env.QUOTE_FAST_LANE_LIVE = previousFlag;
+      }
+    } finally {
+      console.warn = originalWarn;
+    }
+    console.log("✓ a phone-only Fast Lane saves once, and only production with the flag is live");
+  })();
+}
+
 async function main() {
   testBusinessPrefill();
   testAutoMotorcycleSkip();
@@ -755,6 +1113,7 @@ async function main() {
   await testFailuresKeepAnswers();
   await testRequestIdIdempotency();
   await testMissingRequestIdColumnStillSavesOnce();
+  await testFastLaneCallback();
   console.log("\nAll quote engine smoke tests passed.");
 }
 

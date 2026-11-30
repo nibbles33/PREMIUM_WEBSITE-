@@ -22,6 +22,20 @@ export type QuoteSubmissionResponse = {
     | { ok: false; error: string };
 };
 
+async function saveLeadRecord(
+  store: QuoteLeadStore,
+  lead: NormalizedLead,
+  requestId: string | null,
+): Promise<SaveLeadResult> {
+  try {
+    return await store.save({ ...lead, requestId });
+  } catch (err) {
+    if (lead.email !== null || !isNotNullViolation(err)) throw err;
+    warnEmailNotNullable();
+    return await store.save({ ...lead, email: "", requestId });
+  }
+}
+
 function savedResponse(saved: SaveLeadResult): QuoteSubmissionResponse {
   return {
     status: 200,
@@ -42,11 +56,24 @@ function warnMissingRequestIdColumn() {
   );
 }
 
+/** Postgres not_null_violation. */
+function isNotNullViolation(err: unknown): boolean {
+  if (!err || typeof err !== "object") return false;
+  return (err as { code?: unknown }).code === "23502";
+}
+
+function warnEmailNotNullable() {
+  console.warn(
+    "[quote-submit] quote_leads.email is still NOT NULL (23502). Saving this lead with a blank email.",
+  );
+}
+
 /**
  * Saves one quote. A repeated request id returns the original lead and does
  * not notify or push to the CRM again. A missing request id is a new lead.
  * If request_id is not on the table yet, the legacy insert still saves,
- * emails, and pushes this lead once.
+ * emails, and pushes this lead once. A phone-only Fast Lane lead is inserted
+ * with a null email; if that column is still NOT NULL, one retry stores "".
  */
 export async function completeQuoteSubmission(
   input: { lead: NormalizedLead; requestId: string | null; ip: string },
@@ -91,17 +118,11 @@ export async function completeQuoteSubmission(
 
   let saved: SaveLeadResult;
   try {
-    saved = await store.save({
-      ...input.lead,
-      requestId,
-    });
+    saved = await saveLeadRecord(store, input.lead, requestId);
   } catch (err) {
     if (!requestId || !isUndefinedColumn(err)) throw err;
     warnMissingRequestIdColumn();
-    saved = await store.save({
-      ...input.lead,
-      requestId: null,
-    });
+    saved = await saveLeadRecord(store, input.lead, null);
   }
   if (saved.duplicate) return savedResponse(saved);
 

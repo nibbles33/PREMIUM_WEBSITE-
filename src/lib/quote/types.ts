@@ -5,6 +5,9 @@ export type QuoteCategory =
   | "commercialAuto"
   | "farm";
 
+/** A guided category, or a Fast Lane request that did not pick one line. */
+export type LeadCategory = QuoteCategory | "review";
+
 export type StepType = "select" | "text" | "email" | "tel" | "freetext";
 
 export type SkipIf =
@@ -57,11 +60,11 @@ export type QuoteUrlParams = {
 };
 
 export type LeadPayload = {
-  category: QuoteCategory;
+  category: LeadCategory;
   answers: QuoteAnswers;
   name: string;
   phone: string;
-  email: string;
+  email?: string;
   preferredContactMethod: string;
   /** Honeypot — must be empty for real users */
   website?: string;

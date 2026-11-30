@@ -38,16 +38,6 @@ export default function QuoteProgress({
           style={{ width: `${pct}%` }}
         />
       </div>
-      <div className="mt-3 flex justify-center gap-1.5">
-        {Array.from({ length: safeTotal }).map((_, i) => (
-          <span
-            key={i}
-            className={`h-1.5 w-1.5 rounded-full ${
-              i <= current ? "bg-gold" : "bg-border"
-            }`}
-          />
-        ))}
-      </div>
     </div>
   );
 }

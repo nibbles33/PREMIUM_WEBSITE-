@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
-import { Suspense } from "react";
 import Header from "@/components/Header";
-import QuoteCategoryPickerFallback from "@/components/quote/QuoteCategoryPickerFallback";
-import QuoteFlowClient from "@/components/quote/QuoteFlowClient";
+import ConceptDQuote from "@/components/quote/concept-d/ConceptDQuote";
 import { resolveQuoteEntry } from "@/lib/quote/entry";
+import { resolveFastLaneMode } from "@/lib/quote/fastLane";
+import { parseQuoteSearchParams } from "@/lib/quote/showcase";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
@@ -14,15 +14,9 @@ export const metadata: Metadata = buildPageMetadata({
   path: "/get-a-quote/",
 });
 
-/**
- * Force request-time rendering so useSearchParams Suspense shows a single
- * SSR fallback (one H1) instead of statically embedding fallback + client UI.
- */
 export const dynamic = "force-dynamic";
 
-function firstParam(
-  value: string | string[] | undefined,
-): string | null {
+function firstParam(value: string | string[] | undefined): string | null {
   if (Array.isArray(value)) return value[0] ?? null;
   return value ?? null;
 }
@@ -44,15 +38,18 @@ export default async function GetAQuotePage({
   });
   if (entry.kind === "specialist") redirect(entry.href);
 
+  const seed = parseQuoteSearchParams(params);
+  const view = firstParam(params.view);
+
   return (
     <>
       <Header />
-      <main className="flex flex-1 flex-col border-b border-border bg-offwhite">
-        <div className="mx-auto w-full max-w-xl flex-1 px-4 py-10 sm:max-w-2xl sm:px-6 sm:py-14 lg:px-8">
-          <Suspense fallback={<QuoteCategoryPickerFallback />}>
-            <QuoteFlowClient />
-          </Suspense>
-        </div>
+      <main className="flex flex-1 flex-col">
+        <ConceptDQuote
+          seed={seed}
+          view={view}
+          fastLaneMode={resolveFastLaneMode()}
+        />
       </main>
     </>
   );
