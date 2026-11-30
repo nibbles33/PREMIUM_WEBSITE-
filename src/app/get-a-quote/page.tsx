@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import Header from "@/components/Header";
 import QuoteCategoryPickerFallback from "@/components/quote/QuoteCategoryPickerFallback";
 import QuoteFlowClient from "@/components/quote/QuoteFlowClient";
+import { resolveQuoteEntry } from "@/lib/quote/entry";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
@@ -18,7 +20,30 @@ export const metadata: Metadata = buildPageMetadata({
  */
 export const dynamic = "force-dynamic";
 
-export default function GetAQuotePage() {
+function firstParam(
+  value: string | string[] | undefined,
+): string | null {
+  if (Array.isArray(value)) return value[0] ?? null;
+  return value ?? null;
+}
+
+export default async function GetAQuotePage({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  const params = await searchParams;
+  const entry = resolveQuoteEntry({
+    type: firstParam(params.type),
+    product: firstParam(params.product),
+    businessType: firstParam(params.businessType),
+    vehicleType: firstParam(params.vehicleType),
+    homeType: firstParam(params.homeType),
+    size: firstParam(params.size),
+    vehicleBodyType: firstParam(params.vehicleBodyType),
+  });
+  if (entry.kind === "specialist") redirect(entry.href);
+
   return (
     <>
       <Header />

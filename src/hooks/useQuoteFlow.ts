@@ -4,12 +4,19 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { track } from "@/lib/analytics";
 import { getCategorySteps } from "@/lib/quote/configs";
 import {
+  answersForLead,
   firstUnansweredIndex,
   getVisibleSteps,
   isStepAnswered,
   seedAnswersFromParams,
   sessionStorageKey,
 } from "@/lib/quote/engine";
+import {
+  createSubmissionAttempt,
+  quoteFailureMessage,
+  submissionKeepsAnswers,
+  type QuoteSubmitResult,
+} from "@/lib/quote/submit";
 import type {
   QuoteAnswers,
   QuoteCategory,
@@ -17,9 +24,7 @@ import type {
   QuoteUrlParams,
 } from "@/lib/quote/types";
 
-export type SubmitResult =
-  | { ok: true }
-  | { ok: false; error: string; fieldErrors?: Record<string, string> };
+export type SubmitResult = QuoteSubmitResult;
 
 type UseQuoteFlowOptions = {
   category: QuoteCategory;
@@ -28,6 +33,7 @@ type UseQuoteFlowOptions = {
     category: QuoteCategory;
     answers: QuoteAnswers;
     honeypot: string;
+    requestId: string;
   }) => Promise<SubmitResult>;
 };
 
@@ -89,6 +95,7 @@ export function useQuoteFlow({
   );
   const startedRef = useRef(false);
   const viewedStepRef = useRef<string | null>(null);
+  const attemptRef = useRef(createSubmissionAttempt());
 
   const visibleSteps = useMemo(
     () => getVisibleSteps(allSteps, answers, urlParams),
@@ -140,6 +147,8 @@ export function useQuoteFlow({
   }, [visibleSteps.length, stepIndex, initialized]);
 
   const setAnswer = useCallback((stepId: string, value: string) => {
+    if (attemptRef.current.inFlight) return;
+    attemptRef.current.noteEdit();
     setAnswers((prev) => ({ ...prev, [stepId]: value }));
     setFieldErrors((prev) => {
       if (!prev[stepId]) return prev;
@@ -200,7 +209,9 @@ export function useQuoteFlow({
 
   const selectOption = useCallback(
     (optionId: string) => {
-      if (!currentStep || advancingRef.current) return;
+      if (!currentStep || advancingRef.current || attemptRef.current.inFlight) {
+        return;
+      }
       advancingRef.current = true;
       setAnswer(currentStep.id, optionId);
       window.setTimeout(() => {
@@ -235,21 +246,27 @@ export function useQuoteFlow({
       return;
     }
 
+    const requestId = attemptRef.current.begin();
+    if (!requestId) return;
+
     setSubmitting(true);
     setSubmitError(null);
     track("quote_submit", { category });
+    const leadAnswers = answersForLead(allSteps, answers, urlParams);
     try {
       const result = await onSubmit({
         category,
-        answers,
+        answers: leadAnswers,
         honeypot,
+        requestId,
       });
+      attemptRef.current.end(result.ok);
       if (result.ok) {
         clearSession(category);
         // Success only — category slug only; never answer maps / PII.
         track("quote_submit_success", { category });
         setCompleted(true);
-      } else {
+      } else if (submissionKeepsAnswers(result)) {
         track("quote_submit_error", {
           category,
           error_code: "submit_rejected",
@@ -258,11 +275,12 @@ export function useQuoteFlow({
         if (result.fieldErrors) setFieldErrors(result.fieldErrors);
       }
     } catch {
+      attemptRef.current.end(false);
       track("quote_submit_error", {
         category,
         error_code: "network_error",
       });
-      setSubmitError("Something went wrong. Please try again.");
+      setSubmitError(quoteFailureMessage("network"));
     } finally {
       setSubmitting(false);
     }
@@ -274,6 +292,8 @@ export function useQuoteFlow({
     onSubmit,
     category,
     honeypot,
+    allSteps,
+    urlParams,
   ]);
 
   return {
