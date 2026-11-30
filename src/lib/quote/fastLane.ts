@@ -1,4 +1,10 @@
+import { QUOTE_HELP_PHONE_DISPLAY } from "./submit";
 import { CATEGORY_LABELS, type LeadCategory, type QuoteCategory } from "./types";
+
+/** Live posts, preview confirms locally, and production without the flag asks for a call. */
+export type FastLaneMode = "live" | "preview" | "unavailable";
+
+export const FAST_LANE_CALL_LABEL = `Please call us at ${QUOTE_HELP_PHONE_DISPLAY} for a review`;
 
 export const FAST_LANE_ENTRY = "fast-lane";
 export const FAST_LANE_NOTE_LEAD =
@@ -17,9 +23,30 @@ export function isFastLaneSubmission(body: unknown): boolean {
   return (body as { entry?: unknown }).entry === FAST_LANE_ENTRY;
 }
 
-/** Production accepts Fast Lane only when this is exactly "true". Preview leaves it unset. */
+/**
+ * Live only on a production deployment whose QUOTE_FAST_LANE_LIVE is exactly
+ * "true". Every other deployment, including Preview with that variable set,
+ * stays in the local demonstration. Production without the variable does not
+ * demonstrate a confirmation.
+ */
+export function resolveFastLaneMode(env?: {
+  vercelEnv?: string;
+  fastLaneLive?: string;
+}): FastLaneMode {
+  const vercelEnv = env ? env.vercelEnv : process.env.VERCEL_ENV;
+  const fastLaneLive = env ? env.fastLaneLive : process.env.QUOTE_FAST_LANE_LIVE;
+  if (vercelEnv === "production" && fastLaneLive === "true") return "live";
+  if (vercelEnv === "production") return "unavailable";
+  return "preview";
+}
+
 export function fastLaneLiveEnabled(): boolean {
-  return process.env.QUOTE_FAST_LANE_LIVE === "true";
+  return resolveFastLaneMode() === "live";
+}
+
+/** The client posts only in live mode. Preview confirms locally. */
+export function fastLanePosts(mode: FastLaneMode): boolean {
+  return mode === "live";
 }
 
 export function fastLaneLeadCategory(lineId: string): LeadCategory {

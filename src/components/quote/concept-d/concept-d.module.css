@@ -701,6 +701,11 @@ label.field {
   outline-offset: 3px;
 }
 
+a.submit {
+  text-decoration: none;
+  color: #202728;
+}
+
 .fine {
   margin: 0.8rem 0 0;
   color: #726f66;
@@ -1026,16 +1031,6 @@ label.field {
 
   .fastScroll {
     display: contents;
-  }
-
-  .fastEntry .submitBar {
-    order: 2;
-  }
-
-  .fastEntry .markets {
-    order: 3;
-    margin-top: 1.25rem;
-    padding-top: 0;
   }
 
   .fields {

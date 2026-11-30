@@ -21,6 +21,7 @@ import {
   SPECIALIST_LINKS,
   type QuoteSessionSeed,
 } from "@/lib/quote/showcase";
+import type { FastLaneMode } from "@/lib/quote/fastLane";
 import type { QuoteCategory } from "@/lib/quote/types";
 import FastLane from "./FastLane";
 import styles from "./concept-d.module.css";
@@ -65,9 +66,11 @@ function presetFor(category: QuoteCategory | null): FastLaneCategoryId {
 export default function ConceptDQuote({
   seed,
   view,
+  fastLaneMode,
 }: {
   seed: QuoteSessionSeed;
   view: string | null;
+  fastLaneMode: FastLaneMode;
 }) {
   const session = useQuoteSession(seed);
   const stageRef = useRef<HTMLDivElement>(null);
@@ -431,7 +434,7 @@ export default function ConceptDQuote({
                     Continue answering questions
                   </button>
                 </div>
-                <p className={styles.inviteNote}>{fastLaneCopy().inviteNote}</p>
+                <p className={styles.inviteNote}>{fastLaneCopy(fastLaneMode).inviteNote}</p>
               </aside>
             ) : null}
             {showQuietLink ? (
@@ -451,6 +454,7 @@ export default function ConceptDQuote({
         <FastLane
           key={`${fastFrom}-${fastPreset}`}
           preset={fastPreset}
+          mode={fastLaneMode}
           onBack={backFromFastLane}
         />
       ) : null}

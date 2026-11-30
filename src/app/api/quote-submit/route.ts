@@ -91,7 +91,7 @@ export async function POST(request: Request) {
 
   if (isFastLaneSubmission(body) && !fastLaneLiveEnabled()) {
     console.warn(
-      "[quote-submit] Fast Lane callback refused because QUOTE_FAST_LANE_LIVE is not enabled.",
+      "[quote-submit] Fast Lane callback refused because this deployment is not accepting live callbacks.",
     );
     return NextResponse.json(
       {

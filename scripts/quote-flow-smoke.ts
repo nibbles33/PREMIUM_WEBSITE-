@@ -6,14 +6,17 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { POST } from "../src/app/api/quote-submit/route";
-import { QUOTE_PREVIEW_MODE } from "../src/lib/quote/concept-d";
+import { fastLaneCopy } from "../src/lib/quote/concept-d";
 import { getCategorySteps } from "../src/lib/quote/configs";
 import {
   buildFastLaneAnswers,
   crmNotesForLead,
+  FAST_LANE_CALL_LABEL,
   FAST_LANE_NOTE_LEAD,
   fastLaneLeadCategory,
   fastLaneLiveEnabled,
+  fastLanePosts,
+  resolveFastLaneMode,
 } from "../src/lib/quote/fastLane";
 import {
   quoteNotificationSubject,
@@ -760,14 +763,59 @@ function notNullViolation(): Error {
 }
 
 function testFastLaneCallback() {
-  assert.equal(QUOTE_PREVIEW_MODE, true);
   const fastLaneSource = fs.readFileSync(
     path.join(process.cwd(), "src/components/quote/concept-d/FastLane.tsx"),
     "utf8",
   );
   assert.equal(fastLaneSource.includes("Choose files"), false);
   assert.equal(fastLaneSource.includes('type="file"'), false);
-  assert.equal(fastLaneSource.includes("if (QUOTE_PREVIEW_MODE)"), true);
+  assert.equal(fastLaneSource.includes("QUOTE_PREVIEW_MODE"), false);
+  assert.equal(fastLaneSource.includes(FAST_LANE_CALL_LABEL), false);
+  assert.ok(fastLaneSource.includes("FAST_LANE_CALL_LABEL"));
+  const requestButton = fastLaneSource.indexOf("Request my insurance review");
+  const markets = fastLaneSource.indexOf("Markets we work with");
+  assert.ok(requestButton > 0 && markets > requestButton);
+
+  assert.equal(
+    resolveFastLaneMode({ vercelEnv: "production", fastLaneLive: "true" }),
+    "live",
+  );
+  assert.equal(fastLanePosts("live"), true);
+  assert.equal(fastLaneCopy("live").confirmBadge, null);
+
+  assert.equal(
+    resolveFastLaneMode({ vercelEnv: "production", fastLaneLive: undefined }),
+    "unavailable",
+  );
+  assert.equal(
+    resolveFastLaneMode({ vercelEnv: "production", fastLaneLive: "TRUE" }),
+    "unavailable",
+  );
+  assert.equal(fastLanePosts("unavailable"), false);
+  assert.equal(fastLaneCopy("unavailable").confirmBadge, null);
+  assert.equal(
+    FAST_LANE_CALL_LABEL,
+    "Please call us at 226-782-6000 for a review",
+  );
+
+  assert.equal(
+    resolveFastLaneMode({ vercelEnv: "preview", fastLaneLive: "true" }),
+    "preview",
+  );
+  assert.equal(
+    resolveFastLaneMode({ vercelEnv: "preview", fastLaneLive: undefined }),
+    "preview",
+  );
+  assert.equal(
+    resolveFastLaneMode({ vercelEnv: "development", fastLaneLive: "true" }),
+    "preview",
+  );
+  assert.equal(
+    resolveFastLaneMode({ vercelEnv: undefined, fastLaneLive: "true" }),
+    "preview",
+  );
+  assert.equal(fastLanePosts("preview"), false);
+  assert.equal(fastLaneCopy("preview").confirmBadge, "Preview — not submitted");
 
   const guided = validateLeadPayload({
     category: "auto",
@@ -906,16 +954,6 @@ function testFastLaneCallback() {
   assert.equal(note.includes("Phone"), true);
   assert.equal(crmNotesForLead(guidedLead).startsWith("{"), true);
 
-  const previous = process.env.QUOTE_FAST_LANE_LIVE;
-  delete process.env.QUOTE_FAST_LANE_LIVE;
-  assert.equal(fastLaneLiveEnabled(), false);
-  process.env.QUOTE_FAST_LANE_LIVE = "TRUE";
-  assert.equal(fastLaneLiveEnabled(), false);
-  process.env.QUOTE_FAST_LANE_LIVE = "true";
-  assert.equal(fastLaneLiveEnabled(), true);
-  if (previous === undefined) delete process.env.QUOTE_FAST_LANE_LIVE;
-  else process.env.QUOTE_FAST_LANE_LIVE = previous;
-
   console.log("✓ Fast Lane callback rules stay off the guided quote");
 
   return (async () => {
@@ -1000,38 +1038,64 @@ function testFastLaneCallback() {
         ),
       );
 
-      delete process.env.QUOTE_FAST_LANE_LIVE;
-      const refused = await POST(
-        new Request("http://localhost/api/quote-submit", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            entry: "fast-lane",
-            category: "review",
-            name: "Test User",
-            phone: "519-555-0100",
-            preferredContactMethod: "phone",
-            answers: reviewLead.answers,
+      const previousVercel = process.env.VERCEL_ENV;
+      const previousFlag = process.env.QUOTE_FAST_LANE_LIVE;
+      async function postFastLane() {
+        return POST(
+          new Request("http://localhost/api/quote-submit", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              entry: "fast-lane",
+              category: "review",
+              name: "Test User",
+              phone: "519-555-0100",
+              preferredContactMethod: "phone",
+              answers: reviewLead.answers,
+            }),
           }),
-        }),
-      );
-      assert.equal(refused.status, 503);
-      const refusedBody = (await refused.json()) as { ok?: boolean };
-      assert.equal(refusedBody.ok, false);
-      assert.equal(
-        warnings.some((line) => line.includes("QUOTE_FAST_LANE_LIVE")),
-        true,
-      );
-      assert.equal(
-        warnings.some((line) => line.includes("Test User") || line.includes("519")),
-        false,
-      );
+        );
+      }
+      async function expectRefused(vercelEnv: string | undefined, flag: string | undefined) {
+        if (vercelEnv === undefined) delete process.env.VERCEL_ENV;
+        else process.env.VERCEL_ENV = vercelEnv;
+        if (flag === undefined) delete process.env.QUOTE_FAST_LANE_LIVE;
+        else process.env.QUOTE_FAST_LANE_LIVE = flag;
+        const refused = await postFastLane();
+        assert.equal(refused.status, 503);
+        const refusedBody = (await refused.json()) as { ok?: boolean };
+        assert.equal(refusedBody.ok, false);
+        assert.equal(fastLaneLiveEnabled(), false);
+      }
+      try {
+        process.env.VERCEL_ENV = "production";
+        process.env.QUOTE_FAST_LANE_LIVE = "true";
+        assert.equal(fastLaneLiveEnabled(), true);
+        assert.equal(resolveFastLaneMode(), "live");
+
+        await expectRefused("production", undefined);
+        await expectRefused("preview", "true");
+        await expectRefused("preview", undefined);
+        assert.equal(
+          warnings.filter((line) =>
+            line.includes("not accepting live callbacks"),
+          ).length,
+          3,
+        );
+        assert.equal(
+          warnings.some((line) => line.includes("Test User") || line.includes("519")),
+          false,
+        );
+      } finally {
+        if (previousVercel === undefined) delete process.env.VERCEL_ENV;
+        else process.env.VERCEL_ENV = previousVercel;
+        if (previousFlag === undefined) delete process.env.QUOTE_FAST_LANE_LIVE;
+        else process.env.QUOTE_FAST_LANE_LIVE = previousFlag;
+      }
     } finally {
       console.warn = originalWarn;
-      if (previous === undefined) delete process.env.QUOTE_FAST_LANE_LIVE;
-      else process.env.QUOTE_FAST_LANE_LIVE = previous;
     }
-    console.log("✓ a phone-only Fast Lane saves once, and the live gate stays closed");
+    console.log("✓ a phone-only Fast Lane saves once, and only production with the flag is live");
   })();
 }
 

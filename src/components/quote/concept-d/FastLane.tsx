@@ -9,7 +9,6 @@ import {
   FAST_LANE_CATEGORIES,
   FAST_LANE_WINDOWS,
   OPENING_IMAGES,
-  QUOTE_PREVIEW_MODE,
   confirmationPhoto,
   fastLaneCopy,
   fastLaneHeadline,
@@ -17,18 +16,29 @@ import {
   isValidPhone,
   type FastLaneCategoryId,
 } from "@/lib/quote/concept-d";
-import { buildFastLaneAnswers, fastLaneLeadCategory } from "@/lib/quote/fastLane";
+import {
+  FAST_LANE_CALL_LABEL,
+  buildFastLaneAnswers,
+  fastLaneLeadCategory,
+  fastLanePosts,
+  type FastLaneMode,
+} from "@/lib/quote/fastLane";
 import {
   QUOTE_PHONE_DISPLAY,
   QUOTE_PHONE_HREF,
   SHOWCASE_CARRIERS,
   SHOWCASE_TRUST,
 } from "@/lib/quote/showcase";
-import { createSubmissionAttempt, postQuoteSubmission } from "@/lib/quote/submit";
+import {
+  QUOTE_HELP_PHONE_HREF,
+  createSubmissionAttempt,
+  postQuoteSubmission,
+} from "@/lib/quote/submit";
 import styles from "./concept-d.module.css";
 
 type FastLaneProps = {
   preset: FastLaneCategoryId;
+  mode: FastLaneMode;
   onBack: () => void;
 };
 
@@ -48,12 +58,12 @@ function emailError(value: string, preference: "phone" | "email"): string | null
 }
 
 /**
- * While QUOTE_PREVIEW_MODE is on, this form confirms locally and does not
- * call the quote API. With the flag off, the button posts one callback.
+ * The server decides the mode. Preview confirms locally. Live posts one
+ * callback. Production without the live flag offers a phone call instead.
  * Uploads are not shown and are not sent.
  */
-export default function FastLane({ preset, onBack }: FastLaneProps) {
-  const copy = fastLaneCopy();
+export default function FastLane({ preset, mode, onBack }: FastLaneProps) {
+  const copy = fastLaneCopy(mode);
   const attemptRef = useRef(createSubmissionAttempt());
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
@@ -114,8 +124,8 @@ export default function FastLane({ preset, onBack }: FastLaneProps) {
     setSubmitError(null);
     if (Object.keys(next).length) return;
     const first = name.trim().split(/\s+/)[0] || name.trim();
-    if (QUOTE_PREVIEW_MODE) {
-      setPreview({ first, category });
+    if (!fastLanePosts(mode)) {
+      if (mode === "preview") setPreview({ first, category });
       return;
     }
     const line = FAST_LANE_CATEGORIES.find((item) => item.id === category);
@@ -406,6 +416,36 @@ export default function FastLane({ preset, onBack }: FastLaneProps) {
             ) : null}
           </div>
         ) : null}
+        <div className={styles.submitBar}>
+          {mode === "unavailable" ? (
+            <a className={styles.submit} href={QUOTE_HELP_PHONE_HREF}>
+              {FAST_LANE_CALL_LABEL}
+            </a>
+          ) : (
+            <button
+              type="button"
+              className={styles.submit}
+              onClick={showPreview}
+              disabled={sending}
+            >
+              {sending ? "Sending…" : "Request my insurance review →"}
+            </button>
+          )}
+          {submitError ? (
+            <p className={styles.error} role="alert">
+              {submitError}
+            </p>
+          ) : null}
+          {mode === "unavailable" ? null : (
+            <p className={styles.fine}>
+              {mode === "preview" ? (
+                <span className={styles.previewLabel}>Preview</span>
+              ) : null}
+              {copy.submitNote}{" "}
+              <Link href={SHOWCASE_TRUST.privacyHref}>Privacy Policy</Link>
+            </p>
+          )}
+        </div>
         <div className={styles.markets}>
           <p>Markets we work with</p>
           <ul className={styles.logos}>
@@ -417,27 +457,6 @@ export default function FastLane({ preset, onBack }: FastLaneProps) {
           </ul>
           <p className={styles.affiliation}>{SHOWCASE_TRUST.affiliation}</p>
         </div>
-        </div>
-        <div className={styles.submitBar}>
-          <button
-            type="button"
-            className={styles.submit}
-            onClick={showPreview}
-            disabled={sending}
-          >
-            {sending ? "Sending…" : "Request my insurance review →"}
-          </button>
-          {submitError ? (
-            <p className={styles.error} role="alert">
-              {submitError}
-            </p>
-          ) : null}
-          <p className={styles.fine}>
-            {QUOTE_PREVIEW_MODE ? (
-              <span className={styles.previewLabel}>Preview</span>
-            ) : null}
-            {copy.submitNote} <Link href={SHOWCASE_TRUST.privacyHref}>Privacy Policy</Link>
-          </p>
         </div>
       </div>
     </div>

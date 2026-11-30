@@ -1,3 +1,4 @@
+import type { FastLaneMode } from "./fastLane";
 import type { QuoteCategory } from "./types";
 
 /**
@@ -137,16 +138,6 @@ export const FAST_LANE_WINDOWS = [
   { id: "unsure", label: "Not sure" },
 ] as const;
 
-/**
- * When true, Fast Lane confirms in the browser and does not call the quote API.
- * When false, the same button posts a callback. The server still refuses that
- * post unless QUOTE_FAST_LANE_LIVE is exactly "true".
- * Uploads stay hidden in both states.
- * The confirmation heading stays "Thanks, {firstName}. We've received your request."
- * Preview mode adds the "Preview — not submitted" label and does not send anything.
- */
-export const QUOTE_PREVIEW_MODE = true;
-
 export const CONFIRM_STEPS = [
   {
     title: "We review your information.",
@@ -188,8 +179,9 @@ const PREVIEW_COPY = {
     "This is a preview. Nothing was sent, and a broker has not received this request.",
 } as const;
 
-export function fastLaneCopy() {
-  return QUOTE_PREVIEW_MODE ? PREVIEW_COPY : CUSTOMER_COPY;
+/** Preview deployments use the demonstration copy. Live and the call fallback do not. */
+export function fastLaneCopy(mode: FastLaneMode) {
+  return mode === "preview" ? PREVIEW_COPY : CUSTOMER_COPY;
 }
 
 export function fastLaneHeadline(firstName: string): string {

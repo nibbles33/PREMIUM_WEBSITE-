@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import Header from "@/components/Header";
 import ConceptDQuote from "@/components/quote/concept-d/ConceptDQuote";
 import { resolveQuoteEntry } from "@/lib/quote/entry";
+import { resolveFastLaneMode } from "@/lib/quote/fastLane";
 import { parseQuoteSearchParams } from "@/lib/quote/showcase";
 import { buildPageMetadata } from "@/lib/seo";
 
@@ -44,7 +45,11 @@ export default async function GetAQuotePage({
     <>
       <Header />
       <main className="flex flex-1 flex-col">
-        <ConceptDQuote seed={seed} view={view} />
+        <ConceptDQuote
+          seed={seed}
+          view={view}
+          fastLaneMode={resolveFastLaneMode()}
+        />
       </main>
     </>
   );
