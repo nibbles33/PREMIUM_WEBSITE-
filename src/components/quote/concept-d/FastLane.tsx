@@ -3,7 +3,7 @@
 import { Phone } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useId, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import {
   CONFIRM_STEPS,
   FAST_LANE_CATEGORIES,
@@ -17,39 +17,20 @@ import {
   isValidPhone,
   type FastLaneCategoryId,
 } from "@/lib/quote/concept-d";
+import { buildFastLaneAnswers, fastLaneLeadCategory } from "@/lib/quote/fastLane";
 import {
   QUOTE_PHONE_DISPLAY,
   QUOTE_PHONE_HREF,
   SHOWCASE_CARRIERS,
   SHOWCASE_TRUST,
 } from "@/lib/quote/showcase";
+import { createSubmissionAttempt, postQuoteSubmission } from "@/lib/quote/submit";
 import styles from "./concept-d.module.css";
-
-const MAX_FILES = 3;
-const MAX_BYTES = 15 * 1024 * 1024;
-const ALLOWED = new Set([
-  "application/pdf",
-  "image/jpeg",
-  "image/png",
-  "image/webp",
-  "image/heic",
-  "image/heif",
-]);
 
 type FastLaneProps = {
   preset: FastLaneCategoryId;
   onBack: () => void;
 };
-
-function acceptFile(file: File): string | null {
-  const ext = file.name.split(".").pop()?.toLowerCase() ?? "";
-  const typeOk =
-    ALLOWED.has(file.type) ||
-    ["pdf", "jpg", "jpeg", "png", "webp", "heic", "heif"].includes(ext);
-  if (!typeOk) return `${file.name} needs to be a PDF or a photo.`;
-  if (file.size > MAX_BYTES) return `${file.name} is larger than 15 MB.`;
-  return null;
-}
 
 function nameError(value: string): string | null {
   return value.trim() ? null : "Enter your first name.";
@@ -67,25 +48,25 @@ function emailError(value: string, preference: "phone" | "email"): string | null
 }
 
 /**
- * Renewal Fast Lane is a browser-only demonstration in every mode.
- * QUOTE_PREVIEW_MODE changes wording only. This component never calls fetch,
- * never writes storage, and never uploads the selected files.
+ * While QUOTE_PREVIEW_MODE is on, this form confirms locally and does not
+ * call the quote API. With the flag off, the button posts one callback.
+ * Uploads are not shown and are not sent.
  */
 export default function FastLane({ preset, onBack }: FastLaneProps) {
   const copy = fastLaneCopy();
-  const fileId = useId();
-  const inputRef = useRef<HTMLInputElement>(null);
+  const attemptRef = useRef(createSubmissionAttempt());
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
+  const [website, setWebsite] = useState("");
   const [category, setCategory] = useState<FastLaneCategoryId>(preset);
   const [windowId, setWindowId] = useState("unsure");
   const [preference, setPreference] = useState<"phone" | "email">("phone");
   const [more, setMore] = useState(false);
-  const [files, setFiles] = useState<File[]>([]);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [attempted, setAttempted] = useState(false);
-  const [fileNote, setFileNote] = useState<string | null>(null);
+  const [sending, setSending] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [preview, setPreview] = useState<{ first: string; category: FastLaneCategoryId } | null>(
     null,
   );
@@ -101,25 +82,8 @@ export default function FastLane({ preset, onBack }: FastLaneProps) {
     }
   }, [preview]);
 
-  function addFiles(list: FileList | File[]) {
-    const incoming = Array.from(list);
-    const next = [...files];
-    let note: string | null = null;
-    for (const file of incoming) {
-      if (next.length >= MAX_FILES) {
-        note = copy.fileLimit;
-        break;
-      }
-      const problem = acceptFile(file);
-      if (problem) {
-        note = problem;
-        continue;
-      }
-      if (next.some((item) => item.name === file.name && item.size === file.size)) continue;
-      next.push(file);
-    }
-    setFiles(next);
-    setFileNote(note);
+  function markEdited() {
+    attemptRef.current.noteEdit();
   }
 
   function syncField(field: "name" | "phone" | "email", message: string | null) {
@@ -133,7 +97,8 @@ export default function FastLane({ preset, onBack }: FastLaneProps) {
     });
   }
 
-  function showPreview() {
+  async function showPreview() {
+    if (sending) return;
     const next: Record<string, string> = {};
     const nameProblem = nameError(name);
     const phoneProblem = phoneError(phone);
@@ -146,10 +111,39 @@ export default function FastLane({ preset, onBack }: FastLaneProps) {
     }
     setAttempted(true);
     setErrors(next);
+    setSubmitError(null);
     if (Object.keys(next).length) return;
-    setFiles([]);
-    if (inputRef.current) inputRef.current.value = "";
-    setPreview({ first: name.trim().split(/\s+/)[0] || name.trim(), category });
+    const first = name.trim().split(/\s+/)[0] || name.trim();
+    if (QUOTE_PREVIEW_MODE) {
+      setPreview({ first, category });
+      return;
+    }
+    const line = FAST_LANE_CATEGORIES.find((item) => item.id === category);
+    const renewal = FAST_LANE_WINDOWS.find((item) => item.id === windowId);
+    const requestId = attemptRef.current.begin();
+    if (!requestId) return;
+    setSending(true);
+    const result = await postQuoteSubmission({
+      category: fastLaneLeadCategory(category),
+      answers: buildFastLaneAnswers({
+        name,
+        phone,
+        email,
+        preference,
+        lineLabel: line?.label ?? "Not sure",
+        renewalTimeframe: renewal?.label ?? "Not sure",
+      }),
+      honeypot: website,
+      requestId,
+      entry: "fast-lane",
+    });
+    attemptRef.current.end(result.ok);
+    setSending(false);
+    if (!result.ok) {
+      setSubmitError(result.error);
+      return;
+    }
+    setPreview({ first, category });
   }
 
   const photo = preview ? confirmationPhoto(preview.category) : null;
@@ -260,6 +254,7 @@ export default function FastLane({ preset, onBack }: FastLaneProps) {
               onChange={(event) => {
                 const value = event.target.value;
                 setName(value);
+                markEdited();
                 syncField("name", nameError(value));
               }}
               onBlur={() => syncField("name", nameError(name))}
@@ -281,6 +276,7 @@ export default function FastLane({ preset, onBack }: FastLaneProps) {
               onChange={(event) => {
                 const value = formatPhone(event.target.value);
                 setPhone(value);
+                markEdited();
                 syncField("phone", phoneError(value));
               }}
               onBlur={() => syncField("phone", phoneError(phone))}
@@ -301,7 +297,10 @@ export default function FastLane({ preset, onBack }: FastLaneProps) {
                   type="button"
                   className={styles.chip}
                   aria-pressed={category === item.id}
-                  onClick={() => setCategory(item.id)}
+                  onClick={() => {
+                    setCategory(item.id);
+                    markEdited();
+                  }}
                 >
                   {item.label}
                 </button>
@@ -310,53 +309,19 @@ export default function FastLane({ preset, onBack }: FastLaneProps) {
           </div>
         </div>
         <div
-          className={styles.drop}
-          onDragOver={(event) => event.preventDefault()}
-          onDrop={(event) => {
-            event.preventDefault();
-            addFiles(event.dataTransfer.files);
-          }}
+          aria-hidden="true"
+          className="pointer-events-none absolute -left-[9999px] h-0 w-0 overflow-hidden opacity-0"
         >
-          <div className={styles.dropCopy}>
-            <strong>Add your renewal or current policy</strong>
-            <span>Optional · PDF or photos · up to 3 files</span>
-            {files.length ? null : <p className={styles.fine}>{copy.uploadHelper}</p>}
-          </div>
-          <button type="button" className={styles.fileBtn} onClick={() => inputRef.current?.click()}>
-            Choose files
-          </button>
+          <label htmlFor="fast-lane-website">Website</label>
           <input
-            ref={inputRef}
-            id={fileId}
-            type="file"
-            multiple
-            accept="application/pdf,image/*"
-            hidden
-            onChange={(event) => {
-              if (event.target.files) addFiles(event.target.files);
-            }}
+            id="fast-lane-website"
+            name="website"
+            type="text"
+            tabIndex={-1}
+            autoComplete="off"
+            value={website}
+            onChange={(event) => setWebsite(event.target.value)}
           />
-          {files.length ? (
-            <ul className={styles.fileList}>
-              {files.map((file) => (
-                <li key={`${file.name}-${file.size}`}>
-                  <span>{file.name}</span>
-                  <button
-                    type="button"
-                    className={styles.textBtn}
-                    onClick={() => setFiles((current) => current.filter((item) => item !== file))}
-                  >
-                    Remove
-                  </button>
-                </li>
-              ))}
-            </ul>
-          ) : null}
-          {fileNote ? (
-            <p className={styles.error} role="alert">
-              {fileNote}
-            </p>
-          ) : null}
         </div>
         <button
           type="button"
@@ -377,7 +342,10 @@ export default function FastLane({ preset, onBack }: FastLaneProps) {
                     type="button"
                     className={styles.chip}
                     aria-pressed={windowId === item.id}
-                    onClick={() => setWindowId(item.id)}
+                    onClick={() => {
+                      setWindowId(item.id);
+                      markEdited();
+                    }}
                   >
                     {item.label}
                   </button>
@@ -393,6 +361,7 @@ export default function FastLane({ preset, onBack }: FastLaneProps) {
                   aria-pressed={preference === "phone"}
                   onClick={() => {
                     setPreference("phone");
+                    markEdited();
                     syncField("email", null);
                   }}
                 >
@@ -402,7 +371,10 @@ export default function FastLane({ preset, onBack }: FastLaneProps) {
                   type="button"
                   className={styles.chip}
                   aria-pressed={preference === "email"}
-                  onClick={() => setPreference("email")}
+                  onClick={() => {
+                    setPreference("email");
+                    markEdited();
+                  }}
                 >
                   Email
                 </button>
@@ -419,6 +391,7 @@ export default function FastLane({ preset, onBack }: FastLaneProps) {
                   onChange={(event) => {
                     const value = event.target.value;
                     setEmail(value);
+                    markEdited();
                     syncField("email", emailError(value, "email"));
                   }}
                   onBlur={() => syncField("email", emailError(email, "email"))}
@@ -446,9 +419,19 @@ export default function FastLane({ preset, onBack }: FastLaneProps) {
         </div>
         </div>
         <div className={styles.submitBar}>
-          <button type="button" className={styles.submit} onClick={showPreview}>
-            Request my insurance review →
+          <button
+            type="button"
+            className={styles.submit}
+            onClick={showPreview}
+            disabled={sending}
+          >
+            {sending ? "Sending…" : "Request my insurance review →"}
           </button>
+          {submitError ? (
+            <p className={styles.error} role="alert">
+              {submitError}
+            </p>
+          ) : null}
           <p className={styles.fine}>
             {QUOTE_PREVIEW_MODE ? (
               <span className={styles.previewLabel}>Preview</span>

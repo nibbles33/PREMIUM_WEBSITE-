@@ -4,6 +4,7 @@ import {
   getResendFromEmail,
   isUsingResendSandboxSender,
 } from "@/lib/email/resendConfig";
+import { fastLaneSubject, isFastLaneLead } from "./fastLane";
 import type { NormalizedLead } from "./validate";
 import { CATEGORY_LABELS } from "./types";
 
@@ -26,6 +27,19 @@ function formatAnswers(answers: Record<string, string>): string {
     lines.push(`• ${key}: ${value}`);
   }
   return lines.length ? lines.join("\n") : "• (no additional answers)";
+}
+
+export function quoteNotificationSubject(lead: NormalizedLead): string {
+  const categoryLabel =
+    lead.category === "review" ? "Insurance review" : CATEGORY_LABELS[lead.category];
+  return isFastLaneLead(lead.answers)
+    ? fastLaneSubject(lead.name, lead.category)
+    : `New ${categoryLabel} quote request — ${lead.name}`;
+}
+
+/** Omit reply-to when a phone-only callback has no email address. */
+export function quoteReplyTo(lead: NormalizedLead): string | undefined {
+  return lead.email || undefined;
 }
 
 /**
@@ -57,15 +71,18 @@ export async function sendLeadNotification(
 
   try {
     const resend = new Resend(apiKey);
-    const categoryLabel = CATEGORY_LABELS[lead.category] ?? lead.category;
-    const subject = `New ${categoryLabel} quote request — ${lead.name}`;
+    const fastLane = isFastLaneLead(lead.answers);
+    const categoryLabel =
+      lead.category === "review" ? "Insurance review" : CATEGORY_LABELS[lead.category];
+    const subject = quoteNotificationSubject(lead);
+    const heading = fastLane ? "New Fast Lane callback request" : `New quote lead (${categoryLabel})`;
     const text = [
-      `New quote lead (${categoryLabel})`,
+      heading,
       ``,
       `Lead ID: ${leadId}`,
       `Name: ${lead.name}`,
       `Phone: ${lead.phone}`,
-      `Email: ${lead.email}`,
+      `Email: ${lead.email || "Not provided"}`,
       `Preferred contact: ${lead.preferredContactMethod}`,
       ``,
       `Answers:`,
@@ -74,10 +91,11 @@ export async function sendLeadNotification(
       `Submitted: ${new Date().toISOString()}`,
     ].join("\n");
 
+    const replyTo = quoteReplyTo(lead);
     const { error } = await resend.emails.send({
       from: getResendFrom("PremiumIB Quotes"),
       to: [notifyTo],
-      replyTo: lead.email,
+      ...(replyTo ? { replyTo } : {}),
       subject,
       text,
     });

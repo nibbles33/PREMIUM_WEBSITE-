@@ -138,9 +138,10 @@ export const FAST_LANE_WINDOWS = [
 ] as const;
 
 /**
- * Copy switch only. Defaults to the demonstration wording.
- * Turning this off does not enable uploads, submissions, CRM records, or email.
- * Fast Lane never calls the quote API in either state.
+ * When true, Fast Lane confirms in the browser and does not call the quote API.
+ * When false, the same button posts a callback. The server still refuses that
+ * post unless QUOTE_FAST_LANE_LIVE is exactly "true".
+ * Uploads stay hidden in both states.
  * The confirmation heading stays "Thanks, {firstName}. We've received your request."
  * Preview mode adds the "Preview — not submitted" label and does not send anything.
  */
@@ -162,7 +163,7 @@ export const CONFIRM_STEPS = [
 ] as const;
 
 const CUSTOMER_COPY = {
-  lede: "Tell us how to reach you. A policy file is optional.",
+  lede: "Tell us how to reach you.",
   ledeNotice: null,
   uploadHelper: "No documents handy? You can still request a callback.",
   submitNote: "Nothing is bound online.",
@@ -173,12 +174,12 @@ const CUSTOMER_COPY = {
 } as const;
 
 const PREVIEW_COPY = {
-  lede: "Tell us how to reach you. A policy file is optional.",
+  lede: "Tell us how to reach you.",
   ledeNotice: "This preview keeps everything in the browser and does not send it.",
   uploadHelper:
     "No documents handy? You can still continue. Files stay in this browser and are not uploaded.",
   submitNote:
-    "Preview only. Choosing this button does not send your name, phone, or files.",
+    "Preview only. Choosing this button does not send your name or phone.",
   fileLimit: "You can attach up to 3 files in this preview.",
   inviteNote:
     "Your answers so far stay in this browser either way. Demo only — nothing is uploaded in this preview.",

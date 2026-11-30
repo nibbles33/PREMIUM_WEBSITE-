@@ -6,6 +6,11 @@ import {
   markLeadEmailSent,
   saveLead,
 } from "@/lib/quote/saveLead";
+import {
+  crmNotesForLead,
+  fastLaneLiveEnabled,
+  isFastLaneSubmission,
+} from "@/lib/quote/fastLane";
 import { completeQuoteSubmission } from "@/lib/quote/submitLead";
 import type { NormalizedLead } from "@/lib/quote/validate";
 import {
@@ -41,7 +46,7 @@ async function pushLeadToCrm(lead: NormalizedLead, leadId: string): Promise<void
         // Quote flow uses `category` (auto/home/business/…); map to CRM lead_type.
         lead_type: lead.category,
         source: "Website",
-        notes: JSON.stringify(lead.answers ?? {}),
+        notes: crmNotesForLead(lead),
       }),
     },
   );
@@ -82,6 +87,20 @@ export async function POST(request: Request) {
   if (isHoneypotTriggered(honeypot)) {
     console.warn("[quote-submit] Honeypot triggered — discarding submission.");
     return NextResponse.json({ ok: true });
+  }
+
+  if (isFastLaneSubmission(body) && !fastLaneLiveEnabled()) {
+    console.warn(
+      "[quote-submit] Fast Lane callback refused because QUOTE_FAST_LANE_LIVE is not enabled.",
+    );
+    return NextResponse.json(
+      {
+        ok: false,
+        error:
+          "We couldn't send your request. Please try again, or call 226-782-6000.",
+      },
+      { status: 503 },
+    );
   }
 
   const validated = validateLeadPayload(body);

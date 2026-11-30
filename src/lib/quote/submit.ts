@@ -5,10 +5,11 @@ export const QUOTE_HELP_PHONE_HREF = "tel:+12267826000";
 export const QUOTE_SUBMIT_TIMEOUT_MS = 20_000;
 
 export type QuoteSubmitPayload = {
-  category: QuoteCategory;
+  category: QuoteCategory | "review";
   answers: QuoteAnswers;
   honeypot: string;
   requestId: string;
+  entry?: "fast-lane";
 };
 
 export type QuoteSubmitResult =
@@ -107,6 +108,7 @@ export async function postQuoteSubmission(
         preferredContactMethod: payload.answers.preferredContactMethod,
         website: payload.honeypot,
         requestId: payload.requestId,
+        ...(payload.entry ? { entry: payload.entry } : {}),
       }),
     });
 

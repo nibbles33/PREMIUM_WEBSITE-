@@ -1,4 +1,5 @@
-import type { LeadPayload, QuoteCategory } from "./types";
+import { FAST_LANE_ENTRY, isFastLaneSubmission } from "./fastLane";
+import type { LeadCategory, LeadPayload } from "./types";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -7,20 +8,22 @@ export type ValidationResult =
   | { ok: false; error: string; fieldErrors: Record<string, string> };
 
 export type NormalizedLead = {
-  category: QuoteCategory;
+  category: LeadCategory;
   answers: Record<string, string>;
   name: string;
   phone: string;
-  email: string;
+  /** Null only for a Fast Lane callback that did not give an email. */
+  email: string | null;
   preferredContactMethod: string;
 };
 
-const VALID_CATEGORIES: QuoteCategory[] = [
+const VALID_CATEGORIES: LeadCategory[] = [
   "auto",
   "home",
   "business",
   "commercialAuto",
   "farm",
+  "review",
 ];
 
 export function validateLeadPayload(body: unknown): ValidationResult {
@@ -34,24 +37,28 @@ export function validateLeadPayload(body: unknown): ValidationResult {
 
   const raw = body as Partial<LeadPayload> & {
     answers?: Record<string, unknown>;
+    entry?: unknown;
   };
   const fieldErrors: Record<string, string> = {};
+  const fastLane = isFastLaneSubmission(raw);
 
   if (
     !raw.category ||
-    !VALID_CATEGORIES.includes(raw.category as QuoteCategory)
+    !VALID_CATEGORIES.includes(raw.category as LeadCategory) ||
+    (raw.category === "review" && !fastLane)
   ) {
     fieldErrors.category = "Invalid insurance category.";
   }
 
   const name = String(raw.name ?? raw.answers?.name ?? "").trim();
   const phone = String(raw.phone ?? raw.answers?.phone ?? "").trim();
-  const email = String(raw.email ?? raw.answers?.email ?? "")
+  const emailText = String(raw.email ?? raw.answers?.email ?? "")
     .trim()
     .toLowerCase();
   const preferredContactMethod = String(
     raw.preferredContactMethod ?? raw.answers?.preferredContactMethod ?? "",
   ).trim();
+  const phoneOnly = fastLane && preferredContactMethod === "phone";
 
   if (!name || name.length < 2) {
     fieldErrors.name = "Name is required.";
@@ -60,7 +67,11 @@ export function validateLeadPayload(body: unknown): ValidationResult {
   if (digits.length < 10 || digits.length > 15) {
     fieldErrors.phone = "Enter a valid phone number.";
   }
-  if (!email || !EMAIL_RE.test(email)) {
+  if (phoneOnly) {
+    if (emailText && !EMAIL_RE.test(emailText)) {
+      fieldErrors.email = "Enter a valid email address.";
+    }
+  } else if (!emailText || !EMAIL_RE.test(emailText)) {
     fieldErrors.email = "Enter a valid email address.";
   }
   if (!["phone", "email", "text"].includes(preferredContactMethod)) {
@@ -82,15 +93,17 @@ export function validateLeadPayload(body: unknown): ValidationResult {
     }
   }
   // Ensure contact fields live on answers for broker email summary
+  const email = emailText && EMAIL_RE.test(emailText) ? emailText : null;
   answers.name = name;
   answers.phone = phone;
-  answers.email = email;
+  if (email) answers.email = email;
   answers.preferredContactMethod = preferredContactMethod;
+  if (fastLane) answers.entry = FAST_LANE_ENTRY;
 
   return {
     ok: true,
     data: {
-      category: raw.category as QuoteCategory,
+      category: raw.category as LeadCategory,
       answers,
       name,
       phone,
