@@ -29,18 +29,40 @@ function savedResponse(saved: SaveLeadResult): QuoteSubmissionResponse {
   };
 }
 
+/** Postgres undefined_column. Neon puts the SQLSTATE on `error.code`. */
+function isUndefinedColumn(err: unknown): boolean {
+  if (!err || typeof err !== "object") return false;
+  const code = (err as { code?: unknown }).code;
+  return code === "42703";
+}
+
+function warnMissingRequestIdColumn() {
+  console.warn(
+    "[quote-submit] request_id column is missing (42703). Saving this lead with the legacy insert.",
+  );
+}
+
 /**
  * Saves one quote. A repeated request id returns the original lead and does
  * not notify or push to the CRM again. A missing request id is a new lead.
+ * If request_id is not on the table yet, the legacy insert still saves,
+ * emails, and pushes this lead once.
  */
 export async function completeQuoteSubmission(
   input: { lead: NormalizedLead; requestId: string | null; ip: string },
   store: QuoteLeadStore,
   delivery: QuoteLeadDelivery,
 ): Promise<QuoteSubmissionResponse> {
-  if (input.requestId) {
-    const existing = await store.findByRequestId(input.requestId);
-    if (existing) return savedResponse(existing);
+  let requestId = input.requestId;
+  if (requestId) {
+    try {
+      const existing = await store.findByRequestId(requestId);
+      if (existing) return savedResponse(existing);
+    } catch (err) {
+      if (!isUndefinedColumn(err)) throw err;
+      warnMissingRequestIdColumn();
+      requestId = null;
+    }
   }
 
   let rate: Awaited<ReturnType<QuoteLeadStore["rateLimit"]>>;
@@ -67,10 +89,20 @@ export async function completeQuoteSubmission(
     };
   }
 
-  const saved = await store.save({
-    ...input.lead,
-    requestId: input.requestId,
-  });
+  let saved: SaveLeadResult;
+  try {
+    saved = await store.save({
+      ...input.lead,
+      requestId,
+    });
+  } catch (err) {
+    if (!requestId || !isUndefinedColumn(err)) throw err;
+    warnMissingRequestIdColumn();
+    saved = await store.save({
+      ...input.lead,
+      requestId: null,
+    });
+  }
   if (saved.duplicate) return savedResponse(saved);
 
   let notified = false;

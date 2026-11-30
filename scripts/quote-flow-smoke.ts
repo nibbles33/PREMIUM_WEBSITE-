@@ -595,6 +595,152 @@ function testRequestIdIdempotency() {
   })();
 }
 
+function undefinedColumn(): Error {
+  const err = new Error("column request_id does not exist");
+  return Object.assign(err, { code: "42703" });
+}
+
+function testMissingRequestIdColumnStillSavesOnce() {
+  const requestId = "33333333-3333-4333-8333-333333333333";
+  const lead = {
+    category: "auto" as const,
+    answers: {
+      name: "Test User",
+      phone: "519-555-0100",
+      email: "test@example.com",
+      preferredContactMethod: "phone",
+    },
+    name: "Test User",
+    phone: "519-555-0100",
+    email: "test@example.com",
+    preferredContactMethod: "phone",
+  };
+
+  async function run(options: {
+    findFails: boolean;
+    insertFails: boolean;
+  }) {
+    const rows: { id: string; requestId: string | null }[] = [];
+    let notifications = 0;
+    let crmPushes = 0;
+    const warnings: unknown[][] = [];
+    const store = {
+      async findByRequestId() {
+        if (options.findFails) throw undefinedColumn();
+        return null;
+      },
+      async save(data: NormalizedLead & { requestId: string | null }) {
+        if (options.insertFails && data.requestId) throw undefinedColumn();
+        const id = `row-${rows.length + 1}`;
+        rows.push({ id, requestId: data.requestId });
+        return { id, duplicate: false, emailSent: false };
+      },
+      async markEmailSent() {},
+      async rateLimit() {
+        return { allowed: true as const };
+      },
+    };
+    const originalWarn = console.warn;
+    console.warn = (...args: unknown[]) => {
+      warnings.push(args);
+    };
+    try {
+      const result = await completeQuoteSubmission(
+        { lead, requestId, ip: "203.0.113.9" },
+        store,
+        {
+          async notify() {
+            notifications += 1;
+            return true;
+          },
+          async pushCrm() {
+            crmPushes += 1;
+          },
+        },
+      );
+      return { result, rows, notifications, crmPushes, warnings };
+    } finally {
+      console.warn = originalWarn;
+    }
+  }
+
+  return (async () => {
+    const lookup = await run({ findFails: true, insertFails: false });
+    assert.equal(lookup.result.status, 200);
+    assert.equal(lookup.result.body.ok, true);
+    assert.equal(lookup.rows.length, 1);
+    assert.equal(lookup.rows[0]?.requestId, null);
+    assert.equal(lookup.notifications, 1);
+    assert.equal(lookup.crmPushes, 1);
+    assert.equal(lookup.warnings.length, 1);
+    assert.equal(
+      lookup.warnings[0]?.join(" "),
+      "[quote-submit] request_id column is missing (42703). Saving this lead with the legacy insert.",
+    );
+
+    const insert = await run({ findFails: false, insertFails: true });
+    assert.equal(insert.result.status, 200);
+    assert.equal(insert.rows.length, 1);
+    assert.equal(insert.rows[0]?.requestId, null);
+    assert.equal(insert.notifications, 1);
+    assert.equal(insert.crmPushes, 1);
+    assert.equal(insert.warnings.length, 1);
+
+    const other = new Error("other database failure");
+    Object.assign(other, { code: "40001" });
+    await assert.rejects(
+      completeQuoteSubmission(
+        { lead, requestId, ip: "203.0.113.9" },
+        {
+          async findByRequestId() {
+            throw other;
+          },
+          async save() {
+            throw new Error("save should not run");
+          },
+          async markEmailSent() {},
+          async rateLimit() {
+            return { allowed: true as const };
+          },
+        },
+        {
+          async notify() {
+            return true;
+          },
+          async pushCrm() {},
+        },
+      ),
+    );
+    await assert.rejects(
+      completeQuoteSubmission(
+        { lead, requestId, ip: "203.0.113.9" },
+        {
+          async findByRequestId() {
+            return null;
+          },
+          async save(data) {
+            if (data.requestId) {
+              throw Object.assign(new Error("deadlock detected"), { code: "40P01" });
+            }
+            throw new Error("legacy save should not run");
+          },
+          async markEmailSent() {},
+          async rateLimit() {
+            return { allowed: true as const };
+          },
+        },
+        {
+          async notify() {
+            return true;
+          },
+          async pushCrm() {},
+        },
+      ),
+    );
+    console.log("✓ a missing request_id column still saves, emails, and pushes the lead once");
+  })();
+}
+
 async function main() {
   testBusinessPrefill();
   testAutoMotorcycleSkip();
@@ -608,6 +754,7 @@ async function main() {
   await testHappyPaths();
   await testFailuresKeepAnswers();
   await testRequestIdIdempotency();
+  await testMissingRequestIdColumnStillSavesOnce();
   console.log("\nAll quote engine smoke tests passed.");
 }
 
