@@ -3,12 +3,24 @@
  * Run: npx tsx scripts/quote-flow-smoke.ts
  */
 import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
 import { getCategorySteps } from "../src/lib/quote/configs";
 import {
+  answersForLead,
   firstUnansweredIndex,
   getVisibleSteps,
   seedAnswersFromParams,
 } from "../src/lib/quote/engine";
+import { resolveQuoteEntry, SPECIALIST_PRODUCT_HREFS } from "../src/lib/quote/entry";
+import { quoteProgressLabel } from "../src/lib/quote/progress";
+import {
+  createSubmissionAttempt,
+  postQuoteSubmission,
+  QUOTE_HELP_PHONE_DISPLAY,
+  submissionKeepsAnswers,
+} from "../src/lib/quote/submit";
+import type { QuoteAnswers, QuoteCategory, QuoteUrlParams } from "../src/lib/quote/types";
 import {
   isHoneypotTriggered,
   validateLeadPayload,
@@ -94,8 +106,386 @@ function testValidationAndHoneypot() {
   console.log("✓ validation + honeypot helpers");
 }
 
-testBusinessPrefill();
-testAutoMotorcycleSkip();
-testHomeOccupancySkip();
-testValidationAndHoneypot();
-console.log("\nAll quote engine smoke tests passed.");
+function paramsFrom(query: string): QuoteUrlParams & { product?: string | null } {
+  const sp = new URLSearchParams(query);
+  return {
+    type: sp.get("type"),
+    product: sp.get("product"),
+    businessType: sp.get("businessType"),
+    vehicleType: sp.get("vehicleType"),
+    homeType: sp.get("homeType"),
+    size: sp.get("size"),
+    vehicleBodyType: sp.get("vehicleBodyType"),
+  };
+}
+
+function fillLine(category: QuoteCategory, query: string): QuoteAnswers {
+  const steps = getCategorySteps(category);
+  const params = paramsFrom(query);
+  const answers: QuoteAnswers = { ...seedAnswersFromParams(steps, params) };
+  for (let guard = 0; guard < 40; guard += 1) {
+    const visible = getVisibleSteps(steps, answers, params);
+    const next = visible.find(
+      (step) => step.mandatory && !(answers[step.id]?.trim()),
+    );
+    if (!next) return answersForLead(steps, answers, params);
+    if (next.type === "select") {
+      answers[next.id] = next.options?.[0]?.id ?? "";
+    } else if (next.id === "name") {
+      answers.name = "Test User";
+    } else if (next.id === "phone") {
+      answers.phone = "519-555-0100";
+    } else if (next.id === "email") {
+      answers.email = "test@example.com";
+    } else {
+      answers[next.id] = "Note";
+    }
+  }
+  throw new Error(`Could not complete ${category}`);
+}
+
+async function testHappyPaths() {
+  const lines: { category: QuoteCategory; query: string }[] = [
+    { category: "auto", query: "type=vehicle" },
+    { category: "home", query: "type=home" },
+    { category: "business", query: "type=business" },
+    { category: "commercialAuto", query: "type=commercial-vehicles" },
+    { category: "farm", query: "type=farm" },
+  ];
+  for (const line of lines) {
+    const answers = fillLine(line.category, line.query);
+    assert.equal(answers.name, "Test User");
+    assert.equal(answers.email, "test@example.com");
+    const calls: { url: string; body: Record<string, unknown> }[] = [];
+    const fetchImpl: typeof fetch = async (input, init) => {
+      calls.push({
+        url: String(input),
+        body: JSON.parse(String(init?.body)) as Record<string, unknown>,
+      });
+      return new Response(JSON.stringify({ ok: true, id: "synthetic" }), {
+        status: 200,
+        headers: { "Content-Type": "application/json" },
+      });
+    };
+    const result = await postQuoteSubmission(
+      {
+        category: line.category,
+        answers,
+        honeypot: "",
+        requestId: `attempt-${line.category}`,
+      },
+      { fetchImpl },
+    );
+    assert.equal(result.ok, true, line.category);
+    assert.equal(calls.length, 1);
+    assert.equal(calls[0].url, "/api/quote-submit");
+    assert.equal(calls[0].body.requestId, `attempt-${line.category}`);
+    assert.equal(calls[0].body.email, "test@example.com");
+    const validated = validateLeadPayload(calls[0].body);
+    assert.equal(validated.ok, true);
+    console.log(`✓ ${line.category} happy path posts once to the mocked API`);
+  }
+}
+
+function testStaleFollowUpDropped() {
+  const steps = getCategorySteps("home");
+  const params = { type: "home", homeType: null };
+  const answers: QuoteAnswers = {
+    homeType: "tenant",
+    occupancy: "primary",
+    currentlyInsured: "new",
+  };
+  const lead = answersForLead(steps, answers, params);
+  assert.equal(lead.occupancy, undefined);
+  assert.equal(lead.homeType, "tenant");
+  assert.equal(answers.occupancy, "primary");
+  console.log("✓ tenant lead omits the occupancy follow-up");
+}
+
+function testProgressCounter() {
+  const shown = (current: number, total: number) => {
+    const label = quoteProgressLabel(current, total);
+    assert.ok(label.step <= label.total, `${label.step} of ${label.total}`);
+    assert.ok(label.step >= 1);
+    return label;
+  };
+  assert.deepEqual(shown(0, 6), { step: 1, total: 6 });
+  let index = 4;
+  index = Math.max(0, index - 1);
+  assert.deepEqual(shown(index, 6), { step: 4, total: 6 });
+  const visible = 4;
+  let stepIndex = 5;
+  assert.equal(shown(stepIndex, visible).step, 4);
+  if (stepIndex > visible - 1) stepIndex = Math.max(visible - 1, 0);
+  assert.deepEqual(shown(stepIndex, visible), { step: 4, total: 4 });
+  console.log("✓ progress counter stays within the total");
+}
+
+function testDoubleSubmitOneRequest() {
+  const ids = ["attempt-1", "attempt-2"];
+  const attempt = createSubmissionAttempt(() => ids.shift() ?? "extra");
+  const first = attempt.begin();
+  const second = attempt.begin();
+  assert.equal(first, "attempt-1");
+  assert.equal(second, null);
+  attempt.end(false);
+  assert.equal(attempt.begin(), "attempt-1");
+  attempt.end(false);
+  attempt.noteEdit();
+  assert.equal(attempt.begin(), "attempt-2");
+  console.log("✓ one request id per attempt; a retry reuses it");
+}
+
+async function testFailuresKeepAnswers() {
+  const answers = fillLine("auto", "type=vehicle");
+  const before = JSON.stringify(answers);
+
+  async function once(
+    status: number,
+    body: unknown,
+    fetchImpl?: typeof fetch,
+  ) {
+    const impl: typeof fetch =
+      fetchImpl ??
+      (async () =>
+        new Response(JSON.stringify(body), {
+          status,
+          headers: { "Content-Type": "application/json" },
+        }));
+    return postQuoteSubmission(
+      {
+        category: "auto",
+        answers,
+        honeypot: "",
+        requestId: "attempt-fail",
+      },
+      { fetchImpl: impl, timeoutMs: 30 },
+    );
+  }
+
+  const invalid = await once(400, {
+    ok: false,
+    error: "Error: stack at secret@example.com",
+    fieldErrors: { email: "Enter a valid email address." },
+  });
+  assert.equal(invalid.ok, false);
+  if (!invalid.ok) {
+    assert.match(invalid.error, /try again/i);
+    assert.ok(invalid.error.includes(QUOTE_HELP_PHONE_DISPLAY));
+    assert.equal(invalid.error.includes("stack"), false);
+    assert.equal(invalid.fieldErrors?.email, "Enter a valid email address.");
+  }
+
+  const missing = await once(0, null, async () => {
+    throw new TypeError("network down");
+  });
+  assert.equal(missing.ok, false);
+  if (!missing.ok) assert.ok(missing.error.includes(QUOTE_HELP_PHONE_DISPLAY));
+
+  const server = await once(500, { ok: false, error: "relation quote_leads does not exist" });
+  assert.equal(server.ok, false);
+  if (!server.ok) {
+    assert.equal(server.error.includes("quote_leads"), false);
+    assert.equal(submissionKeepsAnswers(server), true);
+  }
+
+  const limited = await once(429, { ok: false, error: "ip 203.0.113.8 exceeded" });
+  assert.equal(limited.ok, false);
+  if (!limited.ok) assert.equal(limited.error.includes("203.0.113.8"), false);
+
+  const timedOut = await once(0, null, (_input, init) => {
+    return new Promise((_resolve, reject) => {
+      init?.signal?.addEventListener("abort", () => {
+        const err = new Error("aborted");
+        err.name = "AbortError";
+        reject(err);
+      });
+    });
+  });
+  assert.equal(timedOut.ok, false);
+  if (!timedOut.ok) assert.match(timedOut.error, /try again/i);
+
+  const unconfirmed = await once(200, { ok: false });
+  assert.equal(unconfirmed.ok, false);
+  assert.equal(JSON.stringify(answers), before);
+  console.log("✓ failed submits keep answers and hide technical details");
+}
+
+function testDeepLinks() {
+  const cases: {
+    query: string;
+    category: QuoteCategory;
+    first: string;
+    absent?: string[];
+    seeded?: Record<string, string>;
+  }[] = [
+    { query: "type=vehicle", category: "auto", first: "vehicleBodyType" },
+    { query: "type=home", category: "home", first: "homeType" },
+    { query: "type=business", category: "business", first: "businessType" },
+    { query: "type=commercial-vehicles", category: "commercialAuto", first: "fleetSize" },
+    { query: "type=farm", category: "farm", first: "currentlyInsured" },
+    {
+      query: "type=vehicle&vehicleType=motorcycle",
+      category: "auto",
+      first: "currentlyInsured",
+      absent: ["vehicleBodyType", "vehicleCount"],
+      seeded: { vehicleType: "motorcycle" },
+    },
+    {
+      query: "type=vehicle&vehicleType=boat",
+      category: "auto",
+      first: "currentlyInsured",
+      absent: ["vehicleBodyType", "vehicleCount"],
+    },
+    {
+      query: "type=home&homeType=condo",
+      category: "home",
+      first: "currentlyInsured",
+      absent: ["homeType"],
+      seeded: { homeType: "condo" },
+    },
+    {
+      query: "type=home&homeType=tenant",
+      category: "home",
+      first: "currentlyInsured",
+      absent: ["homeType", "occupancy"],
+      seeded: { homeType: "tenant" },
+    },
+    {
+      query: "type=home&homeType=landlord",
+      category: "home",
+      first: "currentlyInsured",
+      absent: ["homeType", "occupancy"],
+    },
+    {
+      query: "type=home&homeType=home",
+      category: "home",
+      first: "currentlyInsured",
+      absent: ["homeType"],
+    },
+    {
+      query: "type=business&businessType=restaurant&size=2-5",
+      category: "business",
+      first: "yearsOperating",
+      absent: ["businessType", "size"],
+      seeded: { businessType: "restaurant", size: "2-5" },
+    },
+    {
+      query: "type=business&businessType=contractor",
+      category: "business",
+      first: "size",
+      absent: ["businessType"],
+    },
+    {
+      query: "type=business&businessType=professional&size=just-me",
+      category: "business",
+      first: "yearsOperating",
+    },
+    {
+      query: "type=vehicle&vehicleBodyType=suv",
+      category: "auto",
+      first: "vehicleCount",
+      seeded: { vehicleBodyType: "suv" },
+    },
+  ];
+
+  for (const item of cases) {
+    const input = paramsFrom(item.query);
+    const entry = resolveQuoteEntry(input);
+    assert.equal(entry.kind, "flow", item.query);
+    if (entry.kind !== "flow") continue;
+    assert.equal(entry.category, item.category);
+    const steps = getCategorySteps(item.category);
+    const seeded = seedAnswersFromParams(steps, entry.urlParams);
+    const visible = getVisibleSteps(steps, seeded, entry.urlParams);
+    const start = firstUnansweredIndex(visible, seeded);
+    assert.equal(visible[start]?.id, item.first, item.query);
+    for (const id of item.absent ?? []) {
+      assert.equal(visible.some((step) => step.id === id), false, id);
+    }
+    for (const [key, value] of Object.entries(item.seeded ?? {})) {
+      assert.equal(seeded[key], value);
+    }
+  }
+
+  for (const [product, href] of Object.entries(SPECIALIST_PRODUCT_HREFS)) {
+    const entry = resolveQuoteEntry({ product, type: null });
+    assert.equal(entry.kind, "specialist");
+    if (entry.kind === "specialist") assert.equal(entry.href, href);
+    const withType = resolveQuoteEntry({ product, type: "home" });
+    assert.equal(withType.kind, "flow");
+  }
+  console.log("✓ deep links open the right line or specialist page");
+}
+
+function testProductPageQuoteLinks() {
+  const root = path.join(import.meta.dirname, "..", "src");
+  const found: { file: string; href: string }[] = [];
+  const walk = (dir: string) => {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) {
+        walk(full);
+        continue;
+      }
+      if (!/\.(ts|tsx)$/.test(entry.name)) continue;
+      const text = fs.readFileSync(full, "utf8");
+      const re = /["'`](\/get-a-quote\/?(?:\?[^"'`]*)?)["'`]/g;
+      let match: RegExpExecArray | null;
+      while ((match = re.exec(text))) {
+        if (match[1].includes("${")) continue;
+        found.push({
+          file: path.relative(root, full),
+          href: match[1],
+        });
+      }
+    }
+  };
+  walk(root);
+  assert.ok(found.length > 0);
+  const broken: string[] = [];
+  for (const item of found) {
+    const href = item.href.replace(/\/$/, "");
+    if (href === "/get-a-quote") continue;
+    const query = href.split("?")[1] ?? "";
+    const entry = resolveQuoteEntry(paramsFrom(query));
+    if (entry.kind !== "flow") {
+      broken.push(`${item.file} ${item.href}`);
+      continue;
+    }
+    const steps = getCategorySteps(entry.category);
+    const seeded = seedAnswersFromParams(steps, entry.urlParams);
+    const visible = getVisibleSteps(steps, seeded, entry.urlParams);
+    if (!visible[firstUnansweredIndex(visible, seeded)]) {
+      broken.push(`${item.file} ${item.href} has no step`);
+    }
+  }
+  assert.deepEqual(broken, []);
+  const lifeFile = fs.readFileSync(
+    path.join(root, "data/pilot-life-inline.ts"),
+    "utf8",
+  );
+  assert.equal(lifeFile.includes("/get-a-quote/"), false);
+  assert.equal(lifeFile.includes("SPECIALIST_PRODUCT_HREFS"), true);
+  console.log(`✓ ${found.length} /get-a-quote/ links resolve; specialist pages stay off the form`);
+}
+
+async function main() {
+  testBusinessPrefill();
+  testAutoMotorcycleSkip();
+  testHomeOccupancySkip();
+  testValidationAndHoneypot();
+  testStaleFollowUpDropped();
+  testProgressCounter();
+  testDoubleSubmitOneRequest();
+  testDeepLinks();
+  testProductPageQuoteLinks();
+  await testHappyPaths();
+  await testFailuresKeepAnswers();
+  console.log("\nAll quote engine smoke tests passed.");
+}
+
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});

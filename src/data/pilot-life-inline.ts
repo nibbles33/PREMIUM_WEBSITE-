@@ -18,6 +18,7 @@ import {
 import { personalBrokerSteps, PILOT_BROKER_HREF } from "@/data/pilot-product-shared";
 import { lifeInsuranceNavLinks } from "@/data/nav-life";
 import { LIFE_PAGE_META } from "@/data/life-page-meta";
+import { SPECIALIST_PRODUCT_HREFS } from "@/lib/quote/entry";
 import type { PilotProductPageConfig } from "@/types/pilot-product";
 
 const LIFE_ACCENT = "#5B7A99";
@@ -67,7 +68,8 @@ function buildLifePage(input: LifePageInput): PilotProductPageConfig {
     heroSupporting: input.heroSupporting,
     photographySlug: input.slug,
     accentColor: LIFE_ACCENT,
-    quoteHref: `/get-a-quote/?product=${input.slug}`,
+    quoteHref:
+      SPECIALIST_PRODUCT_HREFS[input.slug] ?? "/contact/?inquiry=life",
     quoteLabel: "Get a Quote",
     brokerHref: PILOT_BROKER_HREF,
     secondaryCta: { label: "Talk to a Broker", href: PILOT_BROKER_HREF },
