@@ -475,6 +475,22 @@
   color: white;
 }
 
+.fastPhoto .back {
+  position: absolute;
+  z-index: 2;
+  top: 1rem;
+  left: 1rem;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin: 0;
+  border-radius: 999px;
+  background: #202728;
+  color: #f7f4ee;
+  padding: 0 1rem;
+  font-weight: 600;
+}
+
 .fastGrid {
   display: grid;
 }
@@ -536,6 +552,7 @@ label.field {
   background: white;
   padding: 0 0.9rem;
   font: inherit;
+  font-size: 16px;
   font-weight: 450;
 }
 
@@ -552,7 +569,7 @@ label.field {
 }
 
 .chip {
-  min-height: 2.55rem;
+  min-height: 44px;
   border: 1px solid #ddd8cc;
   border-radius: 999px;
   background: white;
@@ -569,15 +586,27 @@ label.field {
 
 .drop {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.7rem;
   margin-top: 0.9rem;
   border: 1px dashed #c9c2b2;
   border-radius: 16px;
   background: #f3efe4;
   padding: 0.9rem;
+}
+
+.dropCopy {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.2rem;
+  text-align: left;
+}
+
+.dropCopy .fine {
+  margin: 0.35rem 0 0;
 }
 
 .drop strong {
@@ -590,7 +619,7 @@ label.field {
 }
 
 .fileBtn {
-  min-height: 2.7rem;
+  min-height: 44px;
   border: 0;
   border-radius: 999px;
   background: #202728;
@@ -617,14 +646,21 @@ label.field {
 }
 
 .textBtn {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
   border: 0;
   background: none;
   color: #202728;
+  padding: 0 0.35rem;
   text-decoration: underline;
   cursor: pointer;
 }
 
 .more {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
   margin-top: 0.85rem;
   border: 0;
   background: none;
@@ -677,6 +713,87 @@ label.field {
   color: #202728;
 }
 
+.previewLabel {
+  display: inline-flex;
+  margin-right: 0.4rem;
+  border-radius: 999px;
+  background: #202728;
+  color: #e0c15a;
+  padding: 0.1rem 0.45rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  vertical-align: 0.05em;
+}
+
+.previewNote {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.15rem 0.45rem;
+  margin: 0.75rem 0 0;
+  max-width: 34rem;
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+.secondary {
+  margin: 0.7rem 0 0;
+  max-width: 32rem;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.markets {
+  margin-top: 1.35rem;
+}
+
+.markets > p:first-child {
+  margin: 0 0 0.65rem;
+  color: #726f66;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.logos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.logo {
+  display: flex;
+  width: 7.6rem;
+  height: 3.5rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background: white;
+  padding: 0.4rem 0.55rem;
+}
+
+.logo img {
+  width: 100%;
+  height: auto;
+  max-height: 2.5rem;
+  object-fit: contain;
+}
+
+.affiliation {
+  margin: 0.85rem 0 0;
+  color: #3c3933;
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
 .badge {
   display: inline-flex;
   margin-bottom: 0.8rem;
@@ -720,21 +837,33 @@ label.field {
 .callout {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
+  gap: 0.9rem;
+  min-height: 44px;
   margin-top: 1rem;
   border-radius: 16px;
   background: #202728;
   color: white;
   padding: 1rem 1.1rem;
+  text-decoration: none;
 }
 
-.callout a {
+.phoneIcon {
+  width: 1.55rem;
+  height: 1.55rem;
+  flex: none;
+  color: #e0c15a;
+}
+
+.phoneNumber {
+  display: block;
   color: white;
   font-size: 1.6rem;
   font-weight: 600;
   letter-spacing: -0.03em;
-  text-decoration: none;
+}
+
+.callout .kicker {
+  margin-bottom: 0.15rem;
 }
 
 .actions {
@@ -888,9 +1017,26 @@ label.field {
   }
 
   .fastForm {
+    display: flex;
     max-height: calc(100dvh - var(--header));
+    min-height: 100%;
+    flex-direction: column;
     overflow: auto;
     padding: 1.4rem 1.6rem 1.8rem;
+  }
+
+  .fastScroll {
+    display: contents;
+  }
+
+  .fastEntry .submitBar {
+    order: 2;
+  }
+
+  .fastEntry .markets {
+    order: 3;
+    margin-top: 1.25rem;
+    padding-top: 0;
   }
 
   .fields {
@@ -927,6 +1073,95 @@ label.field {
 }
 
 @media (max-width: 799px) {
+  .opening {
+    min-height: calc(100dvh - var(--header));
+  }
+
+  .diptych {
+    min-height: calc(100dvh - var(--header) - 2.6rem);
+    grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .panel {
+    min-height: 0;
+  }
+
+  .copy {
+    padding: 0.85rem 1rem 0.9rem;
+  }
+
+  .display,
+  .displayWide {
+    font-size: clamp(2.05rem, 8.4vw, 2.55rem);
+  }
+
+  .lede {
+    margin-top: 0.4rem;
+    font-size: 0.98rem;
+    line-height: 1.35;
+  }
+
+  .cta {
+    margin-top: 0.6rem;
+    min-height: 44px;
+  }
+
+  .note {
+    margin-top: 0.3rem;
+  }
+
+  :global(body:has(.pib-consent-banner)) .opening {
+    height: calc(100dvh - var(--header) - 17.8rem);
+    min-height: 0;
+    padding-bottom: 0;
+  }
+
+  :global(body:has(.pib-consent-banner)) .diptych {
+    min-height: 0;
+    flex: 1;
+  }
+
+  :global(body:has(.pib-consent-banner)) .panel {
+    min-height: 0;
+  }
+
+  :global(body:has(.pib-consent-banner)) .note {
+    display: none;
+  }
+
+  :global(body:has(.pib-consent-banner)) .lede {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .fastEntry,
+  .fastEntry .fastForm,
+  .fastEntry .fastScroll {
+    display: block;
+    height: auto;
+    max-height: none;
+    overflow: visible;
+  }
+
+  .fastEntry .fastPhoto {
+    height: auto;
+    min-height: 23rem;
+    max-height: none;
+  }
+
+  .fastPhoto .visualCopy {
+    top: 4.5rem;
+  }
+
+  .fastEntry .submitBar {
+    position: static;
+    margin-top: 0.8rem;
+    padding: 0;
+    background: transparent;
+  }
+
   :global(body:has(.pib-consent-banner)) .showroom {
     padding-bottom: 18rem;
   }

@@ -2,14 +2,16 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import QuoteFlowEngine from "@/components/quote/QuoteFlowEngine";
 import { SpecialistPanel, useQuoteSession } from "@/components/quote/showcase/QuoteShowcaseParts";
 import {
   CONCEPT_PRODUCTS,
   INSURED_FAST_LANE,
   OPENING_IMAGES,
+  fastLaneCopy,
   getConceptProduct,
+  resolveQuoteStage,
   type FastLaneCategoryId,
 } from "@/lib/quote/concept-d";
 import {
@@ -25,12 +27,12 @@ import styles from "./concept-d.module.css";
 
 type Stage = "opening" | "showroom" | "guided" | "fastlane" | "specialist";
 
-function initialStage(seed: QuoteSessionSeed, view: string | null): Stage {
-  if (seed.category) return "guided";
-  if (view === "renewal") return "fastlane";
-  if (view === "showroom") return "showroom";
-  if (seed.specialist) return "specialist";
-  return "opening";
+function scrollQuoteToTop() {
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  window.scrollTo({ top: 0, left: 0, behavior: reduce ? "auto" : "smooth" });
+  document.querySelectorAll<HTMLElement>("[data-scroll-panel]").forEach((panel) => {
+    panel.scrollTo({ top: 0, behavior: "auto" });
+  });
 }
 
 function presetFor(category: QuoteCategory | null): FastLaneCategoryId {
@@ -46,9 +48,12 @@ export default function ConceptDQuote({
   view: string | null;
 }) {
   const session = useQuoteSession(seed);
-  const [stage, setStage] = useState<Stage>(() => initialStage(seed, view));
+  const stageRef = useRef<HTMLDivElement>(null);
+  const [stage, setStage] = useState<Stage>(() =>
+    resolveQuoteStage(view, Boolean(seed.category), Boolean(seed.specialist)),
+  );
   const [fastFrom, setFastFrom] = useState<"opening" | "guided">(
-    seed.category ? "guided" : "opening",
+    view === "renewal" || !seed.category ? "opening" : "guided",
   );
   const [fastPreset, setFastPreset] = useState<FastLaneCategoryId>(
     presetFor(seed.category),
@@ -57,10 +62,22 @@ export default function ConceptDQuote({
   const [inviteDismissed, setInviteDismissed] = useState(false);
   const [quoteComplete, setQuoteComplete] = useState(false);
 
+  useEffect(() => {
+    scrollQuoteToTop();
+    const focusHeading = () => {
+      const heading = stageRef.current?.querySelector("h1");
+      if (heading instanceof HTMLElement) heading.focus({ preventScroll: true });
+    };
+    focusHeading();
+    const retry = window.setTimeout(focusHeading, 400);
+    return () => window.clearTimeout(retry);
+  }, [stage]);
+
   function goGuided(category: QuoteCategory) {
     setInviteDismissed(false);
     setQuoteComplete(false);
     setInsured(null);
+    scrollQuoteToTop();
     session.choose(category);
     const url = new URL(window.location.href);
     url.searchParams.delete("view");
@@ -104,6 +121,7 @@ export default function ConceptDQuote({
   }, [stage, session.category]);
 
   function goOpening() {
+    scrollQuoteToTop();
     session.showChooser();
     const url = new URL(window.location.href);
     url.searchParams.delete("view");
@@ -112,6 +130,7 @@ export default function ConceptDQuote({
   }
 
   function goShowroom() {
+    scrollQuoteToTop();
     session.showChooser();
     const url = new URL(window.location.href);
     url.searchParams.set("view", "showroom");
@@ -120,6 +139,7 @@ export default function ConceptDQuote({
   }
 
   function goFastLane(from: "opening" | "guided") {
+    scrollQuoteToTop();
     setFastFrom(from);
     setFastPreset(from === "guided" ? presetFor(session.category) : "unsure");
     const url = new URL(window.location.href);
@@ -130,6 +150,7 @@ export default function ConceptDQuote({
   }
 
   function backFromFastLane() {
+    scrollQuoteToTop();
     const url = new URL(window.location.href);
     url.searchParams.delete("view");
     window.history.replaceState({}, "", url.toString());
@@ -152,7 +173,7 @@ export default function ConceptDQuote({
     stage === "guided" && !quoteComplete && !showInvite && insured !== "new";
 
   return (
-    <div className={styles.stage} data-concept="fast-lane">
+    <div className={styles.stage} data-concept="fast-lane" ref={stageRef}>
       {stage === "opening" ? (
         <section className={styles.opening} aria-label="Choose how to start">
           <div className={styles.diptych}>
@@ -177,7 +198,9 @@ export default function ConceptDQuote({
               <div className={styles.scrim} />
               <div className={styles.copy}>
                 <p className={styles.kicker}>01 — Renewal Fast Lane</p>
-                <h1 className={styles.display}>Already insured?</h1>
+                <h1 tabIndex={-1} className={styles.display}>
+                  Already insured?
+                </h1>
                 <p className={styles.lede}>
                   Send us your current policy, or just ask for a callback. A
                   licensed broker takes it from there.
@@ -252,7 +275,9 @@ export default function ConceptDQuote({
                 ← Back
               </button>
               <p className={styles.showKicker}>02 — Start my quote</p>
-              <h1 className={styles.showTitle}>What are we protecting?</h1>
+              <h1 tabIndex={-1} className={styles.showTitle}>
+                What are we protecting?
+              </h1>
             </div>
             <p className={styles.specialists}>
               Life insurance, group benefits or travel?
@@ -339,7 +364,7 @@ export default function ConceptDQuote({
               </p>
             </div>
           </div>
-          <div className={styles.sheet}>
+          <div className={styles.sheet} data-scroll-panel>
             <div className={styles.switcher} aria-label="Insurance lines">
               {CONCEPT_PRODUCTS.map((item) => (
                 <button
@@ -384,10 +409,7 @@ export default function ConceptDQuote({
                     Continue answering questions
                   </button>
                 </div>
-                <p className={styles.inviteNote}>
-                  Your answers so far stay in this browser either way. Demo only
-                  — nothing is uploaded in this preview.
-                </p>
+                <p className={styles.inviteNote}>{fastLaneCopy().inviteNote}</p>
               </aside>
             ) : null}
             {showQuietLink ? (
@@ -432,11 +454,13 @@ export default function ConceptDQuote({
             <div className={styles.scrim} />
             <div className={styles.visualCopy}>
               <p className={styles.kicker}>{session.specialist.kicker}</p>
-              <h1 className={styles.display}>{session.specialist.headline}</h1>
+              <h1 tabIndex={-1} className={styles.display}>
+                {session.specialist.headline}
+              </h1>
               <p className={styles.lede}>{session.specialist.lede}</p>
             </div>
           </div>
-          <div className={styles.sheet}>
+          <div className={styles.sheet} data-scroll-panel>
             <SpecialistPanel
               route={session.specialist}
               onShowQuote={goShowroom}

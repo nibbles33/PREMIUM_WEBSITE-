@@ -105,7 +105,7 @@ export default function QuoteFlowEngine({
   if (flow.completed) {
     return (
       <div className="rounded-[18px] border border-border bg-white/95 p-6 shadow-[0_12px_40px_rgba(32,39,40,0.08)] sm:p-8">
-        <QuoteConfirmation />
+        <QuoteConfirmation firstName={flow.answers.name ?? ""} />
       </div>
     );
   }
@@ -122,7 +122,7 @@ export default function QuoteFlowEngine({
         <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-gold-dark">
           {CATEGORY_LABELS[category]}
         </p>
-        <h1 className="mt-3 text-[1.5rem] font-medium leading-[1.15] tracking-[-0.02em] text-charcoal sm:text-[1.75rem]">
+        <h1 tabIndex={-1} className="mt-3 text-[1.5rem] font-medium leading-[1.15] tracking-[-0.02em] text-charcoal sm:text-[1.75rem]">
           Preparing your quote questions…
         </h1>
         <p className="mt-2 text-[15px] leading-relaxed text-secondary">
@@ -158,7 +158,7 @@ export default function QuoteFlowEngine({
       />
 
       <div className="mt-8" style={panelStyle} key={step.id}>
-        <h1 className="text-[1.5rem] font-medium leading-[1.15] tracking-[-0.02em] text-charcoal sm:text-[1.75rem]">
+        <h1 tabIndex={-1} className="text-[1.5rem] font-medium leading-[1.15] tracking-[-0.02em] text-charcoal sm:text-[1.75rem]">
           {step.question}
         </h1>
         {!step.mandatory ? (
@@ -191,7 +191,7 @@ export default function QuoteFlowEngine({
                 placeholder={step.placeholder}
                 autoComplete={step.autoComplete}
                 onChange={(e) => flow.setAnswer(step.id, e.target.value)}
-                className="w-full rounded-xl border border-border bg-white px-4 py-3 text-[15px] text-charcoal placeholder:text-secondary/70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+                className="w-full rounded-xl border border-border bg-white px-4 py-3 text-base text-charcoal placeholder:text-secondary/70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
               />
             ) : (
               <input
@@ -215,7 +215,7 @@ export default function QuoteFlowEngine({
                     onContinue();
                   }
                 }}
-                className="h-12 w-full rounded-xl border border-border bg-white px-4 text-[15px] text-charcoal placeholder:text-secondary/70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+                className="h-12 w-full rounded-xl border border-border bg-white px-4 text-base text-charcoal placeholder:text-secondary/70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
               />
             )}
           </div>

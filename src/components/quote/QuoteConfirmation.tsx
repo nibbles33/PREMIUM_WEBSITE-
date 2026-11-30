@@ -1,19 +1,26 @@
 "use client";
 
+import { Phone } from "lucide-react";
 import Link from "next/link";
 
 const PHONE_DISPLAY = "226-782-6000";
 const PHONE_HREF = "tel:+12267826000";
 
+function firstName(name: string): string {
+  return name.trim().split(/\s+/)[0] ?? "";
+}
+
 /**
  * Shown only after QuoteFlowEngine records a successful submission.
  * No staff profiles and no promised callback window.
+ * This is the only place that says the request was received.
  */
-export default function QuoteConfirmation() {
+export default function QuoteConfirmation({ firstName: name }: { firstName: string }) {
+  const greeting = firstName(name);
   return (
     <div data-quote-complete="true">
-      <h1 className="text-[2rem] font-medium tracking-[-0.04em] text-charcoal sm:text-[2.4rem]">
-        You&apos;re all set.
+      <h1 tabIndex={-1} className="text-[2rem] font-medium tracking-[-0.04em] text-charcoal sm:text-[2.4rem]">
+        Thanks, {greeting}. We&apos;ve received your request.
       </h1>
       <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-secondary sm:text-base">
         We&apos;ve received your information. A licensed Premium Insurance
@@ -55,16 +62,18 @@ export default function QuoteConfirmation() {
           </span>
         </li>
       </ol>
-      <div className="mt-4 flex items-center justify-between gap-4 rounded-2xl bg-charcoal px-4 py-4 text-white">
-        <div>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-gold">
+      <a
+        href={PHONE_HREF}
+        className="mt-4 flex min-h-11 items-center gap-4 rounded-2xl bg-charcoal px-4 py-4 text-white"
+      >
+        <Phone aria-hidden className="h-6 w-6 shrink-0 text-gold" />
+        <span>
+          <span className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-gold">
             Questions in the meantime?
-          </p>
-          <a href={PHONE_HREF} className="text-2xl font-medium tracking-tight">
-            {PHONE_DISPLAY}
-          </a>
-        </div>
-      </div>
+          </span>
+          <span className="text-2xl font-medium tracking-tight">{PHONE_DISPLAY}</span>
+        </span>
+      </a>
       <div className="mt-4 flex flex-wrap gap-2">
         <Link
           href="/get-a-quote/"
