@@ -1,5 +1,7 @@
 "use client";
 
+import { quoteProgressLabel } from "@/lib/quote/progress";
+
 type QuoteProgressProps = {
   total: number;
   current: number;
@@ -11,7 +13,8 @@ export default function QuoteProgress({
   current,
   label,
 }: QuoteProgressProps) {
-  const safeTotal = Math.max(total, 1);
+  const labelParts = quoteProgressLabel(current, total);
+  const safeTotal = labelParts.total;
   const pct = Math.round(((current + 1) / safeTotal) * 100);
 
   return (
@@ -19,7 +22,7 @@ export default function QuoteProgress({
       <div className="mb-2 flex items-center justify-between gap-3 text-[11px] font-medium uppercase tracking-[0.12em] text-secondary">
         <span>{label ?? "Your quote"}</span>
         <span>
-          Step {Math.min(current + 1, safeTotal)} of {safeTotal}
+          Step {labelParts.step} of {safeTotal}
         </span>
       </div>
       <div

@@ -3,8 +3,13 @@
 import { ChevronLeft } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
-import { useQuoteFlow, type SubmitResult } from "@/hooks/useQuoteFlow";
-import type { QuoteAnswers, QuoteCategory, QuoteUrlParams } from "@/lib/quote/types";
+import { useQuoteFlow } from "@/hooks/useQuoteFlow";
+import {
+  postQuoteSubmission,
+  QUOTE_HELP_PHONE_DISPLAY,
+  QUOTE_HELP_PHONE_HREF,
+} from "@/lib/quote/submit";
+import type { QuoteCategory, QuoteUrlParams } from "@/lib/quote/types";
 import { CATEGORY_LABELS } from "@/lib/quote/types";
 import QuoteConfirmation from "./QuoteConfirmation";
 import QuoteOptionButton from "./QuoteOptionButton";
@@ -13,50 +18,28 @@ import QuoteProgress from "./QuoteProgress";
 const SPRING = "cubic-bezier(0.34, 1.56, 0.64, 1)";
 const TRANSITION_MS = 280;
 
+function SubmitErrorText({ message }: { message: string }) {
+  const phone = QUOTE_HELP_PHONE_DISPLAY;
+  const at = message.indexOf(phone);
+  if (at === -1) return message;
+  return (
+    <>
+      {message.slice(0, at)}
+      <a
+        href={QUOTE_HELP_PHONE_HREF}
+        className="font-medium text-gold-dark underline-offset-4 hover:underline"
+      >
+        {phone}
+      </a>
+      {message.slice(at + phone.length)}
+    </>
+  );
+}
+
 type QuoteFlowEngineProps = {
   category: QuoteCategory;
   urlParams: QuoteUrlParams;
 };
-
-async function submitQuote(payload: {
-  category: QuoteCategory;
-  answers: QuoteAnswers;
-  honeypot: string;
-}): Promise<SubmitResult> {
-  const res = await fetch("/api/quote-submit", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      category: payload.category,
-      answers: payload.answers,
-      name: payload.answers.name,
-      phone: payload.answers.phone,
-      email: payload.answers.email,
-      preferredContactMethod: payload.answers.preferredContactMethod,
-      website: payload.honeypot,
-    }),
-  });
-
-  let data: {
-    ok?: boolean;
-    error?: string;
-    fieldErrors?: Record<string, string>;
-  } = {};
-  try {
-    data = await res.json();
-  } catch {
-    return { ok: false, error: "Unexpected server response. Please try again." };
-  }
-
-  if (!res.ok || !data.ok) {
-    return {
-      ok: false,
-      error: data.error || "Something went wrong. Please try again.",
-      fieldErrors: data.fieldErrors,
-    };
-  }
-  return { ok: true };
-}
 
 export default function QuoteFlowEngine({
   category,
@@ -67,7 +50,7 @@ export default function QuoteFlowEngine({
   const flow = useQuoteFlow({
     category,
     urlParams,
-    onSubmit: submitQuote,
+    onSubmit: postQuoteSubmission,
   });
 
   const stepId = flow.currentStep?.id;
@@ -191,6 +174,7 @@ export default function QuoteFlowEngine({
                 placeholder={step.placeholder}
                 autoComplete={step.autoComplete}
                 onChange={(e) => flow.setAnswer(step.id, e.target.value)}
+                disabled={flow.submitting}
                 className="w-full rounded-xl border border-border bg-white px-4 py-3 text-base text-charcoal placeholder:text-secondary/70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
               />
             ) : (
@@ -209,8 +193,9 @@ export default function QuoteFlowEngine({
                 value={value}
                 placeholder={step.placeholder}
                 onChange={(e) => flow.setAnswer(step.id, e.target.value)}
+                disabled={flow.submitting}
                 onKeyDown={(e) => {
-                  if (e.key === "Enter") {
+                  if (e.key === "Enter" && !flow.submitting) {
                     e.preventDefault();
                     onContinue();
                   }
@@ -284,9 +269,19 @@ export default function QuoteFlowEngine({
         </div>
 
         {flow.submitError ? (
-          <p className="mt-4 text-[14px] text-red-700" role="alert">
-            {flow.submitError}
-          </p>
+          <div className="mt-4" role="alert">
+            <p className="text-[14px] leading-relaxed text-red-700">
+              <SubmitErrorText message={flow.submitError} />
+            </p>
+            <button
+              type="button"
+              onClick={() => void flow.submit()}
+              disabled={flow.submitting}
+              className="btn-primary btn-primary-gradient mt-3 inline-flex h-11 min-w-[120px] items-center justify-center rounded-md px-5 text-sm font-medium text-charcoal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-charcoal disabled:opacity-60"
+            >
+              Try again
+            </button>
+          </div>
         ) : null}
       </div>
     </div>

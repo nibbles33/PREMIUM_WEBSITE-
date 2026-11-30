@@ -129,3 +129,26 @@ export function isStepAnswered(
   // Optional steps are "complete enough" to advance even when empty
   return true;
 }
+
+/**
+ * Answers that belong on a lead. A follow-up the customer can no longer see
+ * (because an earlier answer changed) is omitted. Routing keys that are not
+ * step ids, such as vehicleType, are kept.
+ */
+export function answersForLead(
+  steps: QuoteStepDef[],
+  answers: QuoteAnswers,
+  params: QuoteUrlParams,
+): QuoteAnswers {
+  const visibleIds = new Set(
+    getVisibleSteps(steps, answers, params).map((step) => step.id),
+  );
+  const stepIds = new Set(steps.map((step) => step.id));
+  const lead: QuoteAnswers = {};
+  for (const [key, value] of Object.entries(answers)) {
+    if (typeof value !== "string") continue;
+    if (stepIds.has(key) && !visibleIds.has(key)) continue;
+    lead[key] = value;
+  }
+  return lead;
+}
