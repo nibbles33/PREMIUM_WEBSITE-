@@ -95,7 +95,10 @@ export default function FastLane({ preset, onBack }: FastLaneProps) {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     window.scrollTo({ top: 0, left: 0, behavior: reduce ? "auto" : "smooth" });
     const heading = document.querySelector("[data-concept='fast-lane'] h1");
-    if (heading instanceof HTMLElement) heading.focus({ preventScroll: true });
+    if (heading instanceof HTMLElement) {
+      heading.dataset.scriptFocus = "true";
+      heading.focus({ preventScroll: true, focusVisible: false } as FocusOptions);
+    }
   }, [preview]);
 
   function addFiles(list: FileList | File[]) {

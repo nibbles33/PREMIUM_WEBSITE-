@@ -191,9 +191,8 @@ export function fastLaneCopy() {
   return QUOTE_PREVIEW_MODE ? PREVIEW_COPY : CUSTOMER_COPY;
 }
 
-/** Preview and the copy-off state both refuse to claim the request was received. */
 export function fastLaneHeadline(firstName: string): string {
-  return `Thanks, ${firstName}. You're all set.`;
+  return `Thanks, ${firstName}. We've received your request.`;
 }
 
 export type QuoteStage = "opening" | "showroom" | "guided" | "fastlane" | "specialist";

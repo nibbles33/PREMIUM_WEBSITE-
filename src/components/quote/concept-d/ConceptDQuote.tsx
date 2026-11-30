@@ -35,6 +35,11 @@ function scrollQuoteToTop() {
   });
 }
 
+function focusHeadingQuietly(heading: HTMLElement) {
+  heading.dataset.scriptFocus = "true";
+  heading.focus({ preventScroll: true, focusVisible: false } as FocusOptions);
+}
+
 function presetFor(category: QuoteCategory | null): FastLaneCategoryId {
   if (!category) return "unsure";
   return category;
@@ -66,7 +71,7 @@ export default function ConceptDQuote({
     scrollQuoteToTop();
     const focusHeading = () => {
       const heading = stageRef.current?.querySelector("h1");
-      if (heading instanceof HTMLElement) heading.focus({ preventScroll: true });
+      if (heading instanceof HTMLElement) focusHeadingQuietly(heading);
     };
     focusHeading();
     const retry = window.setTimeout(focusHeading, 400);
@@ -357,7 +362,7 @@ export default function ConceptDQuote({
             <div className={styles.visualCopy}>
               <p className={styles.kicker}>{product.kicker}</p>
               <p className={styles.display}>
-                {quoteComplete ? "You're all set." : product.headline}
+                {quoteComplete ? "We've received your request." : product.headline}
               </p>
               <p className={styles.lede}>
                 {quoteComplete ? SHOWCASE_TRUST.afterSubmit : product.lede}
