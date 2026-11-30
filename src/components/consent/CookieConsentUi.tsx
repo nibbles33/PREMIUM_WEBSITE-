@@ -150,30 +150,57 @@ function PreferencesPanel({
 
 function Banner() {
   const { acceptAll, rejectNonEssential, openPreferences } = useConsent();
+  const bannerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const banner = bannerRef.current;
+    if (!banner) return;
+    const apply = () => {
+      document.documentElement.style.setProperty(
+        "--pib-consent-banner-height",
+        `${Math.ceil(banner.getBoundingClientRect().height)}px`,
+      );
+    };
+    apply();
+    const observer = new ResizeObserver(apply);
+    observer.observe(banner);
+    return () => {
+      observer.disconnect();
+      document.documentElement.style.removeProperty("--pib-consent-banner-height");
+    };
+  }, []);
 
   return (
     <div
+      ref={bannerRef}
       className="pib-consent-banner"
       role="region"
-      aria-label="Cookie consent"
+      aria-label="Cookie preferences"
     >
       <div className="pib-consent-banner-inner">
-        <div className="min-w-0 flex-1">
-          <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-gold">
-            Cookies &amp; privacy
-          </p>
-          <p className="mt-2 text-[14px] leading-relaxed text-white/80 sm:text-[15px]">
-            We use necessary storage to run the site. Optional analytics and
-            experience tools help us improve Premium — only if you allow them.{" "}
-            <a
-              href="/privacy-policy/"
-              className="text-gold underline-offset-4 hover:underline"
-            >
+        <div className="pib-consent-copy">
+          <p className="pib-consent-kicker">Cookies &amp; privacy</p>
+          <p className="pib-consent-lead">
+            <span className="pib-consent-lead-full">
+              We use necessary storage to run the site. Optional analytics and
+              experience tools help us improve Premium — only if you allow them.
+            </span>
+            <span className="pib-consent-lead-short">
+              We use optional analytics only if you allow it.
+            </span>{" "}
+            <a href="/privacy-policy/" className="pib-consent-policy">
               Privacy Policy
             </a>
+            <button
+              type="button"
+              className="pib-consent-prefs-inline"
+              onClick={openPreferences}
+            >
+              Preferences
+            </button>
           </p>
         </div>
-        <div className="flex w-full flex-col gap-2 sm:w-auto sm:min-w-[280px] sm:flex-row sm:flex-wrap sm:justify-end">
+        <div className="pib-consent-actions">
           <button
             type="button"
             className="pib-consent-btn-ghost"
