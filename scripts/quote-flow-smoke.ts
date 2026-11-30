@@ -5,7 +5,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
-import { POST } from "../src/app/api/quote-submit/route";
+import { POST, pushLeadToCrm } from "../src/app/api/quote-submit/route";
 import { fastLaneCopy } from "../src/lib/quote/concept-d";
 import { getCategorySteps } from "../src/lib/quote/configs";
 import {
@@ -1099,6 +1099,109 @@ function testFastLaneCallback() {
   })();
 }
 
+async function testCrmSecretHeader() {
+  const lead: NormalizedLead = {
+    category: "auto",
+    answers: {
+      name: "Test User",
+      phone: "519-555-0100",
+      email: "test@example.com",
+      preferredContactMethod: "email",
+    },
+    name: "Test User",
+    phone: "519-555-0100",
+    email: "test@example.com",
+    preferredContactMethod: "email",
+  };
+  const validId = "44444444-4444-4444-8444-444444444444";
+  const originalFetch = globalThis.fetch;
+  const originalWarn = console.warn;
+  const previousAnon = process.env.SUPABASE_ANON_KEY;
+  const previousSecret = process.env.WEBSITE_LEAD_SECRET;
+  const calls: Array<{
+    url: string;
+    headers: Record<string, string>;
+    body: Record<string, unknown>;
+  }> = [];
+  const warnings: string[] = [];
+
+  globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
+    const headers = new Headers(init?.headers);
+    const recorded: Record<string, string> = {};
+    headers.forEach((value, key) => {
+      recorded[key] = value;
+    });
+    calls.push({
+      url: String(input),
+      headers: recorded,
+      body: JSON.parse(String(init?.body)) as Record<string, unknown>,
+    });
+    return new Response("{}", { status: 200 });
+  }) as typeof fetch;
+  console.warn = (...args: unknown[]) => {
+    warnings.push(args.map(String).join(" "));
+  };
+
+  try {
+    process.env.SUPABASE_ANON_KEY = "test-anon-key";
+    process.env.WEBSITE_LEAD_SECRET = "test-website-secret";
+    await pushLeadToCrm(lead, "lead-1", validId);
+    assert.equal(calls.length, 1);
+    assert.equal(
+      calls[0].url,
+      "https://ecoravqvdqtzzdmukweh.supabase.co/functions/v1/website-lead",
+    );
+    assert.equal(calls[0].headers["x-website-secret"], "test-website-secret");
+    assert.equal(calls[0].headers.authorization, "Bearer test-anon-key");
+    assert.equal(calls[0].body.request_id, validId);
+    assert.equal(calls[0].body.name, "Test User");
+    assert.equal(calls[0].body.email, "test@example.com");
+    assert.equal(calls[0].body.phone, "519-555-0100");
+    assert.equal(calls[0].body.lead_type, "auto");
+    assert.equal(calls[0].body.source, "Website");
+    assert.equal(typeof calls[0].body.notes, "string");
+    assert.equal(warnings.length, 0);
+
+    calls.length = 0;
+    delete process.env.WEBSITE_LEAD_SECRET;
+    await pushLeadToCrm(lead, "lead-2", validId);
+    assert.equal(calls.length, 1);
+    assert.equal(Object.hasOwn(calls[0].headers, "x-website-secret"), false);
+    assert.equal(calls[0].body.request_id, validId);
+    assert.equal(warnings.length, 1);
+    assert.match(warnings[0], /WEBSITE_LEAD_SECRET is not set/);
+    assert.equal(warnings[0].includes("test-website-secret"), false);
+    assert.equal(warnings[0].includes("test-anon-key"), false);
+
+    calls.length = 0;
+    warnings.length = 0;
+    process.env.WEBSITE_LEAD_SECRET = "";
+    await pushLeadToCrm(lead, "lead-3", validId);
+    assert.equal(Object.hasOwn(calls[0].headers, "x-website-secret"), false);
+    assert.equal(warnings.length, 1);
+
+    process.env.WEBSITE_LEAD_SECRET = "test-website-secret";
+    calls.length = 0;
+    warnings.length = 0;
+    await pushLeadToCrm(lead, "lead-4", "not-a-uuid");
+    await pushLeadToCrm(lead, "lead-5", null);
+    await pushLeadToCrm(lead, "lead-6", validId);
+    assert.equal(Object.hasOwn(calls[0].body, "request_id"), false);
+    assert.equal(Object.hasOwn(calls[1].body, "request_id"), false);
+    assert.equal(calls[2].body.request_id, validId);
+    assert.equal(warnings.length, 0);
+  } finally {
+    globalThis.fetch = originalFetch;
+    console.warn = originalWarn;
+    if (previousAnon === undefined) delete process.env.SUPABASE_ANON_KEY;
+    else process.env.SUPABASE_ANON_KEY = previousAnon;
+    if (previousSecret === undefined) delete process.env.WEBSITE_LEAD_SECRET;
+    else process.env.WEBSITE_LEAD_SECRET = previousSecret;
+  }
+
+  console.log("✓ CRM push sends the website secret and a UUID request id");
+}
+
 async function main() {
   testBusinessPrefill();
   testAutoMotorcycleSkip();
@@ -1114,6 +1217,7 @@ async function main() {
   await testRequestIdIdempotency();
   await testMissingRequestIdColumnStillSavesOnce();
   await testFastLaneCallback();
+  await testCrmSecretHeader();
   console.log("\nAll quote engine smoke tests passed.");
 }
 
