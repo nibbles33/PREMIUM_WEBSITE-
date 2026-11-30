@@ -21,7 +21,11 @@ import {
 
 export const runtime = "nodejs";
 
-async function pushLeadToCrm(lead: NormalizedLead, leadId: string): Promise<void> {
+export async function pushLeadToCrm(
+  lead: NormalizedLead,
+  leadId: string,
+  requestId?: string | null,
+): Promise<void> {
   const supabaseAnonKey = process.env.SUPABASE_ANON_KEY;
   if (!supabaseAnonKey) {
     console.warn(
@@ -31,14 +35,25 @@ async function pushLeadToCrm(lead: NormalizedLead, leadId: string): Promise<void
     return;
   }
 
+  const headers: Record<string, string> = {
+    "Content-Type": "application/json",
+    Authorization: `Bearer ${supabaseAnonKey}`,
+  };
+  const websiteLeadSecret = process.env.WEBSITE_LEAD_SECRET;
+  if (websiteLeadSecret) {
+    headers["x-website-secret"] = websiteLeadSecret;
+  } else {
+    console.warn(
+      "[quote-submit] WEBSITE_LEAD_SECRET is not set — sending the CRM push without x-website-secret.",
+    );
+  }
+
+  const crmRequestId = readRequestId({ requestId });
   const crmResponse = await fetch(
     "https://ecoravqvdqtzzdmukweh.supabase.co/functions/v1/website-lead",
     {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${supabaseAnonKey}`,
-      },
+      headers,
       body: JSON.stringify({
         name: lead.name,
         email: lead.email,
@@ -47,6 +62,7 @@ async function pushLeadToCrm(lead: NormalizedLead, leadId: string): Promise<void
         lead_type: lead.category,
         source: "Website",
         notes: crmNotesForLead(lead),
+        ...(crmRequestId ? { request_id: crmRequestId } : {}),
       }),
     },
   );
@@ -143,7 +159,7 @@ export async function POST(request: Request) {
       },
       {
         notify: sendLeadNotification,
-        pushCrm: pushLeadToCrm,
+        pushCrm: (lead, leadId) => pushLeadToCrm(lead, leadId, requestId),
       },
     );
     return NextResponse.json(result.body, { status: result.status });
