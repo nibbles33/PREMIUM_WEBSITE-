@@ -46,6 +46,47 @@ export function quoteReplyTo(lead: NormalizedLead): string | undefined {
  * Sends broker notification via Resend. Returns true on success.
  * Missing API key → logs warning and returns false (caller must not fail the request).
  */
+export function renewalDocumentsSubject(name: string): string {
+  return `Documents received — ${name}`;
+}
+
+export function renewalDocumentsBody(count: number): string {
+  return `${count} document(s) were uploaded for this Fast Lane request. Open the lead in Premium CRM to view them.`;
+}
+
+/** Second notice after documents are confirmed. No attachments and no file names. */
+export async function sendRenewalDocumentsNotice(
+  name: string,
+  count: number,
+): Promise<boolean> {
+  const apiKey = process.env.RESEND_API_KEY;
+  const notifyTo = getQuoteNotifyTo();
+  if (!apiKey) {
+    console.warn(
+      "[renewal-upload] RESEND_API_KEY is not set — skipping the document notice.",
+    );
+    return false;
+  }
+  if (count < 1) return false;
+  try {
+    const resend = new Resend(apiKey);
+    const { error } = await resend.emails.send({
+      from: getResendFrom("PremiumIB Quotes"),
+      to: [notifyTo],
+      subject: renewalDocumentsSubject(name),
+      text: renewalDocumentsBody(count),
+    });
+    if (error) {
+      console.error("[renewal-upload] document notice email failed");
+      return false;
+    }
+    return true;
+  } catch {
+    console.error("[renewal-upload] document notice email failed");
+    return false;
+  }
+}
+
 export async function sendLeadNotification(
   lead: NormalizedLead,
   leadId: string,

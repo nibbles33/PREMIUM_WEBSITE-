@@ -70,6 +70,48 @@ function asEmailSent(value: unknown): boolean {
  * Isolated persistence entrypoint — safe to extend later (CRM push, etc.)
  * without touching the quote engine or UI.
  */
+function entryFromAnswers(answers: unknown): string | null {
+  let value = answers;
+  if (typeof value === "string") {
+    try {
+      value = JSON.parse(value) as unknown;
+    } catch {
+      return null;
+    }
+  }
+  if (!value || typeof value !== "object") return null;
+  const entry = (value as { entry?: unknown }).entry;
+  return typeof entry === "string" ? entry : null;
+}
+
+/** Lead row used to authorize a renewal upload. Does not create schema. */
+export async function findQuoteLeadForUpload(requestId: string): Promise<{
+  id: string;
+  name: string;
+  createdAt: number;
+  entry: string | null;
+} | null> {
+  const sql = getSql();
+  const rows = await sql`
+    SELECT id, name, created_at, answers
+    FROM quote_leads
+    WHERE request_id = ${requestId}
+    LIMIT 1
+  `;
+  const row = rows[0];
+  if (!row) return null;
+  const createdAt =
+    row.created_at instanceof Date
+      ? row.created_at.getTime()
+      : Date.parse(String(row.created_at));
+  return {
+    id: String(row.id),
+    name: String(row.name ?? ""),
+    createdAt,
+    entry: entryFromAnswers(row.answers),
+  };
+}
+
 export async function findLeadByRequestId(
   requestId: string,
 ): Promise<SaveLeadResult | null> {
