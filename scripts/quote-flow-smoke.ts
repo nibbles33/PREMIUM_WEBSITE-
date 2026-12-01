@@ -16,6 +16,8 @@ import {
   fastLaneLeadCategory,
   fastLaneLiveEnabled,
   fastLanePosts,
+  renewalDocumentsPrivacyVisible,
+  renewalUploadsEnabled,
   resolveFastLaneMode,
 } from "../src/lib/quote/fastLane";
 import {
@@ -37,6 +39,20 @@ import {
   submissionKeepsAnswers,
 } from "../src/lib/quote/submit";
 import { completeQuoteSubmission } from "../src/lib/quote/submitLead";
+import {
+  RENEWAL_CONSENT_BLOCK,
+  RENEWAL_GENERIC_ERROR,
+  RENEWAL_PARTIAL_MESSAGE,
+  RENEWAL_UPLOAD_TIMEOUT_MS,
+  renewalConfirmation,
+  renewalConsentError,
+  renewalFileSelectionError,
+  uploadRenewalFiles,
+} from "../src/lib/quote/renewalUpload";
+import {
+  handleRenewalUploadComplete,
+  handleRenewalUploadUrl,
+} from "../src/lib/quote/renewalUploadServer";
 import type { QuoteAnswers, QuoteCategory, QuoteUrlParams } from "../src/lib/quote/types";
 import type { NormalizedLead } from "../src/lib/quote/validate";
 import {
@@ -767,8 +783,9 @@ function testFastLaneCallback() {
     path.join(process.cwd(), "src/components/quote/concept-d/FastLane.tsx"),
     "utf8",
   );
-  assert.equal(fastLaneSource.includes("Choose files"), false);
-  assert.equal(fastLaneSource.includes('type="file"'), false);
+  assert.ok(fastLaneSource.includes("uploadsEnabled ? ("));
+  assert.ok(fastLaneSource.includes("RENEWAL_UPLOAD_HEADING"));
+  assert.equal(fastLaneSource.includes("capture="), false);
   assert.equal(fastLaneSource.includes("QUOTE_PREVIEW_MODE"), false);
   assert.equal(fastLaneSource.includes(FAST_LANE_CALL_LABEL), false);
   assert.ok(fastLaneSource.includes("FAST_LANE_CALL_LABEL"));
@@ -1202,6 +1219,431 @@ async function testCrmSecretHeader() {
   console.log("✓ CRM push sends the website secret and a UUID request id");
 }
 
+async function testRenewalUploads() {
+  const requestId = "44444444-4444-4444-8444-444444444444";
+  const fileId = "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee";
+  const pdf = { name: "policy.pdf", size: 1200, type: "application/pdf" };
+  const now = Date.now();
+
+  assert.equal(RENEWAL_UPLOAD_TIMEOUT_MS, 20_000);
+  assert.equal(
+    renewalUploadsEnabled({
+      vercelEnv: "preview",
+      fastLaneLive: "true",
+      uploadEnabled: "true",
+    }),
+    false,
+  );
+  assert.equal(
+    renewalUploadsEnabled({ vercelEnv: "production", uploadEnabled: "true" }),
+    false,
+  );
+  assert.equal(
+    renewalUploadsEnabled({
+      vercelEnv: "production",
+      fastLaneLive: "true",
+      uploadEnabled: "false",
+    }),
+    false,
+  );
+  assert.equal(
+    renewalUploadsEnabled({ vercelEnv: "production", fastLaneLive: "true" }),
+    false,
+  );
+  assert.equal(
+    renewalUploadsEnabled({
+      vercelEnv: "production",
+      fastLaneLive: "TRUE",
+      uploadEnabled: "true",
+    }),
+    false,
+  );
+  assert.equal(
+    renewalUploadsEnabled({
+      vercelEnv: "production",
+      fastLaneLive: "true",
+      uploadEnabled: "true",
+    }),
+    true,
+  );
+  assert.equal(
+    renewalDocumentsPrivacyVisible({ vercelEnv: "preview", uploadEnabled: "true" }),
+    false,
+  );
+  assert.equal(
+    renewalDocumentsPrivacyVisible({ vercelEnv: "production", uploadEnabled: "true" }),
+    true,
+  );
+
+  const privacy = fs.readFileSync(
+    path.join(process.cwd(), "src/app/privacy-policy/page.tsx"),
+    "utf8",
+  );
+  assert.ok(privacy.includes("Documents you upload"));
+  assert.ok(privacy.includes("renewalDocumentsPrivacyVisible()"));
+  assert.ok(privacy.includes("stored privately in Canada."));
+
+  assert.equal(
+    renewalFileSelectionError([pdf, pdf, pdf, pdf]),
+    "You can upload up to 3 files.",
+  );
+  assert.equal(
+    renewalFileSelectionError([
+      { name: "big.pdf", size: 11 * 1024 * 1024, type: "application/pdf" },
+    ]),
+    "Each file must be 10 MB or less.",
+  );
+  assert.equal(
+    renewalFileSelectionError([{ name: "note.txt", size: 20, type: "text/plain" }]),
+    "Please upload a PDF, JPG, or PNG.",
+  );
+  assert.equal(renewalConsentError(1, false), RENEWAL_CONSENT_BLOCK);
+  assert.equal(renewalConsentError(0, false), null);
+  assert.equal(renewalConsentError(1, true), null);
+
+  const liveLead = {
+    id: "lead-1",
+    name: "Test User",
+    createdAt: now - 1_000,
+    entry: "fast-lane",
+  };
+  function uploadRequest(body: unknown) {
+    return new Request("http://localhost/api/renewal-upload-url", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "x-forwarded-for": "203.0.113.8, 10.0.0.1",
+      },
+      body: JSON.stringify(body),
+    });
+  }
+
+  const blockedLookups: string[] = [];
+  for (const env of [
+    { vercelEnv: "preview", uploadEnabled: "true", websiteLeadSecret: "secret" },
+    { vercelEnv: "production", uploadEnabled: "false", websiteLeadSecret: "secret" },
+    { vercelEnv: "production", websiteLeadSecret: "secret" },
+  ]) {
+    const response = await handleRenewalUploadUrl(uploadRequest({ request_id: requestId, files: [pdf] }), {
+      env,
+      findLead: async () => {
+        blockedLookups.push("lookup");
+        return liveLead;
+      },
+      fetchImpl: async () => {
+        throw new Error("CRM must not be called");
+      },
+    });
+    assert.equal(response.status, 403);
+    const blocked = await response.json();
+    assert.equal(blocked.error, RENEWAL_GENERIC_ERROR);
+  }
+  assert.equal(blockedLookups.length, 0);
+
+  async function deniedCase(lead: typeof liveLead | null) {
+    let called = false;
+    const response = await handleRenewalUploadUrl(
+      uploadRequest({ request_id: requestId, files: [pdf] }),
+      {
+        now: () => now,
+        env: { vercelEnv: "production", uploadEnabled: "true", websiteLeadSecret: "secret" },
+        findLead: async () => lead,
+        rateLimit: async () => ({ allowed: true }),
+        fetchImpl: async () => {
+          called = true;
+          return Response.json({ ok: true });
+        },
+      },
+    );
+    assert.equal(response.status, 403);
+    assert.equal(called, false);
+    const body = await response.json();
+    assert.equal(body.error, RENEWAL_GENERIC_ERROR);
+  }
+  await deniedCase(null);
+  await deniedCase({ ...liveLead, createdAt: now - 31 * 60 * 1000 });
+  await deniedCase({ ...liveLead, entry: "guided" });
+
+  const originalError = console.error;
+  const originalWarn = console.warn;
+  const logged: unknown[][] = [];
+  console.error = (...args: unknown[]) => {
+    logged.push(args);
+  };
+  console.warn = (...args: unknown[]) => {
+    logged.push(args);
+  };
+  try {
+    let fetches = 0;
+    const missingSecret = await handleRenewalUploadUrl(
+      uploadRequest({ request_id: requestId, files: [pdf] }),
+      {
+        now: () => now,
+        env: { vercelEnv: "production", uploadEnabled: "true", websiteLeadSecret: "" },
+        findLead: async () => liveLead,
+        rateLimit: async () => ({ allowed: true }),
+        fetchImpl: async () => {
+          fetches += 1;
+          return Response.json({ ok: true });
+        },
+      },
+    );
+    assert.equal(fetches, 0);
+    assert.equal(missingSecret.status, 502);
+    const missingBody = await missingSecret.json();
+    assert.equal(missingBody.error, RENEWAL_GENERIC_ERROR);
+    assert.equal(
+      logged.filter((line) =>
+        String(line[0]).includes("WEBSITE_LEAD_SECRET is not set"),
+      ).length,
+      1,
+    );
+
+    const leak = "PDF contains JavaScript SECRET-LEAK";
+    const leaked = await handleRenewalUploadUrl(
+      uploadRequest({ request_id: requestId, files: [pdf] }),
+      {
+        now: () => now,
+        env: { vercelEnv: "production", uploadEnabled: "true", websiteLeadSecret: "secret" },
+        findLead: async () => liveLead,
+        rateLimit: async () => ({ allowed: true }),
+        fetchImpl: async () =>
+          new Response(JSON.stringify({ ok: false, error: leak }), { status: 400 }),
+      },
+    );
+    const leakedText = await leaked.text();
+    assert.equal(leakedText.includes(leak), false);
+    assert.equal(leakedText.includes("SECRET-LEAK"), false);
+    assert.equal(leaked.status, 502);
+
+    const html = await handleRenewalUploadUrl(
+      uploadRequest({ request_id: requestId, files: [pdf] }),
+      {
+        now: () => now,
+        env: { vercelEnv: "production", uploadEnabled: "true", websiteLeadSecret: "secret" },
+        findLead: async () => liveLead,
+        rateLimit: async () => ({ allowed: true }),
+        fetchImpl: async () => new Response("<html>secret stack</html>", { status: 502 }),
+      },
+    );
+    const htmlText = await html.text();
+    assert.equal(htmlText.includes("secret stack"), false);
+
+    const timed = await handleRenewalUploadUrl(
+      uploadRequest({ request_id: requestId, files: [pdf] }),
+      {
+        now: () => now,
+        timeoutMs: 30,
+        env: { vercelEnv: "production", uploadEnabled: "true", websiteLeadSecret: "secret" },
+        findLead: async () => liveLead,
+        rateLimit: async () => ({ allowed: true }),
+        fetchImpl: (_input, init) =>
+          new Promise((_resolve, reject) => {
+            init?.signal?.addEventListener("abort", () => {
+              const err = new Error("aborted");
+              err.name = "AbortError";
+              reject(err);
+            });
+          }),
+      },
+    );
+    const timedText = await timed.text();
+    assert.equal(timed.status, 502);
+    assert.equal(timedText.includes("AbortError"), false);
+  } finally {
+    console.error = originalError;
+    console.warn = originalWarn;
+  }
+
+  const order: string[] = [];
+  const emails: Array<{ name: string; count: number }> = [];
+  const quote = await postQuoteSubmission(
+    {
+      category: "review",
+      answers: buildFastLaneAnswers({
+        name: "Test User",
+        phone: "519-555-0100",
+        email: "",
+        preference: "phone",
+        lineLabel: "Not sure",
+        renewalTimeframe: "Not sure",
+      }),
+      honeypot: "",
+      requestId,
+      entry: "fast-lane",
+    },
+    {
+      fetchImpl: async () => {
+        order.push("callback");
+        return Response.json({ ok: true });
+      },
+    },
+  );
+  assert.equal(quote.ok, true);
+
+  const crmCalls: Array<{ url: string; secret: string | null; ip: string | null; body: unknown }> = [];
+  const handlerDeps = {
+    now: () => now,
+    env: {
+      vercelEnv: "production",
+      uploadEnabled: "true",
+      websiteLeadSecret: "test-website-secret",
+    },
+    findLead: async () => liveLead,
+    rateLimit: async () => ({ allowed: true as const }),
+    sendDocumentsNotice: async (name: string, count: number) => {
+      emails.push({ name, count });
+      return true;
+    },
+    fetchImpl: async (input: RequestInfo | URL, init?: RequestInit) => {
+      const url = String(input);
+      crmCalls.push({
+        url,
+        secret: new Headers(init?.headers).get("x-website-secret"),
+        ip: new Headers(init?.headers).get("x-client-ip"),
+        body: JSON.parse(String(init?.body)),
+      });
+      if (url.endsWith("/renewal-upload-url")) {
+        return Response.json({
+          ok: true,
+          request_id: requestId,
+          uploads: [
+            {
+              fileId,
+              name: "policy.pdf",
+              uploadUrl: "https://signed.example/policy",
+            },
+          ],
+        });
+      }
+      return Response.json({
+        ok: true,
+        lead_id: "lead-secret",
+        results: [
+          {
+            fileId,
+            name: "policy.pdf",
+            success: true,
+            error: "SHOULD-NOT-LEAK",
+          },
+        ],
+      });
+    },
+  };
+
+  const uploaded = await uploadRenewalFiles({
+    requestId,
+    files: [
+      {
+        key: "doc-1",
+        name: "policy.pdf",
+        size: 1200,
+        type: "application/pdf",
+        body: new Blob(["%PDF"]),
+      },
+    ],
+    putFile: async ({ uploadUrl, onProgress }) => {
+      order.push(`put:${uploadUrl}`);
+      onProgress(100);
+    },
+    fetchImpl: async (input, init) => {
+      const url = String(input);
+      order.push(url);
+      const headers = new Headers(init?.headers);
+      headers.set("x-forwarded-for", "203.0.113.8, 10.0.0.1");
+      const request = new Request(`http://localhost${url}`, { ...init, headers });
+      if (url === "/api/renewal-upload-url") {
+        return handleRenewalUploadUrl(request, handlerDeps);
+      }
+      const response = await handleRenewalUploadComplete(request, handlerDeps);
+      const text = await response.clone().text();
+      assert.equal(text.includes("SHOULD-NOT-LEAK"), false);
+      assert.equal(text.includes("lead-secret"), false);
+      assert.equal(text.includes("lead_id"), false);
+      return response;
+    },
+  });
+  const note = renewalConfirmation({ confirmed: uploaded.confirmed, attempted: 1 });
+  assert.equal(note.received, "Documents received: 1");
+  assert.equal(note.partial, null);
+  assert.deepEqual(order, [
+    "callback",
+    "/api/renewal-upload-url",
+    "put:https://signed.example/policy",
+    "/api/renewal-upload-complete",
+  ]);
+  assert.equal(emails.length, 1);
+  assert.deepEqual(emails[0], { name: "Test User", count: 1 });
+  assert.equal(crmCalls[0]?.secret, "test-website-secret");
+  assert.equal(crmCalls[0]?.ip, "203.0.113.8");
+  assert.equal(crmCalls.length, 2);
+
+  const failedEmails: unknown[] = [];
+  const failedOrder: string[] = [];
+  const failedQuote = await postQuoteSubmission(
+    {
+      category: "review",
+      answers: buildFastLaneAnswers({
+        name: "Test User",
+        phone: "519-555-0100",
+        email: "",
+        preference: "phone",
+        lineLabel: "Not sure",
+        renewalTimeframe: "Not sure",
+      }),
+      honeypot: "",
+      requestId,
+      entry: "fast-lane",
+    },
+    {
+      fetchImpl: async () => Response.json({ ok: true }),
+    },
+  );
+  assert.equal(failedQuote.ok, true);
+  const failedUpload = await uploadRenewalFiles({
+    requestId,
+    files: [
+      {
+        key: "doc-2",
+        name: "policy.pdf",
+        size: 1200,
+        type: "application/pdf",
+        body: new Blob(["%PDF"]),
+      },
+    ],
+    putFile: async () => {
+      throw new Error("upload failed");
+    },
+    onFailed: async () => "skip",
+    fetchImpl: async (input, init) => {
+      const url = String(input);
+      failedOrder.push(url);
+      const request = new Request(`http://localhost${url}`, init);
+      if (url === "/api/renewal-upload-complete") {
+        return handleRenewalUploadComplete(request, {
+          ...handlerDeps,
+          sendDocumentsNotice: async () => {
+            failedEmails.push("sent");
+            return true;
+          },
+        });
+      }
+      return handleRenewalUploadUrl(request, handlerDeps);
+    },
+  });
+  const failedNote = renewalConfirmation({
+    confirmed: failedUpload.confirmed,
+    attempted: 1,
+  });
+  assert.equal(failedQuote.ok, true);
+  assert.equal(failedNote.received, null);
+  assert.equal(failedNote.partial, RENEWAL_PARTIAL_MESSAGE);
+  assert.equal(failedOrder.includes("/api/renewal-upload-complete"), false);
+  assert.equal(failedEmails.length, 0);
+
+  console.log("✓ renewal uploads stay behind the live flag and the CRM boundary");
+}
+
 async function main() {
   testBusinessPrefill();
   testAutoMotorcycleSkip();
@@ -1218,6 +1660,7 @@ async function main() {
   await testMissingRequestIdColumnStillSavesOnce();
   await testFastLaneCallback();
   await testCrmSecretHeader();
+  await testRenewalUploads();
   console.log("\nAll quote engine smoke tests passed.");
 }
 

@@ -1,10 +1,13 @@
 // Privacy policy content ported from premiumib.com — recommend legal review before this is treated as final for the new domain/site.
 
 import type { Metadata } from "next";
+import { renewalDocumentsPrivacyVisible } from "@/lib/quote/fastLane";
 import { buildPageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import Header from "@/components/Header";
 import RevealOnScroll from "@/components/RevealOnScroll";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Privacy Policy | Premium Insurance Brokers",
@@ -714,6 +717,30 @@ export default function PrivacyPolicyPage() {
                     </li>
                   </ul>
                 </section>
+
+                {renewalDocumentsPrivacyVisible() ? (
+                  <section aria-labelledby="privacy-documents-heading">
+                    <h2
+                      id="privacy-documents-heading"
+                      className="text-xl font-medium tracking-tight text-charcoal sm:text-2xl"
+                    >
+                      Documents you upload
+                    </h2>
+                    <p className="mt-4">
+                      If you choose to upload your current insurance policy or
+                      renewal documents through our website, we use them only to
+                      review your coverage and prepare options for you.
+                    </p>
+                    <ul className="mt-3 list-disc space-y-1.5 pl-5">
+                      <li>Your files are sent over an encrypted connection and stored privately in Canada.</li>
+                      <li>They are accessible only to authorized Premium Insurance Brokers staff, and each access is logged.</li>
+                      <li>If we don&apos;t place coverage for you, uploaded documents are deleted automatically 90 days after your request is closed.</li>
+                      <li>If you become a client, documents are kept as part of your client file in line with our record-keeping obligations.</li>
+                      <li>Please upload only your own insurance documents. Avoid uploading documents about other people without their permission.</li>
+                      <li>To request a copy or deletion of your uploaded documents, contact info@premiumib.com or call 226-782-6000.</li>
+                    </ul>
+                  </section>
+                ) : null}
 
                 <section aria-labelledby="privacy-contact-heading">
                   <h2

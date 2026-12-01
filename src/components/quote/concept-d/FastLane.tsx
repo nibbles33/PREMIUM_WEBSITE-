@@ -34,12 +34,29 @@ import {
   createSubmissionAttempt,
   postQuoteSubmission,
 } from "@/lib/quote/submit";
+import {
+  RENEWAL_CONSENT_TEXT,
+  RENEWAL_SHARE_LINE,
+  RENEWAL_UPLOAD_HEADING,
+  RENEWAL_UPLOAD_HELPER,
+  formatFileSize,
+  renewalConfirmation,
+  renewalConsentError,
+  renewalFileSelectionError,
+  uploadRenewalFiles,
+} from "@/lib/quote/renewalUpload";
 import styles from "./concept-d.module.css";
 
 type FastLaneProps = {
   preset: FastLaneCategoryId;
   mode: FastLaneMode;
+  uploadsEnabled: boolean;
   onBack: () => void;
+};
+
+type SelectedDoc = {
+  key: string;
+  file: File;
 };
 
 function nameError(value: string): string | null {
@@ -60,9 +77,10 @@ function emailError(value: string, preference: "phone" | "email"): string | null
 /**
  * The server decides the mode. Preview confirms locally. Live posts one
  * callback. Production without the live flag offers a phone call instead.
- * Uploads are not shown and are not sent.
+ * Uploads appear only when the server says this Fast Lane is live and
+ * document upload is enabled.
  */
-export default function FastLane({ preset, mode, onBack }: FastLaneProps) {
+export default function FastLane({ preset, mode, uploadsEnabled, onBack }: FastLaneProps) {
   const copy = fastLaneCopy(mode);
   const attemptRef = useRef(createSubmissionAttempt());
   const [name, setName] = useState("");
@@ -80,6 +98,16 @@ export default function FastLane({ preset, mode, onBack }: FastLaneProps) {
   const [preview, setPreview] = useState<{ first: string; category: FastLaneCategoryId } | null>(
     null,
   );
+  const [docs, setDocs] = useState<SelectedDoc[]>([]);
+  const [docError, setDocError] = useState<string | null>(null);
+  const [consent, setConsent] = useState(false);
+  const [progress, setProgress] = useState<Record<string, number>>({});
+  const [failedKeys, setFailedKeys] = useState<string[]>([]);
+  const [docResult, setDocResult] = useState<{ received: string | null; partial: string | null } | null>(
+    null,
+  );
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const decisions = useRef(new Map<string, (choice: "retry" | "skip") => void>());
 
   useEffect(() => {
     if (!preview) return;
@@ -94,6 +122,57 @@ export default function FastLane({ preset, mode, onBack }: FastLaneProps) {
 
   function markEdited() {
     attemptRef.current.noteEdit();
+  }
+
+  function chooseFiles(list: FileList | null) {
+    if (!list || sending) return;
+    const incoming = Array.from(list).map((file) => ({
+      key: crypto.randomUUID(),
+      file,
+    }));
+    const next = [...docs, ...incoming];
+    const problem = renewalFileSelectionError(
+      next.map((item) => ({
+        name: item.file.name,
+        size: item.file.size,
+        type: item.file.type,
+      })),
+    );
+    if (problem) {
+      setDocError(problem);
+    } else {
+      setDocs(next);
+      setDocError(null);
+    }
+    if (fileInputRef.current) fileInputRef.current.value = "";
+  }
+
+  function removeDoc(key: string) {
+    if (sending) return;
+    const next = docs.filter((item) => item.key !== key);
+    setDocs(next);
+    if (next.length === 0) setConsent(false);
+    setDocError(
+      renewalFileSelectionError(
+        next.map((item) => ({
+          name: item.file.name,
+          size: item.file.size,
+          type: item.file.type,
+        })),
+      ),
+    );
+  }
+
+  function retryDoc(key: string) {
+    setFailedKeys((current) => current.filter((item) => item !== key));
+    decisions.current.get(key)?.("retry");
+    decisions.current.delete(key);
+  }
+
+  function skipFailedDocs() {
+    for (const resolve of decisions.current.values()) resolve("skip");
+    decisions.current.clear();
+    setFailedKeys([]);
   }
 
   function syncField(field: "name" | "phone" | "email", message: string | null) {
@@ -119,10 +198,24 @@ export default function FastLane({ preset, mode, onBack }: FastLaneProps) {
       next.email = emailProblem;
       setMore(true);
     }
+    const fileProblem = uploadsEnabled
+      ? renewalFileSelectionError(
+          docs.map((item) => ({
+            name: item.file.name,
+            size: item.file.size,
+            type: item.file.type,
+          })),
+        )
+      : null;
+    const consentProblem = uploadsEnabled
+      ? renewalConsentError(docs.length, consent)
+      : null;
+    if (uploadsEnabled) setDocError(fileProblem);
+    if (consentProblem) next.consent = consentProblem;
     setAttempted(true);
     setErrors(next);
     setSubmitError(null);
-    if (Object.keys(next).length) return;
+    if (fileProblem || Object.keys(next).length) return;
     const first = name.trim().split(/\s+/)[0] || name.trim();
     if (!fastLanePosts(mode)) {
       if (mode === "preview") setPreview({ first, category });
@@ -148,11 +241,47 @@ export default function FastLane({ preset, mode, onBack }: FastLaneProps) {
       entry: "fast-lane",
     });
     attemptRef.current.end(result.ok);
-    setSending(false);
     if (!result.ok) {
+      setSending(false);
       setSubmitError(result.error);
       return;
     }
+    let received: string | null = null;
+    let partial: string | null = null;
+    if (uploadsEnabled && docs.length > 0) {
+      try {
+        const uploaded = await uploadRenewalFiles({
+          requestId,
+          files: docs.map((item) => ({
+            key: item.key,
+            name: item.file.name,
+            size: item.file.size,
+            type: item.file.type || "application/octet-stream",
+            body: item.file,
+          })),
+          onProgress: (key, pct) => {
+            setProgress((current) => ({ ...current, [key]: pct }));
+          },
+          onFailed: (key) => {
+            setFailedKeys((current) => (current.includes(key) ? current : [...current, key]));
+            return new Promise((resolve) => {
+              decisions.current.set(key, resolve);
+            });
+          },
+        });
+        const note = renewalConfirmation({
+          confirmed: uploaded.confirmed,
+          attempted: docs.length,
+        });
+        received = note.received;
+        partial = note.partial;
+      } catch {
+        partial = renewalConfirmation({ confirmed: 0, attempted: docs.length }).partial;
+      }
+    }
+    setFailedKeys([]);
+    setDocResult(received || partial ? { received, partial } : null);
+    setSending(false);
     setPreview({ first, category });
   }
 
@@ -184,6 +313,12 @@ export default function FastLane({ preset, mode, onBack }: FastLaneProps) {
           <p className={styles.kicker} style={{ color: "#8a6d12" }}>
             What happens next
           </p>
+          {docResult?.received ? <p className={styles.received}>{docResult.received}</p> : null}
+          {docResult?.partial ? (
+            <p className={styles.error} role="alert">
+              {docResult.partial}
+            </p>
+          ) : null}
           <ol className={styles.steps}>
             {CONFIRM_STEPS.map((step, index) => (
               <li key={step.title}>
@@ -416,6 +551,110 @@ export default function FastLane({ preset, mode, onBack }: FastLaneProps) {
             ) : null}
           </div>
         ) : null}
+        {uploadsEnabled ? (
+          <div className={styles.drop}>
+            <div className={styles.dropCopy}>
+              <strong>{RENEWAL_UPLOAD_HEADING}</strong>
+              <span>{RENEWAL_UPLOAD_HELPER}</span>
+            </div>
+            <label className={styles.fileBtn}>
+              Choose files
+              <input
+                ref={fileInputRef}
+                className={styles.fileInput}
+                type="file"
+                accept="application/pdf,image/jpeg,image/png"
+                multiple
+                disabled={sending}
+                onChange={(event) => chooseFiles(event.target.files)}
+              />
+            </label>
+            {docs.length > 0 ? (
+              <ul className={styles.fileList}>
+                {docs.map((item) => (
+                  <li key={item.key}>
+                    <span>
+                      {item.file.name}{" "}
+                      <span className={styles.fileMeta}>{formatFileSize(item.file.size)}</span>
+                      {sending ? (
+                        <span className={styles.progress} aria-hidden="true">
+                          <span style={{ width: `${progress[item.key] ?? 0}%` }} />
+                        </span>
+                      ) : null}
+                      {sending ? (
+                        <span className={styles.fileMeta}>
+                          {failedKeys.includes(item.key)
+                            ? "Couldn't upload"
+                            : `${progress[item.key] ?? 0}%`}
+                        </span>
+                      ) : null}
+                    </span>
+                    {failedKeys.includes(item.key) ? (
+                      <button type="button" className={styles.textBtn} onClick={() => retryDoc(item.key)}>
+                        Retry
+                      </button>
+                    ) : (
+                      <button
+                        type="button"
+                        className={styles.textBtn}
+                        onClick={() => removeDoc(item.key)}
+                        disabled={sending}
+                      >
+                        Remove
+                      </button>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+            {docs.length > 0 ? (
+              <label className={styles.consent}>
+                <input
+                  type="checkbox"
+                  checked={consent}
+                  disabled={sending}
+                  onChange={(event) => {
+                    setConsent(event.target.checked);
+                    if (event.target.checked) {
+                      setErrors((current) => {
+                        if (!current.consent) return current;
+                        const next = { ...current };
+                        delete next.consent;
+                        return next;
+                      });
+                    }
+                  }}
+                />
+                <span>
+                  {RENEWAL_CONSENT_TEXT}{" "}
+                  <Link
+                    href={SHOWCASE_TRUST.privacyHref}
+                    onClick={(event) => event.stopPropagation()}
+                  >
+                    Privacy Policy
+                  </Link>
+                </span>
+              </label>
+            ) : null}
+            {docError ? (
+              <p className={styles.error} role="alert">
+                {docError}
+              </p>
+            ) : null}
+            {errors.consent ? (
+              <p className={styles.error} role="alert">
+                {errors.consent}
+              </p>
+            ) : null}
+            {failedKeys.length > 0 ? (
+              <button type="button" className={styles.textBtn} onClick={skipFailedDocs}>
+                Continue without the failed files
+              </button>
+            ) : null}
+          </div>
+        ) : mode === "preview" ? null : (
+          <p className={styles.shareLine}>{RENEWAL_SHARE_LINE}</p>
+        )}
         <div className={styles.submitBar}>
           {mode === "unavailable" ? (
             <a className={styles.submit} href={QUOTE_HELP_PHONE_HREF}>

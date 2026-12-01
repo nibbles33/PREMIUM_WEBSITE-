@@ -67,10 +67,12 @@ export default function ConceptDQuote({
   seed,
   view,
   fastLaneMode,
+  uploadsEnabled,
 }: {
   seed: QuoteSessionSeed;
   view: string | null;
   fastLaneMode: FastLaneMode;
+  uploadsEnabled: boolean;
 }) {
   const session = useQuoteSession(seed);
   const stageRef = useRef<HTMLDivElement>(null);
@@ -455,6 +457,7 @@ export default function ConceptDQuote({
           key={`${fastFrom}-${fastPreset}`}
           preset={fastPreset}
           mode={fastLaneMode}
+          uploadsEnabled={uploadsEnabled}
           onBack={backFromFastLane}
         />
       ) : null}

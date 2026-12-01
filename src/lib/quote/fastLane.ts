@@ -49,6 +49,33 @@ export function fastLanePosts(mode: FastLaneMode): boolean {
   return mode === "live";
 }
 
+/**
+ * The upload block is shown only for a live Fast Lane whose
+ * FAST_LANE_UPLOAD_ENABLED is exactly "true".
+ */
+export function renewalUploadsEnabled(env?: {
+  vercelEnv?: string;
+  fastLaneLive?: string;
+  uploadEnabled?: string;
+}): boolean {
+  const uploadEnabled = env
+    ? env.uploadEnabled
+    : process.env.FAST_LANE_UPLOAD_ENABLED;
+  return resolveFastLaneMode(env) === "live" && uploadEnabled === "true";
+}
+
+/** Privacy copy goes live with uploads, and only on production. */
+export function renewalDocumentsPrivacyVisible(env?: {
+  vercelEnv?: string;
+  uploadEnabled?: string;
+}): boolean {
+  const vercelEnv = env ? env.vercelEnv : process.env.VERCEL_ENV;
+  const uploadEnabled = env
+    ? env.uploadEnabled
+    : process.env.FAST_LANE_UPLOAD_ENABLED;
+  return vercelEnv === "production" && uploadEnabled === "true";
+}
+
 export function fastLaneLeadCategory(lineId: string): LeadCategory {
   return PRODUCT_CATEGORIES.has(lineId as QuoteCategory)
     ? (lineId as QuoteCategory)

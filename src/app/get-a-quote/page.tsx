@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import Header from "@/components/Header";
 import ConceptDQuote from "@/components/quote/concept-d/ConceptDQuote";
 import { resolveQuoteEntry } from "@/lib/quote/entry";
-import { resolveFastLaneMode } from "@/lib/quote/fastLane";
+import { renewalUploadsEnabled, resolveFastLaneMode } from "@/lib/quote/fastLane";
 import { parseQuoteSearchParams } from "@/lib/quote/showcase";
 import { buildPageMetadata } from "@/lib/seo";
 
@@ -49,6 +49,7 @@ export default async function GetAQuotePage({
           seed={seed}
           view={view}
           fastLaneMode={resolveFastLaneMode()}
+          uploadsEnabled={renewalUploadsEnabled()}
         />
       </main>
     </>
