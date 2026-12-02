@@ -735,7 +735,7 @@ export default function PrivacyPolicyPage() {
                       <li>Your files are sent over an encrypted connection and stored privately in Canada.</li>
                       <li>They are accessible only to authorized Premium Insurance Brokers staff, and each access is logged.</li>
                       <li>If we don&apos;t place coverage for you, uploaded documents are deleted automatically 90 days after your request is closed.</li>
-                      <li>If you become a client, documents are kept as part of your client file in line with our record-keeping obligations.</li>
+                      <li>If you become a client, we keep your documents with your records.</li>
                       <li>Please upload only your own insurance documents. Avoid uploading documents about other people without their permission.</li>
                       <li>To request a copy or deletion of your uploaded documents, contact info@premiumib.com or call 226-782-6000.</li>
                     </ul>
