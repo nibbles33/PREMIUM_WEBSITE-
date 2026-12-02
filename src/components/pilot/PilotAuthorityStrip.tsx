@@ -17,14 +17,14 @@ const LABEL_CLASS =
  * Continuous proof strip — Google live proof replaces the oversized Oracle cell.
  * Oracle RMS remains in hero / Windsor story / company identity.
  *
- * Live Google rating uses the same typographic prominence as 2,700+ / 31+ / 9.
+ * Live Google rating uses the same typographic prominence as 2,700+ / 31+ / 8.
  * Fallback never presents baseline 4.7 / 82 as live data.
  *
  * Note: "50+ Insurance Carriers" is intentionally NOT shown until owner confirms
  * the claim (repo currently lists 43 unique partners in allPartners).
  */
 export default function PilotAuthorityStrip({ googleRating }: Props) {
-  const { clients, combinedExperience, awards, google } = HOMEPAGE_AUTHORITY;
+  const { clients, awards, google } = HOMEPAGE_AUTHORITY;
   const isLive = googleRating.status === "live";
 
   return (
@@ -56,8 +56,8 @@ export default function PilotAuthorityStrip({ googleRating }: Props) {
 
           <li className="flex min-h-[118px] flex-col justify-center border-t border-border/70 px-3 py-5 sm:min-h-[136px] sm:px-5 sm:py-7 lg:min-h-[148px] lg:border-l lg:border-t-0 lg:px-7">
             <CountUpStat
-              value={9}
-              ariaLabel="9 awards and recognition"
+              value={Number(awards.value)}
+              ariaLabel={`${awards.value} awards and recognition`}
               className={VALUE_CLASS}
             />
             <p className={LABEL_CLASS}>Awards &amp; recognition</p>

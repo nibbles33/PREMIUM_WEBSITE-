@@ -10,6 +10,9 @@ import {
   useState,
   type KeyboardEvent,
 } from "react";
+import MarkedPhotoSlot, {
+  isRepeatedCarPhoto,
+} from "@/components/pilot/MarkedPhotoSlot";
 import PremiumPilotButton from "@/components/pilot/PremiumPilotButton";
 import RevealOnScroll from "@/components/RevealOnScroll";
 import {
@@ -301,6 +304,8 @@ export default function PilotPersonalFilmstrip() {
           <ul className="pilot-personal-editorial-track">
             {ITEMS.map((item, index) => {
               const photo = getFilmstripPhoto(item.slug);
+              const showCarPlaceholder =
+                item.slug === "auto-insurance" || isRepeatedCarPhoto(photo?.src);
               const isActive = index === activeIndex;
               return (
                 <li
@@ -320,7 +325,7 @@ export default function PilotPersonalFilmstrip() {
                     aria-current={isActive ? "true" : undefined}
                   >
                     <div className="relative aspect-[4/5] w-full sm:aspect-[5/6] lg:aspect-[4/5]">
-                      {photo ? (
+                      {photo && !showCarPlaceholder ? (
                         <Image
                           src={photo.src}
                           alt={PRODUCT_IMAGE_ALT[item.slug] || `${item.label} insurance coverage`}
@@ -331,8 +336,18 @@ export default function PilotPersonalFilmstrip() {
                           className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
                           draggable={false}
                         />
-                      ) : null}
-                      <div className="absolute inset-0 bg-gradient-to-t from-charcoal/85 via-charcoal/20 to-transparent" />
+                      ) : (
+                        <MarkedPhotoSlot
+                          label={`${item.label} photo coming soon`}
+                        />
+                      )}
+                      <div
+                        className={`absolute inset-0 ${
+                          showCarPlaceholder
+                            ? "bg-gradient-to-t from-charcoal/80 via-transparent to-transparent"
+                            : "bg-gradient-to-t from-charcoal/85 via-charcoal/20 to-transparent"
+                        }`}
+                      />
                       <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5">
                         <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-gold">
                           Personal
@@ -365,13 +380,17 @@ export default function PilotPersonalFilmstrip() {
                 role="tab"
                 aria-selected={index === activeIndex}
                 aria-label={`Show ${item.label}`}
-                className={`min-h-[11px] min-w-[11px] rounded-full transition-all duration-300 ${
-                  index === activeIndex
-                    ? "h-[11px] w-7 bg-charcoal"
-                    : "h-[11px] w-[11px] bg-charcoal/25 hover:bg-charcoal/45"
-                }`}
+                className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full"
                 onClick={() => scrollToIndex(index)}
-              />
+              >
+                <span
+                  className={`rounded-full transition-all duration-300 ${
+                    index === activeIndex
+                      ? "h-[11px] w-7 bg-charcoal"
+                      : "h-[11px] w-[11px] bg-charcoal/25"
+                  }`}
+                />
+              </button>
             ))}
           </div>
         </div>

@@ -14,8 +14,8 @@ type PartnerLogoCardProps = {
 const sizeClasses = {
   marquee: {
     shell:
-      "h-[72px] min-w-[148px] px-5 sm:h-[84px] sm:min-w-[172px] sm:px-6",
-    img: "max-h-11 sm:max-h-[52px] max-w-[132px] sm:max-w-[152px]",
+      "h-[88px] min-w-[160px] px-5 sm:h-[104px] sm:min-w-[188px] sm:px-6 lg:h-[120px] lg:min-w-[210px]",
+    img: "max-h-12 max-w-[140px] sm:max-h-16 sm:max-w-[168px] lg:max-h-[72px] lg:max-w-[188px]",
   },
   directory: {
     // Keep white cards compact; enlarge the logo within existing box height.

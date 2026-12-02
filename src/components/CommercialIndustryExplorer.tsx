@@ -364,6 +364,7 @@ export default function CommercialIndustryExplorer({
 
   return (
     <section
+      id={surface === "homepage" ? "pilot-commercial-industries" : undefined}
       className="bg-[#0E1C2E] py-12 sm:py-14 lg:py-16"
       aria-labelledby="industries-heading"
     >

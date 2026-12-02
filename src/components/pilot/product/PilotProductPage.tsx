@@ -1,6 +1,7 @@
 "use client";
 
 import CommercialHubCategorySection from "@/components/CommercialHubCategorySection";
+import CommercialHubIndustryGrid from "@/components/CommercialHubIndustryGrid";
 import CommercialHubSectorIndex from "@/components/CommercialHubSectorIndex";
 import CommercialIndustryExplorer from "@/components/CommercialIndustryExplorer";
 import Header from "@/components/Header";
@@ -55,6 +56,7 @@ export default function PilotProductPage({ config }: PilotProductPageProps) {
                 categories={config.coverageItems}
               />
             ) : null}
+            <CommercialHubIndustryGrid />
             <CommercialIndustryExplorer />
             <CommercialHubSectorIndex />
           </>

@@ -1,8 +1,13 @@
 import Header from "@/components/Header";
+import CommercialIndustryExplorer from "@/components/CommercialIndustryExplorer";
+import HomepageVisualBreak, {
+  homepageBreakAfterAwards,
+  homepageBreakAfterCarriers,
+  homepageBreakAfterWhy,
+} from "@/components/pilot/HomepageVisualBreak";
 import PilotAuthorityStrip from "@/components/pilot/PilotAuthorityStrip";
 import PilotBreadthUniverse from "@/components/pilot/PilotBreadthUniverse";
 import PilotCarrierMarquee from "@/components/pilot/PilotCarrierMarquee";
-import CommercialIndustryExplorer from "@/components/CommercialIndustryExplorer";
 import PilotFinalCta from "@/components/pilot/PilotFinalCta";
 import PilotGoogleReviews from "@/components/pilot/PilotGoogleReviews";
 import PilotHomeHero from "@/components/pilot/PilotHomeHero";
@@ -27,12 +32,24 @@ export default async function PilotHomePage() {
         <PilotHomeHero />
         <PilotAuthorityStrip googleRating={googleRating} />
         <PilotCarrierMarquee />
+        <HomepageVisualBreak
+          label="Commercial lines"
+          items={homepageBreakAfterCarriers}
+        />
         <PilotPersonalFilmstrip />
         <CommercialIndustryExplorer surface="homepage" />
         <PilotWhyPremium />
+        <HomepageVisualBreak
+          label="More coverage"
+          items={homepageBreakAfterWhy}
+        />
         <PilotBreadthUniverse />
         <PilotGoogleReviews ratingResult={googleRating} />
         <PilotLocalProof />
+        <HomepageVisualBreak
+          label="Personal and commercial"
+          items={homepageBreakAfterAwards}
+        />
         <PilotWindsorOracle />
         <PilotFinalCta />
       </main>
