@@ -1,4 +1,5 @@
 import Link from "next/link";
+import MarkedPhotoSlot from "@/components/pilot/MarkedPhotoSlot";
 import RevealOnScroll from "@/components/RevealOnScroll";
 import { HOMEPAGE_AUTHORITY } from "@/data/homepage-authority";
 import type { GooglePlaceRatingResult } from "@/lib/google/places";
@@ -58,6 +59,17 @@ export default function PilotGoogleReviews({ ratingResult }: Props) {
               >
                 What our clients say about Premium.
               </h2>
+              <h3 className="mt-6 text-[13px] font-medium uppercase tracking-[0.14em] text-gold">
+                How reviews are shown
+              </h3>
+              <ul className="mt-3 max-w-md list-disc space-y-1.5 pl-5 text-[14px] leading-relaxed text-white/90">
+                <li>The rating and review count come from Google when the profile is available.</li>
+                <li>Review excerpts are the text Google returns.</li>
+                <li>The full set of reviews stays on the Google profile.</li>
+              </ul>
+              <div className="relative mt-6 aspect-[16/9] max-h-52 overflow-hidden rounded-2xl">
+                <MarkedPhotoSlot label="Client photography coming soon" />
+              </div>
 
               {isLive ? (
                 <div className="mt-8">

@@ -86,7 +86,6 @@ export default function PilotLocalProof() {
             </h2>
             <p className="mt-4 text-[15px] leading-relaxed text-secondary sm:text-[17px]">
               Recognition from our community and the Canadian insurance industry.
-              Layout reserved for a ninth award asset pending owner delivery.
             </p>
           </div>
         </RevealOnScroll>

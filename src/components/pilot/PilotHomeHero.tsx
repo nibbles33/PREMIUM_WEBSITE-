@@ -1,10 +1,10 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import HeroPhoneLink from "@/components/pilot/HeroPhoneLink";
 import PremiumPilotButton from "@/components/pilot/PremiumPilotButton";
-import ProtectionArc from "@/components/pilot/ProtectionArc";
 import {
   getHomepageHeroPhotography,
   PILOT_HERO_IMAGE,
@@ -14,32 +14,42 @@ import { track } from "@/lib/analytics";
 
 const QUOTE_HREF = "/get-a-quote/";
 const BROKER_HREF = "/contact/?intent=broker";
-const PERSONAL_FILMSTRIP_ID = "pilot-personal-filmstrip";
+const COMMERCIAL_EXPLORER_ID = "pilot-commercial-industries";
 
-type CarPhase = "idle" | "entering" | "settling" | "parked";
+const COMMERCIAL_CHIPS = [
+  { label: "Contractors", href: "/contractors-insurance/" },
+  { label: "Restaurants", href: "/restaurant-insurance/" },
+  { label: "Commercial Property", href: "/commercial-property-insurance/" },
+  { label: "Trucking", href: "/trucking-insurance/" },
+  { label: "Manufacturing", href: "/manufacturing-insurance/" },
+] as const;
 
-function CarAssetSlot({ parked }: { parked: boolean }) {
+const PERSONAL_CHIPS = [
+  { label: "Personal", href: "/personal/" },
+  { label: "Auto", href: "/auto-insurance/" },
+  { label: "Home", href: "/home-insurance/" },
+] as const;
+
+function ChipLink({
+  href,
+  label,
+  tone,
+}: {
+  href: string;
+  label: string;
+  tone: "primary" | "secondary";
+}) {
+  const toneClass =
+    tone === "primary"
+      ? "border-white/55 bg-white/10 text-white hover:border-gold hover:text-gold"
+      : "border-white/30 bg-transparent text-white/90 hover:border-white/70 hover:text-white";
   return (
-    <div
-      className={`pilot-car-asset-slot ${parked ? "is-parked" : ""}`}
-      aria-hidden
+    <Link
+      href={href}
+      className={`inline-flex min-h-11 items-center rounded-full border px-4 text-[14px] font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold ${toneClass}`}
     >
-      <div className="pilot-car-asset-glow" />
-      <svg
-        viewBox="0 0 80 32"
-        className="pilot-car-asset-silhouette"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          d="M8 22 L16 10 L36 8 L62 10 L72 18 L72 24 L8 24 Z"
-          fill="currentColor"
-          opacity="0.35"
-        />
-        <circle cx="22" cy="24" r="5" fill="currentColor" opacity="0.5" />
-        <circle cx="58" cy="24" r="5" fill="currentColor" opacity="0.5" />
-      </svg>
-    </div>
+      {label}
+    </Link>
   );
 }
 
@@ -47,10 +57,6 @@ export default function PilotHomeHero() {
   const heroPhoto = getHomepageHeroPhotography();
   const reduceMotion = usePrefersReducedMotion();
   const sectionRef = useRef<HTMLElement>(null);
-  const [carPhase, setCarPhase] = useState<CarPhase>(
-    reduceMotion ? "parked" : "idle",
-  );
-  const [protectionActive, setProtectionActive] = useState(reduceMotion);
   const [isMobile, setIsMobile] = useState(false);
   const [pointer, setPointer] = useState({ x: 0, y: 0 });
   const rafRef = useRef<number | null>(null);
@@ -62,28 +68,6 @@ export default function PilotHomeHero() {
     mq.addEventListener("change", update);
     return () => mq.removeEventListener("change", update);
   }, []);
-
-  useEffect(() => {
-    if (reduceMotion) {
-      const timer = window.setTimeout(() => {
-        setCarPhase("parked");
-        setProtectionActive(true);
-      }, 0);
-      return () => window.clearTimeout(timer);
-    }
-
-    const enterTimer = window.setTimeout(() => setCarPhase("entering"), 300);
-    const settleTimer = window.setTimeout(() => setCarPhase("settling"), 2300);
-    const parkedTimer = window.setTimeout(() => setCarPhase("parked"), 2750);
-    const protectTimer = window.setTimeout(() => setProtectionActive(true), 2500);
-
-    return () => {
-      window.clearTimeout(enterTimer);
-      window.clearTimeout(settleTimer);
-      window.clearTimeout(parkedTimer);
-      window.clearTimeout(protectTimer);
-    };
-  }, [reduceMotion]);
 
   const onPointerMove = useCallback(
     (event: React.PointerEvent<HTMLElement>) => {
@@ -102,15 +86,6 @@ export default function PilotHomeHero() {
 
   const bgShift = reduceMotion || isMobile ? 0 : pointer.x * 8;
 
-  const carClass =
-    carPhase === "entering"
-      ? isMobile
-        ? "pilot-hero-car-wrap is-entering-mobile"
-        : "pilot-hero-car-wrap is-entering"
-      : carPhase === "settling"
-        ? "pilot-hero-car-wrap is-settling"
-        : "pilot-hero-car-wrap is-parked";
-
   return (
     <section
       ref={sectionRef}
@@ -119,7 +94,6 @@ export default function PilotHomeHero() {
       aria-labelledby="pilot-hero-heading"
       onPointerMove={onPointerMove}
     >
-      {/* Single primary photograph — LCP */}
       <div
         className="pilot-hero-bg-layer pointer-events-none absolute inset-0"
         aria-hidden
@@ -136,105 +110,134 @@ export default function PilotHomeHero() {
           unoptimized={PILOT_HERO_IMAGE.unoptimized}
           className="object-cover object-[center_35%]"
         />
+        {/* Left scrim keeps headline, chips, and gold type above 4.5:1 on the photo. */}
         <div
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(105deg, rgba(32,39,40,0.90) 0%, rgba(32,39,40,0.78) 34%, rgba(32,39,40,0.35) 62%, rgba(32,39,40,0.12) 100%)",
+              "linear-gradient(105deg, rgba(32,39,40,0.94) 0%, rgba(32,39,40,0.90) 38%, rgba(32,39,40,0.62) 62%, rgba(32,39,40,0.38) 100%)",
           }}
         />
         <div
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(180deg, rgba(32,39,40,0.2) 0%, transparent 45%, rgba(32,39,40,0.4) 100%)",
+              "linear-gradient(180deg, rgba(32,39,40,0.45) 0%, rgba(32,39,40,0.12) 42%, rgba(32,39,40,0.78) 100%)",
           }}
         />
       </div>
 
-      {/* Abstract texture only — no second photograph */}
       <div className="pilot-hero-texture pointer-events-none absolute inset-0" aria-hidden />
 
-      <div className="pilot-hero-road-immersive" aria-hidden />
-
-      <div className="relative z-10 mx-auto flex min-h-[min(86vh,780px)] max-w-6xl flex-col justify-center px-4 pb-14 pt-22 sm:px-6 lg:px-8 xl:max-w-7xl">
-        <div className="max-w-2xl">
-          <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-gold sm:text-xs">
-            Proudly serving Windsor-Essex · A Division of Oracle RMS
-          </p>
-          <h1
-            id="pilot-hero-heading"
-            className="mt-4 text-[2.55rem] font-medium leading-[1.04] tracking-[-0.03em] text-white sm:mt-5 sm:text-5xl lg:text-[3.75rem]"
-          >
-            Insurance brokers.
-            <br />
-            For Windsor-Essex.
-            <br />
-            <span className="text-gold">Surprisingly easy.</span>
-          </h1>
-          <p className="mt-5 max-w-lg text-base leading-relaxed text-white/80 sm:text-lg">
-            Personal, commercial, and specialty coverage through real Windsor-Essex
-            brokers — not a call centre.
-          </p>
-          <p className="mt-3 max-w-lg text-base leading-relaxed text-white/75 sm:text-[1.05rem]">
-            Based in Windsor, our independent brokerage serves clients throughout
-            Ontario.
-          </p>
-          <p className="mt-4 text-[13px] font-medium tracking-[0.04em] text-white/70">
-            Real brokers. Real advice.
-          </p>
-          <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-            <PremiumPilotButton href={QUOTE_HREF}>Get a Quote</PremiumPilotButton>
-            <PremiumPilotButton
-              href={BROKER_HREF}
-              variant="secondary"
-              showArrow={false}
-              className="pilot-charcoal-secondary-btn"
+      <div className="relative z-10 mx-auto flex min-h-[min(86vh,820px)] max-w-6xl flex-col justify-center px-4 pb-16 pt-22 sm:px-6 lg:px-8 xl:max-w-7xl">
+        <div className="flex flex-col gap-8 xl:flex-row xl:items-center xl:justify-between xl:gap-10">
+          <div className="max-w-2xl">
+            <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-gold sm:text-xs">
+              Proudly serving Windsor-Essex · A Division of Oracle RMS
+            </p>
+            <h1
+              id="pilot-hero-heading"
+              className="mt-4 text-[2.35rem] font-medium leading-[1.05] tracking-[-0.03em] text-white sm:mt-5 sm:text-5xl lg:text-[3.35rem]"
             >
-              Talk to a Broker
-            </PremiumPilotButton>
+              Business insurance
+              <br />
+              for Windsor-Essex.
+              <br />
+              <span className="text-gold">Commercial first.</span>
+            </h1>
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-white sm:text-lg">
+              Contractors, restaurants, property, trucking, and manufacturing —
+              compared by a licensed local broker, not a call centre.
+            </p>
+
+            <div className="mt-6">
+              <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-white">
+                Commercial lines
+              </p>
+              <ul className="mt-2.5 flex flex-wrap gap-2">
+                {COMMERCIAL_CHIPS.map((chip) => (
+                  <li key={chip.href}>
+                    <ChipLink href={chip.href} label={chip.label} tone="primary" />
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-4 text-[11px] font-medium uppercase tracking-[0.14em] text-white/90">
+                Personal lines
+              </p>
+              <ul className="mt-2.5 flex flex-wrap gap-2">
+                {PERSONAL_CHIPS.map((chip) => (
+                  <li key={chip.href}>
+                    <ChipLink href={chip.href} label={chip.label} tone="secondary" />
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+              <PremiumPilotButton href={QUOTE_HREF}>Get a Quote</PremiumPilotButton>
+              <PremiumPilotButton
+                href={BROKER_HREF}
+                variant="secondary"
+                showArrow={false}
+                className="pilot-charcoal-secondary-btn"
+              >
+                Talk to a Broker
+              </PremiumPilotButton>
+            </div>
+            <div className="mt-4">
+              <HeroPhoneLink tone="dark" />
+            </div>
           </div>
-          <div className="mt-4">
-            <HeroPhoneLink tone="dark" />
-          </div>
+
+          <aside className="hidden w-[300px] shrink-0 xl:block">
+            <div className="rounded-2xl border border-white/70 bg-white p-5 text-charcoal shadow-[0_16px_40px_rgba(0,0,0,0.28)]">
+              <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-gold-dark">
+                Quick quote
+              </p>
+              <p className="mt-2 text-[1.25rem] font-medium leading-snug tracking-[-0.02em]">
+                Start with the coverage you need.
+              </p>
+              <p className="mt-2 text-[14px] leading-relaxed text-secondary">
+                Business, commercial, or personal. One request to a Windsor-Essex
+                broker.
+              </p>
+              <Link
+                href={QUOTE_HREF}
+                className="mt-4 inline-flex min-h-11 w-full items-center justify-center rounded-md bg-gold px-4 text-[15px] font-medium text-charcoal transition-colors hover:bg-gold/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-dark"
+              >
+                Get a quote
+              </Link>
+            </div>
+          </aside>
         </div>
-      </div>
 
-      <div className={`${carClass} pointer-events-none`} aria-hidden>
-        <ProtectionArc
-          active={protectionActive}
-          className="pilot-hero-protection"
-          breathe={false}
-        />
-        <CarAssetSlot parked={carPhase === "parked" || carPhase === "settling"} />
-      </div>
-
-      <div className="absolute bottom-5 left-1/2 z-10 -translate-x-1/2 text-center">
-        <button
-          type="button"
-          onClick={() => {
-            const target = document.getElementById(PERSONAL_FILMSTRIP_ID);
-            if (!target) return;
-            track("hero_explore_click", {
-              cta_id: "explore_coverage",
-              surface: "homepage",
-              destination_id: PERSONAL_FILMSTRIP_ID,
-            });
-            target.scrollIntoView({
-              behavior: reduceMotion ? "auto" : "smooth",
-              block: "start",
-            });
-          }}
-          className="group inline-flex flex-col items-center rounded-md px-3 py-2 text-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
-          aria-label="Explore coverage — scroll to personal insurance products"
-        >
-          <span className="text-[11px] font-medium uppercase tracking-[0.14em] text-white/65 transition-colors group-hover:text-white/70">
-            Explore coverage
-          </span>
-          <span className="mt-1 block text-gold" aria-hidden>
-            ↓
-          </span>
-        </button>
+        <div className="mt-8 text-center xl:mt-10">
+          <button
+            type="button"
+            onClick={() => {
+              const target = document.getElementById(COMMERCIAL_EXPLORER_ID);
+              if (!target) return;
+              track("hero_explore_click", {
+                cta_id: "explore_commercial",
+                surface: "homepage",
+                destination_id: COMMERCIAL_EXPLORER_ID,
+              });
+              target.scrollIntoView({
+                behavior: reduceMotion ? "auto" : "smooth",
+                block: "start",
+              });
+            }}
+            className="group inline-flex min-h-11 flex-col items-center justify-center rounded-md px-4 text-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
+            aria-label="Explore commercial coverage"
+          >
+            <span className="text-[11px] font-medium uppercase tracking-[0.14em] text-white transition-colors group-hover:text-gold">
+              Explore commercial coverage
+            </span>
+            <span className="mt-0.5 block text-gold" aria-hidden>
+              ↓
+            </span>
+          </button>
+        </div>
       </div>
     </section>
   );

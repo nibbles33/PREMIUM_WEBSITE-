@@ -18,7 +18,9 @@ export const HOMEPAGE_AUTHORITY = {
     label: "Years combined experience",
   },
   awards: {
-    value: "9",
+    // Public count matches the eight badge files in pilotAwardBadges.
+    // A ninth recognition was named by the owner and never delivered.
+    value: "8",
     label: "Awards & recognitions",
   },
   oracle: {
