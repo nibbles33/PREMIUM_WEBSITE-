@@ -55,7 +55,12 @@ const PRODUCT_IMAGE_ALT: Record<string, string> = {
  * NO autoplay conveyor. All 14 products remain discoverable.
  * Rev 3: denser desktop cards; single Explore CTA.
  */
-export default function PilotPersonalFilmstrip() {
+export default function PilotPersonalFilmstrip({
+  autoCarouselSrc = null,
+}: {
+  /** Owner slot AU2. When omitted, the auto card keeps its placeholder. */
+  autoCarouselSrc?: string | null;
+}) {
   const scrollerRef = useRef<HTMLDivElement>(null);
   const dragSession = useRef<PointerDragSession & { scrollLeft: number }>({
     ...idlePointerDragSession(),
@@ -304,8 +309,13 @@ export default function PilotPersonalFilmstrip() {
           <ul className="pilot-personal-editorial-track">
             {ITEMS.map((item, index) => {
               const photo = getFilmstripPhoto(item.slug);
+              const autoSlot =
+                item.slug === "auto-insurance" && autoCarouselSrc
+                  ? autoCarouselSrc
+                  : null;
               const showCarPlaceholder =
-                item.slug === "auto-insurance" || isRepeatedCarPhoto(photo?.src);
+                !autoSlot &&
+                (item.slug === "auto-insurance" || isRepeatedCarPhoto(photo?.src));
               const isActive = index === activeIndex;
               return (
                 <li
@@ -325,9 +335,9 @@ export default function PilotPersonalFilmstrip() {
                     aria-current={isActive ? "true" : undefined}
                   >
                     <div className="relative aspect-[4/5] w-full sm:aspect-[5/6] lg:aspect-[4/5]">
-                      {photo && !showCarPlaceholder ? (
+                      {(autoSlot || (photo && !showCarPlaceholder)) ? (
                         <Image
-                          src={photo.src}
+                          src={autoSlot ?? photo!.src}
                           alt={PRODUCT_IMAGE_ALT[item.slug] || `${item.label} insurance coverage`}
                           fill
                           sizes={PILOT_FILMSTRIP_IMAGE.sizes}

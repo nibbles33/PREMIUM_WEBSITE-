@@ -16,6 +16,7 @@ import PilotPersonalFilmstrip from "@/components/pilot/PilotPersonalFilmstrip";
 import PilotWhyPremium from "@/components/pilot/PilotWhyPremium";
 import PilotWindsorOracle from "@/components/pilot/PilotWindsorOracle";
 import { fetchGooglePlaceRating } from "@/lib/google/places";
+import { resolveImageSlot } from "@/lib/photography/resolve-image-slot";
 
 /**
  * Homepage Authority Concept F — Revision 2 (Premium Actual).
@@ -24,19 +25,21 @@ import { fetchGooglePlaceRating } from "@/lib/google/places";
  */
 export default async function PilotHomePage() {
   const googleRating = await fetchGooglePlaceRating();
+  const homepageHeroSrc = resolveImageSlot("H1");
+  const autoCarouselSrc = resolveImageSlot("AU2");
 
   return (
     <>
       <Header />
       <main>
-        <PilotHomeHero />
+        <PilotHomeHero heroSrc={homepageHeroSrc} />
         <PilotAuthorityStrip googleRating={googleRating} />
         <PilotCarrierMarquee />
         <HomepageVisualBreak
           label="Commercial lines"
           items={homepageBreakAfterCarriers}
         />
-        <PilotPersonalFilmstrip />
+        <PilotPersonalFilmstrip autoCarouselSrc={autoCarouselSrc} />
         <CommercialIndustryExplorer surface="homepage" />
         <PilotWhyPremium />
         <HomepageVisualBreak

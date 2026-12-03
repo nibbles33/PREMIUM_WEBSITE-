@@ -440,7 +440,7 @@ export const commercialProductHospitalityPages: ProductPageContent[] = [
     coverageTypes: [
       {
         title: "Commercial General Liability",
-        shortLabel: "GL",
+        shortLabel: "Liability",
         description:
           "May help respond to certain third-party bodily injury or property-damage claims arising from premises incidents — such as slip-and-fall in waiting or reception areas — subject to policy terms, exclusions, and limits.",
         detailTitle: "A waiting-room fall is not a treatment-error claim",
@@ -714,7 +714,7 @@ export const commercialProductHospitalityPages: ProductPageContent[] = [
       {
         id: "general-liability",
         title: "Premises & Operations Liability",
-        shortLabel: "GL",
+        shortLabel: "Liability",
         description:
           "May help respond to certain third-party bodily injury or property-damage claims arising from premises conditions — slip-and-fall hazards, equipment layout, or maintenance issues in workout areas — subject to policy terms, exclusions, and limits.",
         detailTitle: "A loose cable on the gym floor is a premises claim",
@@ -1410,7 +1410,9 @@ export const commercialProductSpecialtyPages: ProductPageContent[] = [
       "Event liability insurance in Windsor-Essex — short-term third-party liability for festivals, meetings, and private events through a broker.",
     headline: "Event Liability Insurance",
     subhead:
-      "Event liability insurance addresses third-party injury and property-damage claims arising from a specific event you host — weddings, festivals, fundraisers, corporate functions, or vendor markets — on defined dates and at stated locations. It is not a substitute for a venue owner's policy, your own property coverage for equipment, or cancellation insurance for weather or low attendance. Venues, municipalities, and rental contracts often require proof of liability insurance with minimum limits or additional-insured wording — those are contractual requirements, not a single provincial event-insurance mandate. Where alcohol is served under a Special Occasion Permit or host-liquor arrangement, liquor-related liability may need separate review. Premium Insurance Brokers can help structure coverage to match your event type, attendance, activities, and certificate requirements.",
+      "Event liability insurance addresses third-party injury and property-damage claims arising from a specific event you host — weddings, festivals, fundraisers, corporate functions, or vendor markets — on defined dates and at stated locations. It is not a substitute for a venue owner's policy, your own property coverage for equipment, or cancellation insurance for weather or low attendance.",
+    introBelowHero:
+      "Venues, municipalities, and rental contracts often require proof of liability insurance with minimum limits or additional-insured wording — those are contractual requirements, not a single provincial event-insurance mandate. Where alcohol is served under a Special Occasion Permit or host-liquor arrangement, liquor-related liability may need separate review. Premium Insurance Brokers can help structure coverage to match your event type, attendance, activities, and certificate requirements.",
     quoteHref: QUOTE_BUSINESS,
     quoteLabel: "Get an Event Quote",
     coverageIntro:

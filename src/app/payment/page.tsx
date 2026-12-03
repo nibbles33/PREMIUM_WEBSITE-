@@ -57,15 +57,15 @@ export default function PaymentPage() {
                       href={carrier.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group flex h-full flex-col rounded-[14px] border border-border bg-offwhite/70 p-5 transition-[border-color,box-shadow,transform] duration-200 ease-out hover:-translate-y-0.5 hover:border-gold/50 hover:shadow-[0_10px_24px_rgba(32,39,40,0.08)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold sm:p-6"
+                      className="group flex h-full min-h-[196px] flex-col rounded-[14px] border border-border bg-offwhite/70 p-5 transition-[border-color,box-shadow,transform] duration-200 ease-out hover:-translate-y-0.5 hover:border-gold/50 hover:shadow-[0_10px_24px_rgba(32,39,40,0.08)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold sm:p-6"
                     >
-                      <span className="flex h-14 items-center justify-center">
+                      <span className="flex h-20 items-center justify-center">
                         <Image
                           src={carrier.logo}
                           alt={carrier.logoAlt}
-                          width={160}
-                          height={56}
-                          className="max-h-12 w-auto max-w-[140px] object-contain opacity-85 grayscale transition-[filter,opacity] duration-300 group-hover:opacity-100 group-hover:grayscale-0"
+                          width={220}
+                          height={80}
+                          className="h-16 w-auto max-w-[180px] object-contain opacity-85 grayscale transition-[filter,opacity] duration-300 group-hover:opacity-100 group-hover:grayscale-0"
                         />
                       </span>
                       <span className="mt-4 block text-center text-[15px] font-medium text-charcoal">

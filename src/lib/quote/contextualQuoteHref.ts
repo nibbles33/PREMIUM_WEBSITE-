@@ -83,6 +83,10 @@ const PATH_QUOTE_ALLOWLIST: Readonly<Record<string, string>> = {
   "tow-truck-insurance": QUOTE_COMMERCIAL_VEHICLES,
   "commercial-umbrella-insurance": QUOTE_BUSINESS,
   "equipment-breakdown-insurance": QUOTE_BUSINESS,
+
+  // Seasonal home: cottage type plus secondary occupancy.
+  "cottage-insurance":
+    "/get-a-quote?type=home&homeType=cottage&occupancy=secondary",
 };
 
 export type DiscoveryQuoteCta = {

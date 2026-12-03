@@ -1,6 +1,7 @@
 "use client";
 
 import type { LucideIcon } from "lucide-react";
+import Image from "next/image";
 import CoverageVisualStage from "@/components/pilot/coverage-explorer/CoverageVisualStage";
 import type { ProductCoverageItem } from "@/types/pilot-product";
 import type { CoverageExplorerVisualConfig } from "@/types/coverage-explorer";
@@ -10,6 +11,7 @@ type ProductCoverageVisualStageProps = {
   accentColor: string;
   explorer?: CoverageExplorerVisualConfig | null;
   hasImageInteracted?: boolean;
+  coveragePhotoSrc?: string;
 };
 
 export default function ProductCoverageVisualStage({
@@ -17,9 +19,24 @@ export default function ProductCoverageVisualStage({
   accentColor,
   explorer,
   hasImageInteracted = true,
+  coveragePhotoSrc,
 }: ProductCoverageVisualStageProps) {
   const detailTitle = active.detailTitle ?? active.title;
   const detailDescription = active.detailDescription ?? active.detail;
+
+  if (coveragePhotoSrc) {
+    return (
+      <div className="relative aspect-[4/3] overflow-hidden rounded-xl">
+        <Image
+          src={coveragePhotoSrc}
+          alt={active.title}
+          fill
+          sizes="(max-width: 1024px) 100vw, 560px"
+          className="object-cover"
+        />
+      </div>
+    );
+  }
 
   if (explorer) {
     return (

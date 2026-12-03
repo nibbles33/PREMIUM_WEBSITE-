@@ -25,6 +25,7 @@ type ProductCoverageExplorerProps = {
     | "quoteLabel"
     | "miniature"
     | "coverageExplorer"
+    | "coveragePhotoSrc"
   >;
 };
 
@@ -125,6 +126,7 @@ export default function ProductCoverageExplorer({ config }: ProductCoverageExplo
                 accentColor={config.accentColor}
                 explorer={config.coverageExplorer}
                 hasImageInteracted={hasImageInteracted}
+                coveragePhotoSrc={config.coveragePhotoSrc}
               />
               {config.coverageExplorer?.sceneNote ? (
                 <p className="pilot-product-explorer-scene-note mt-3 text-center text-[12px] leading-snug text-secondary sm:text-[13px]">
@@ -197,11 +199,11 @@ export default function ProductCoverageExplorer({ config }: ProductCoverageExplo
                         aria-hidden
                       />
                     </span>
-                    <span className="min-w-0 text-left">
-                      <span className="block text-[15px] font-medium text-charcoal">
+                    <span className="pilot-product-coverage-card-copy">
+                      <span className="pilot-product-coverage-card-label">
                         {item.shortLabel}
                       </span>
-                      <span className="mt-0.5 block text-[13px] leading-snug text-secondary">
+                      <span className="pilot-product-coverage-card-desc">
                         {item.description}
                       </span>
                     </span>
@@ -213,9 +215,13 @@ export default function ProductCoverageExplorer({ config }: ProductCoverageExplo
           </div>
         </div>
 
-        <RevealOnScroll className="pilot-product-explorer-cta mt-10 text-center lg:mt-6">
-          <PremiumGoldCTA href={config.quoteHref}>{config.quoteLabel}</PremiumGoldCTA>
-        </RevealOnScroll>
+        {config.slug.includes("life") ||
+        config.slug === "disability-insurance" ||
+        config.slug === "group-benefits" ? (
+          <RevealOnScroll className="pilot-product-explorer-cta mt-10 text-center lg:mt-6">
+            <PremiumGoldCTA href={config.quoteHref}>{config.quoteLabel}</PremiumGoldCTA>
+          </RevealOnScroll>
+        ) : null}
       </div>
     </section>
   );

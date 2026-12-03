@@ -732,7 +732,7 @@ export const commercialProductIndustryPages: ProductPageContent[] = [
       {
         id: "general-liability",
         title: "Common Element Liability",
-        shortLabel: "GL",
+        shortLabel: "Liability",
         description:
           "The corporation must maintain insurance against liability incurred by the corporation as occupier of common elements and for certain liabilities arising from boilers, machinery, pressure vessels, and motor vehicles as required under s.102 — subject to policy terms and limits.",
         detailTitle: "A slip-and-fall in the parking garage is a corporation exposure",

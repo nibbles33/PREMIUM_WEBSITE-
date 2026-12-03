@@ -1,18 +1,23 @@
-import Image from "next/image";
 import Link from "next/link";
-import MarkedPhotoSlot from "@/components/pilot/MarkedPhotoSlot";
-import RevealOnScroll from "@/components/RevealOnScroll";
 import {
-  getPageHeroPhotography,
-  getPhotographyBySlug,
-  getPhotographySlugFromHref,
-  photographyPlacements,
-} from "@/data/photography";
+  Briefcase,
+  Building2,
+  Car,
+  Factory,
+  HardHat,
+  Landmark,
+  Store,
+  Truck,
+  UtensilsCrossed,
+  type LucideIcon,
+} from "lucide-react";
+import RevealOnScroll from "@/components/RevealOnScroll";
 
 type IndustryCard = {
   label: string;
   href: string;
   description: string;
+  icon: LucideIcon;
 };
 
 /**
@@ -23,102 +28,88 @@ const INDUSTRY_CARDS: IndustryCard[] = [
   {
     label: "Commercial Auto / Fleet",
     href: "/commercial-auto-insurance/",
+    icon: Car,
     description:
       "Commercial auto insurance for Windsor-Essex fleets and business vehicles.",
   },
   {
     label: "Trucking",
     href: "/trucking-insurance/",
+    icon: Truck,
     description:
       "Ontario trucking insurance for motor carriers, owner-operators, and fleets.",
   },
   {
     label: "Contractors",
     href: "/contractors-insurance/",
+    icon: HardHat,
     description:
       "General liability, tools, bonds, and project coverage for contractors and trades.",
   },
   {
     label: "Manufacturing",
     href: "/manufacturing-insurance/",
+    icon: Factory,
     description:
       "Production facilities, warehousing, licensed cannabis production, and industrial coverage.",
   },
   {
     label: "Commercial Property",
     href: "/commercial-property-insurance/",
+    icon: Building2,
     description:
       "Buildings, contents, tenant improvements, and business interruption.",
   },
   {
     label: "Restaurants",
     href: "/restaurant-insurance/",
+    icon: UtensilsCrossed,
     description:
       "Restaurants, hotels, food trucks, liquor liability, and hospitality events.",
   },
   {
     label: "Professional Offices",
     href: "/professional-offices-insurance/",
+    icon: Briefcase,
     description:
       "Offices, professional liability, cyber, crime, and employment practices coverage.",
   },
   {
     label: "Real Estate",
     href: "/real-estate-insurance/",
+    icon: Landmark,
     description:
       "Real estate operations, commercial property, and property management.",
   },
   {
     label: "Builders & Developers",
     href: "/builders-developers-insurance/",
+    icon: Building2,
     description:
       "Builder's risk, development liability, and project coverage.",
   },
   {
     label: "Retail",
     href: "/retail-insurance/",
+    icon: Store,
     description:
       "Storefronts, grocery, convenience, and licensed cannabis retail operations.",
   },
   {
     label: "Food Truck / Trailer",
     href: "/food-truck-insurance/",
+    icon: Truck,
     description:
       "General liability, commercial auto, equipment coverage, and product liability.",
   },
   {
     label: "Dump Truck",
     href: "/dump-truck-insurance/",
+    icon: Truck,
     description:
       "Commercial auto liability, physical damage, and hauling exposures.",
   },
 ];
-
-const TEMPORARY_SRC = new Set(
-  photographyPlacements
-    .filter((placement) => placement.isTemporary)
-    .map((placement) => placement.src),
-);
-
-function approvedPhoto(href: string) {
-  const slug = getPhotographySlugFromHref(href);
-  if (slug === "commercial-insurance" && !href.includes("commercial-insurance")) {
-    return null;
-  }
-  const placement = getPhotographyBySlug(slug);
-  if (
-    !placement ||
-    placement.isTemporary ||
-    placement.awaitingAsset ||
-    placement.confidence === "LOW" ||
-    TEMPORARY_SRC.has(placement.src)
-  ) {
-    return null;
-  }
-  // Professional offices file is the temporary team photograph.
-  if (slug === "professional-offices-insurance") return null;
-  return getPageHeroPhotography(slug) ?? null;
-}
 
 export default function CommercialHubIndustryGrid() {
   return (
@@ -139,53 +130,38 @@ export default function CommercialHubIndustryGrid() {
               Find your industry
             </h2>
             <p className="mt-3 text-[15px] leading-relaxed text-secondary sm:text-base">
-              Each card opens the page for that operation. Photos appear where
-              an approved image is already on file.
+              Each card opens the page for that operation.
             </p>
           </div>
         </RevealOnScroll>
 
-        <ul className="mt-8 grid grid-cols-1 gap-4 sm:mt-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
+        <ul className="mt-8 grid grid-cols-1 gap-4 sm:mt-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 lg:gap-5">
           {INDUSTRY_CARDS.map((card) => {
-            const photo = approvedPhoto(card.href);
+            const Icon = card.icon;
             return (
               <li key={card.href}>
                 <Link
                   href={card.href}
-                  className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-white shadow-[0_8px_24px_rgba(32,39,40,0.05)] transition-[border-color,box-shadow] hover:border-gold hover:shadow-[0_12px_28px_rgba(32,39,40,0.08)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+                  className="group flex h-full flex-col rounded-2xl border border-border bg-white px-4 py-5 shadow-[0_8px_24px_rgba(32,39,40,0.05)] transition-[border-color,box-shadow] hover:border-gold hover:shadow-[0_12px_28px_rgba(32,39,40,0.08)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold sm:px-5"
                 >
-                  <div className="relative aspect-[16/10] bg-[#E4DDD0]">
-                    {photo ? (
-                      <Image
-                        src={photo.src}
-                        alt={photo.alt}
-                        fill
-                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                        className="object-cover"
-                      />
-                    ) : (
-                      <MarkedPhotoSlot
-                        label={`${card.label} photo coming soon`}
-                      />
-                    )}
-                  </div>
-                  <div className="flex flex-1 flex-col px-4 py-4 sm:px-5">
-                    <span className="text-[16px] font-medium text-charcoal">
-                      {card.label}
+                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#F7F1E4] text-gold-dark">
+                    <Icon className="h-5 w-5" strokeWidth={1.75} aria-hidden />
+                  </span>
+                  <span className="mt-4 text-[16px] font-medium text-charcoal">
+                    {card.label}
+                  </span>
+                  <span className="mt-1.5 flex-1 text-[14px] leading-relaxed text-secondary">
+                    {card.description}
+                  </span>
+                  <span className="mt-3 inline-flex min-h-11 items-center text-[14px] font-medium text-gold-dark">
+                    View coverage
+                    <span
+                      aria-hidden
+                      className="ml-1.5 transition-transform group-hover:translate-x-0.5"
+                    >
+                      →
                     </span>
-                    <span className="mt-1.5 flex-1 text-[14px] leading-relaxed text-secondary">
-                      {card.description}
-                    </span>
-                    <span className="mt-3 inline-flex min-h-11 items-center text-[14px] font-medium text-gold-dark">
-                      View coverage
-                      <span
-                        aria-hidden
-                        className="ml-1.5 transition-transform group-hover:translate-x-0.5"
-                      >
-                        →
-                      </span>
-                    </span>
-                  </div>
+                  </span>
                 </Link>
               </li>
             );

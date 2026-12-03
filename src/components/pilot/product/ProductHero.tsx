@@ -31,6 +31,8 @@ type ProductHeroProps = {
     | "brokerHref"
     | "secondaryCta"
     | "slug"
+    | "layout"
+    | "heroPhotoSrc"
   >;
 };
 
@@ -79,6 +81,7 @@ function HeroCtaCluster({
     config.secondaryCta?.href ??
     config.brokerHref ??
     "/contact/?intent=broker";
+  const showSecondary = secondaryHref !== config.quoteHref;
 
   return (
     <div className={className}>
@@ -89,14 +92,16 @@ function HeroCtaCluster({
         >
           {config.quoteLabel}
         </PremiumGoldCTA>
-        <PremiumPilotButton
-          href={secondaryHref}
-          variant="secondary"
-          showArrow={false}
-          {...externalLinkProps(secondaryHref)}
-        >
-          {config.secondaryCta?.label ?? "Talk to a Broker"}
-        </PremiumPilotButton>
+        {showSecondary ? (
+          <PremiumPilotButton
+            href={secondaryHref}
+            variant="secondary"
+            showArrow={false}
+            {...externalLinkProps(secondaryHref)}
+          >
+            {config.secondaryCta?.label ?? "Talk to a Broker"}
+          </PremiumPilotButton>
+        ) : null}
       </div>
       <div className="mt-3">
         <HeroPhoneLink tone="light" />
@@ -105,10 +110,83 @@ function HeroCtaCluster({
   );
 }
 
+function CommercialHubHero({
+  config,
+  photo,
+}: {
+  config: ProductHeroProps["config"];
+  photo: { src: string; alt: string } | null;
+}) {
+  return (
+    <section
+      className="pilot-hub-hero pilot-product-hero relative overflow-hidden border-b border-border bg-offwhite lg:min-h-[640px] lg:bg-charcoal"
+      aria-labelledby={`pilot-product-hero-${config.slug}`}
+    >
+      <div className="relative z-10 mx-auto flex max-w-6xl flex-col justify-center px-4 py-14 sm:px-6 lg:min-h-[640px] lg:px-8 lg:py-20 xl:max-w-7xl">
+        <div className="max-w-2xl">
+          <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-gold-dark lg:text-gold">
+            {config.eyebrow} · Windsor-Essex
+          </p>
+          <h1
+            id={`pilot-product-hero-${config.slug}`}
+            className="mt-3 text-[2.4rem] font-medium leading-[1.05] tracking-[-0.032em] text-charcoal sm:text-[3rem] lg:text-[3.5rem] lg:text-white"
+          >
+            {config.headline}
+          </h1>
+          <p className="mt-4 max-w-prose text-[15px] leading-relaxed text-secondary sm:text-base lg:text-[1.125rem] lg:leading-[1.65] lg:text-white/90">
+            {config.heroLead}
+          </p>
+          {config.heroSupporting ? (
+            <p className="pilot-hub-supporting mt-3 max-w-prose text-[14px] leading-relaxed text-secondary/90 sm:text-[15px] lg:text-white/75">
+              <HeroSupportingCopy
+                text={config.heroSupporting}
+                link={config.heroSupportingLink}
+              />
+            </p>
+          ) : null}
+          <HeroCtaCluster
+            config={config}
+            className="pilot-hub-hero-ctas mt-6 sm:mt-7"
+          />
+        </div>
+      </div>
+      {photo ? (
+        <div className="relative aspect-[16/10] lg:absolute lg:inset-0 lg:z-0 lg:aspect-auto">
+          <Image
+            src={photo.src}
+            alt={photo.alt}
+            fill
+            preload
+            sizes="100vw"
+            quality={PILOT_AUTO_HERO_IMAGE.quality}
+            className="object-cover"
+          />
+          <div
+            className="pointer-events-none absolute inset-0 hidden lg:block"
+            aria-hidden
+            style={{
+              background:
+                "linear-gradient(105deg, rgba(32,39,40,0.94) 0%, rgba(32,39,40,0.86) 34%, rgba(32,39,40,0.42) 62%, rgba(32,39,40,0.22) 100%)",
+            }}
+          />
+        </div>
+      ) : null}
+    </section>
+  );
+}
+
 export default function ProductHero({ config }: ProductHeroProps) {
-  const heroPhoto = config.photographySlug
+  const registeredPhoto = config.photographySlug
     ? getPageHeroPhotography(config.photographySlug)
     : null;
+  const heroPhoto = config.heroPhotoSrc
+    ? {
+        src: config.heroPhotoSrc,
+        alt: registeredPhoto?.alt ?? config.headline,
+        objectPosition: registeredPhoto?.objectPosition,
+      }
+    : registeredPhoto;
+
   const reduceMotion = usePrefersReducedMotion();
   const sectionRef = useRef<HTMLElement>(null);
   const [isMobile, setIsMobile] = useState(false);
@@ -142,6 +220,10 @@ export default function ProductHero({ config }: ProductHeroProps) {
   const photoShiftX = reduceMotion || isMobile ? 0 : pointer.x * 10;
   const photoShiftY = reduceMotion || isMobile ? 0 : pointer.y * 6;
   const copyShiftX = reduceMotion || isMobile ? 0 : pointer.x * -4;
+
+  if (config.layout === "commercial-hub") {
+    return <CommercialHubHero config={config} photo={heroPhoto ?? null} />;
+  }
 
   return (
     <section
@@ -212,7 +294,7 @@ export default function ProductHero({ config }: ProductHeroProps) {
                     src={heroPhoto.src}
                     alt={heroPhoto.alt}
                     fill
-                    priority
+                    preload
                     sizes={PILOT_AUTO_HERO_IMAGE.sizes}
                     quality={PILOT_AUTO_HERO_IMAGE.quality}
                     className={

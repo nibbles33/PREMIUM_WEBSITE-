@@ -30,6 +30,11 @@ const PERSONAL_CHIPS = [
   { label: "Home", href: "/home-insurance/" },
 ] as const;
 
+type PilotHomeHeroProps = {
+  /** Owner slot H1. When omitted, the current homepage photograph stays. */
+  heroSrc?: string | null;
+};
+
 function ChipLink({
   href,
   label,
@@ -53,8 +58,11 @@ function ChipLink({
   );
 }
 
-export default function PilotHomeHero() {
-  const heroPhoto = getHomepageHeroPhotography();
+export default function PilotHomeHero({ heroSrc }: PilotHomeHeroProps) {
+  const registered = getHomepageHeroPhotography();
+  const heroPhoto = heroSrc
+    ? { ...registered, src: heroSrc, alt: "Commercial street in Windsor" }
+    : registered;
   const reduceMotion = usePrefersReducedMotion();
   const sectionRef = useRef<HTMLElement>(null);
   const [isMobile, setIsMobile] = useState(false);
@@ -103,7 +111,7 @@ export default function PilotHomeHero() {
           src={heroPhoto.src}
           alt={heroPhoto.alt}
           fill
-          priority
+          preload
           fetchPriority="high"
           sizes={PILOT_HERO_IMAGE.sizes}
           quality={PILOT_HERO_IMAGE.quality}

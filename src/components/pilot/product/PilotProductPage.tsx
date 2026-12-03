@@ -3,7 +3,6 @@
 import CommercialHubCategorySection from "@/components/CommercialHubCategorySection";
 import CommercialHubIndustryGrid from "@/components/CommercialHubIndustryGrid";
 import CommercialHubSectorIndex from "@/components/CommercialHubSectorIndex";
-import CommercialIndustryExplorer from "@/components/CommercialIndustryExplorer";
 import Header from "@/components/Header";
 import ProductBrokerStory from "@/components/pilot/product/ProductBrokerStory";
 import ProductConsiderations from "@/components/pilot/product/ProductConsiderations";
@@ -33,6 +32,18 @@ export default function PilotProductPage({ config }: PilotProductPageProps) {
       <main>
         <ProductHero config={config} />
 
+        {config.introBelowHero ? (
+          <section className="border-b border-border bg-white py-8 sm:py-10">
+            <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:max-w-4xl">
+              <RevealOnScroll>
+                <p className="text-[15px] leading-relaxed text-secondary sm:text-base">
+                  {config.introBelowHero}
+                </p>
+              </RevealOnScroll>
+            </div>
+          </section>
+        ) : null}
+
         {config.showTrustBand !== false && config.trustStatement ? (
           <section className="border-b border-border bg-white py-6 sm:py-8">
             <div className="mx-auto max-w-3xl px-4 text-center sm:px-6 lg:max-w-4xl">
@@ -57,7 +68,6 @@ export default function PilotProductPage({ config }: PilotProductPageProps) {
               />
             ) : null}
             <CommercialHubIndustryGrid />
-            <CommercialIndustryExplorer />
             <CommercialHubSectorIndex />
           </>
         ) : null}
@@ -74,6 +84,7 @@ export default function PilotProductPage({ config }: PilotProductPageProps) {
               quoteLabel: config.quoteLabel,
               miniature: config.miniature,
               coverageExplorer: config.coverageExplorer,
+              coveragePhotoSrc: config.coveragePhotoSrc,
             }}
           />
         ) : null}

@@ -3,7 +3,6 @@ import { buildPageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import {
   ArrowRight,
-  BookOpen,
   CreditCard,
   FileText,
   Mail,
@@ -65,12 +64,6 @@ const resourceCards = [
     description: "Office hours, location, and direct contact for Premium Insurance Brokers.",
     href: "/contact/",
     icon: Phone,
-  },
-  {
-    title: "Insurance Articles",
-    description: "Practical guides and educational content — more articles coming soon.",
-    href: "/resources/#articles",
-    icon: BookOpen,
   },
 ] as const;
 
@@ -160,34 +153,6 @@ export default function ResourcesPage() {
           </div>
         </section>
 
-        <section
-          id="articles"
-          className="border-b border-border bg-offwhite py-14 sm:py-16"
-          aria-labelledby="articles-heading"
-        >
-          <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 text-center">
-            <RevealOnScroll>
-              <h2
-                id="articles-heading"
-                className="text-2xl font-medium tracking-[-0.02em] text-charcoal"
-              >
-                Insurance articles
-              </h2>
-              <p className="mt-4 text-[15px] leading-relaxed text-secondary">
-                Educational articles and Ontario insurance guides will appear
-                here as they are published. Subscribe to our{" "}
-                <Link href="/newsletter/" className="font-medium text-gold-dark hover:underline">
-                  newsletter
-                </Link>{" "}
-                for updates, or{" "}
-                <Link href="/contact/" className="font-medium text-gold-dark hover:underline">
-                  contact a broker
-                </Link>{" "}
-                with specific questions.
-              </p>
-            </RevealOnScroll>
-          </div>
-        </section>
       </main>
     </>
   );

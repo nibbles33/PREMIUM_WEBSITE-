@@ -37,7 +37,9 @@ export const commercialProductBatchAPages: ProductPageContent[] = [
       "Roofing contractors insurance for Windsor-Essex and Ontario trades — height, hot-work, and completed-operations exposures reviewed through an independent broker. Coverage is not guaranteed.",
     headline: "Roofing Contractors Insurance in Windsor-Essex",
     subhead:
-      "Roofing contractors insurance is for the operating roofing trade — tear-offs, re-roofs, flat and steep work, and commercial or residential contracts across Windsor-Essex and Ontario — not a substitute for the Contractors hub overview or for project builder's risk. Height, hot work, falling materials, and completed-operations allegations after membrane or shingle work are among the exposures underwriters and contract certificates commonly review. Needs and available terms vary by operation, safety controls, and insurer appetite; nothing here guarantees coverage or placement with every market.",
+      "Roofing contractors insurance is for the operating roofing trade — tear-offs, re-roofs, flat and steep work, and commercial or residential contracts across Windsor-Essex and Ontario — not a substitute for the Contractors hub overview or for project builder's risk. Height, hot work, falling materials, and completed-operations allegations after membrane or shingle work are among the exposures underwriters and contract certificates commonly review.",
+    introBelowHero:
+      "Needs and available terms vary by operation, safety controls, and insurer appetite; nothing here guarantees coverage or placement with every market.",
     quoteHref: QUOTE_CONTRACTOR,
     quoteLabel: "Get a Roofing Contractors Quote",
     photographySlug: "roofing-contractors-insurance",
@@ -409,7 +411,9 @@ export const commercialProductBatchAPages: ProductPageContent[] = [
       "Excavation, concrete, and sewer/watermain contractors insurance for Windsor-Essex and Ontario — underground utility, cave-in, and heavy-equipment exposures. Not guaranteed.",
     headline: "Excavation, Concrete & Sewer/Watermain Insurance",
     subhead:
-      "Excavation, concrete, and sewer/watermain contractors insurance is for earthwork and underground trades operating in Windsor-Essex and across Ontario — a Contractors hub child page, not a copy of the hub. Cave-ins, underground utility strikes, vibration damage, ready-mix and forming exposures, and heavy equipment on and off road are among the items underwriters commonly review. Dump-truck hauling may need a coordinated commercial auto discussion. Coverage depends on operations and insurer appetite; it is never guaranteed from every market.",
+      "Excavation, concrete, and sewer/watermain contractors insurance is for earthwork and underground trades operating in Windsor-Essex and across Ontario — a Contractors hub child page, not a copy of the hub. Cave-ins, underground utility strikes, vibration damage, ready-mix and forming exposures, and heavy equipment on and off road are among the items underwriters commonly review.",
+    introBelowHero:
+      "Dump-truck hauling may need a coordinated commercial auto discussion. Coverage depends on operations and insurer appetite; it is never guaranteed from every market.",
     quoteHref: QUOTE_CONTRACTOR,
     quoteLabel: "Get an Excavation Contractors Quote",
     photographySlug: "excavation-contractors-insurance",
