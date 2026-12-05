@@ -150,29 +150,9 @@ function PreferencesPanel({
 
 function Banner() {
   const { acceptAll, rejectNonEssential, openPreferences } = useConsent();
-  const bannerRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const banner = bannerRef.current;
-    if (!banner) return;
-    const apply = () => {
-      document.documentElement.style.setProperty(
-        "--pib-consent-banner-height",
-        `${Math.ceil(banner.getBoundingClientRect().height)}px`,
-      );
-    };
-    apply();
-    const observer = new ResizeObserver(apply);
-    observer.observe(banner);
-    return () => {
-      observer.disconnect();
-      document.documentElement.style.removeProperty("--pib-consent-banner-height");
-    };
-  }, []);
 
   return (
     <div
-      ref={bannerRef}
       className="pib-consent-banner"
       role="region"
       aria-label="Cookie preferences"

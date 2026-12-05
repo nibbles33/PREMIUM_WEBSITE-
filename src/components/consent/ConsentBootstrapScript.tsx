@@ -29,6 +29,7 @@ gtag('set', 'ads_data_redaction', true);
       window.__pibAnalyticsConsent = false;
       return;
     }
+    document.documentElement.classList.add('pib-consent-set');
     window.__pibAnalyticsConsent = !!rec.analytics;
     gtag('consent', 'update', {
       analytics_storage: rec.analytics ? 'granted' : 'denied',

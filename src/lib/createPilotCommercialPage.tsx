@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
-import PilotCommercialPage from "@/components/pilot/product/PilotCommercialPage";
+import Header from "@/components/Header";
+import PilotProductPage from "@/components/pilot/product/PilotProductPage";
+import ProductHeroStatic from "@/components/pilot/product/ProductHeroStatic";
+import { getPilotCommercialConfig } from "@/data/pilot-commercial-registry";
 import {
   resolveFullbleedHero,
   resolveImageSlot,
@@ -90,13 +93,18 @@ export function createPilotCommercialPageExports(slug: string) {
     const slots = resolvePageImageSlots(slug);
     const relatedAutoPhotoSrc = resolveImageSlot("AU2") ?? undefined;
     const fullbleedHeroSrc = resolveFullbleedHero(slug) ?? undefined;
+    const config = {
+      ...getPilotCommercialConfig(slug),
+      ...slots,
+      relatedAutoPhotoSrc,
+      fullbleedHeroSrc,
+    };
     return (
-      <PilotCommercialPage
-        slug={slug}
-        {...slots}
-        relatedAutoPhotoSrc={relatedAutoPhotoSrc}
-        fullbleedHeroSrc={fullbleedHeroSrc}
-      />
+      <>
+        <Header />
+        <ProductHeroStatic config={config} />
+        <PilotProductPage config={config} skipHero skipHeader />
+      </>
     );
   }
 

@@ -111,8 +111,9 @@ function FullbleedProductHero({
         alt=""
         fill
         preload
+        fetchPriority="high"
         sizes="100vw"
-        quality={PILOT_AUTO_HERO_IMAGE.quality}
+        quality={75}
         className="object-cover"
       />
       <div
@@ -284,6 +285,7 @@ function CommercialHubHero({
             alt={photo.alt}
             fill
             preload
+            fetchPriority="high"
             sizes="100vw"
             quality={PILOT_AUTO_HERO_IMAGE.quality}
             className="object-cover"
@@ -428,8 +430,9 @@ export default function ProductHero({ config }: ProductHeroProps) {
                     alt={heroPhoto.alt}
                     fill
                     preload
-                    sizes={PILOT_AUTO_HERO_IMAGE.sizes}
-                    quality={PILOT_AUTO_HERO_IMAGE.quality}
+                    fetchPriority="high"
+                    sizes="(max-width: 767px) 92vw, (max-width: 1024px) 90vw, 960px"
+                    quality={75}
                     className={
                       heroPhoto.objectPosition
                         ? "object-cover"

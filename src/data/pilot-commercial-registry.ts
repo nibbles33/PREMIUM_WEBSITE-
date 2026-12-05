@@ -1,5 +1,3 @@
-"use client";
-
 import { industryPages } from "@/data/commercial-industries";
 import { getProductPage } from "@/data/product-pages";
 import {

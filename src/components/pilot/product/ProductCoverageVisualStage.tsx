@@ -1,7 +1,7 @@
 "use client";
 
-import type { LucideIcon } from "lucide-react";
 import Image from "next/image";
+import { coverageIcon } from "@/components/pilot/coverage-icons";
 import CoverageVisualStage from "@/components/pilot/coverage-explorer/CoverageVisualStage";
 import type { ProductCoverageItem } from "@/types/pilot-product";
 import type { CoverageExplorerVisualConfig } from "@/types/coverage-explorer";
@@ -55,7 +55,7 @@ export default function ProductCoverageVisualStage({
     );
   }
 
-  const ActiveIcon = active.icon as LucideIcon;
+  const ActiveIcon = coverageIcon(active.icon);
 
   return (
     <div

@@ -1,4 +1,3 @@
-import type { LucideIcon } from "lucide-react";
 import type { ConsiderationItem } from "@/components/LineInsurancePage";
 import type { FaqItem } from "@/components/FaqAccordion";
 import type { CoverageExplorerVisualConfig } from "@/types/coverage-explorer";
@@ -15,7 +14,8 @@ export type ProductCoverageItem = {
   detailDescription?: string;
   /** Hub orientation cards — link target when set (commercial hub only). */
   href?: string;
-  icon: LucideIcon;
+  /** Lucide display name. Resolved on the client so page data can stay on the server. */
+  icon: string;
   visualEyebrow: string;
   visualCaption: string;
   visualSubcaption: string;

@@ -22,9 +22,17 @@ const WOW_SLUGS = new Set([
 
 type PilotProductPageProps = {
   config: PilotProductPageConfig;
+  /** The server route already painted the hero, so this client tree must not render a second one. */
+  skipHero?: boolean;
+  /** Header is rendered by the server route, ahead of the static hero. */
+  skipHeader?: boolean;
 };
 
-export default function PilotProductPage({ config: source }: PilotProductPageProps) {
+export default function PilotProductPage({
+  config: source,
+  skipHero = false,
+  skipHeader = false,
+}: PilotProductPageProps) {
   const copy = presentHeroCopy(source);
   const config = { ...source, ...copy };
   const isCommercialHub = config.layout === "commercial-hub";
@@ -37,9 +45,9 @@ export default function PilotProductPage({ config: source }: PilotProductPagePro
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(config.jsonLd) }}
       />
-      <Header />
+      {skipHeader ? null : <Header />}
       <main className={wow ? "wow-scope" : undefined}>
-        <ProductHero config={config} />
+        {skipHero ? null : <ProductHero config={config} />}
 
         {config.introBelowHero ? (
           <section className="border-b border-border bg-white py-8 sm:py-10">

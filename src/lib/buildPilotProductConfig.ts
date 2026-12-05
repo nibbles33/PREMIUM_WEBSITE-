@@ -102,7 +102,10 @@ function toCoverageItems(items: CoverageInput[]): ProductCoverageItem[] {
       detailTitle: item.detailTitle,
       detailDescription: item.detailDescription,
       href: item.href,
-      icon: item.icon,
+      icon:
+        typeof item.icon === "string"
+          ? item.icon
+          : item.icon.displayName || "Shield",
       visualEyebrow: shortLabel,
       visualCaption: item.title,
       visualSubcaption: item.description,

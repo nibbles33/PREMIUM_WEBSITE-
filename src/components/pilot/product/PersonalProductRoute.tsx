@@ -1,4 +1,7 @@
-import PilotPersonalPage from "@/components/pilot/product/PilotPersonalPage";
+import Header from "@/components/Header";
+import PilotProductPage from "@/components/pilot/product/PilotProductPage";
+import ProductHeroStatic from "@/components/pilot/product/ProductHeroStatic";
+import { getPilotPersonalConfig } from "@/data/pilot-personal-registry";
 import {
   resolveFullbleedHero,
   resolveImageSlot,
@@ -12,12 +15,17 @@ type PersonalProductRouteProps = {
 /** Server wrapper so image slots resolve before the client product page. */
 export default function PersonalProductRoute({ slug }: PersonalProductRouteProps) {
   const slots = resolvePageImageSlots(slug);
+  const config = {
+    ...getPilotPersonalConfig(slug),
+    ...slots,
+    relatedAutoPhotoSrc: resolveImageSlot("AU2") ?? undefined,
+    fullbleedHeroSrc: resolveFullbleedHero(slug) ?? undefined,
+  };
   return (
-    <PilotPersonalPage
-      slug={slug}
-      {...slots}
-      relatedAutoPhotoSrc={resolveImageSlot("AU2") ?? undefined}
-      fullbleedHeroSrc={resolveFullbleedHero(slug) ?? undefined}
-    />
+    <>
+      <Header />
+      <ProductHeroStatic config={config} />
+      <PilotProductPage config={config} skipHero skipHeader />
+    </>
   );
 }

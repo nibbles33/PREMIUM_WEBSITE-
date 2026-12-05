@@ -1,5 +1,3 @@
-"use client";
-
 import { getProductPage } from "@/data/product-pages";
 import {
   adaptProductPageContent,
