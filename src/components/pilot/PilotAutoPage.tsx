@@ -43,6 +43,11 @@ export default function PilotAutoPage({
             <RevealOnScroll>
               <div className="space-y-4 text-left text-[15px] leading-relaxed text-secondary sm:text-base">
                 <p>
+                  As a car insurance broker in Windsor-Essex, Premium helps you
+                  compare Ontario auto options across markets and explains what
+                  you&apos;re actually buying.
+                </p>
+                <p>
                   Car insurance and auto insurance are the same Ontario
                   automobile policy. From our Windsor office at 3063 Dougall
                   Avenue, Premium Insurance Brokers compares personal auto

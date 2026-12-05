@@ -8,6 +8,7 @@ type PilotPersonalPageProps = {
   heroPhotoSrc?: string;
   coveragePhotoSrc?: string;
   relatedAutoPhotoSrc?: string;
+  fullbleedHeroSrc?: string;
 };
 
 export default function PilotPersonalPage({
@@ -15,6 +16,7 @@ export default function PilotPersonalPage({
   heroPhotoSrc,
   coveragePhotoSrc,
   relatedAutoPhotoSrc,
+  fullbleedHeroSrc,
 }: PilotPersonalPageProps) {
   const config = getPilotPersonalConfig(slug);
   return (
@@ -24,6 +26,7 @@ export default function PilotPersonalPage({
         heroPhotoSrc,
         coveragePhotoSrc,
         relatedAutoPhotoSrc,
+        fullbleedHeroSrc,
       }}
     />
   );

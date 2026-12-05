@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import PilotCommercialPage from "@/components/pilot/product/PilotCommercialPage";
 import {
+  resolveFullbleedHero,
   resolveImageSlot,
   resolvePageImageSlots,
 } from "@/lib/photography/resolve-image-slot";
@@ -96,8 +97,14 @@ export function createPilotCommercialPageExports(slug: string) {
   function Page() {
     const slots = resolvePageImageSlots(slug);
     const relatedAutoPhotoSrc = resolveImageSlot("AU2") ?? undefined;
+    const fullbleedHeroSrc = resolveFullbleedHero(slug) ?? undefined;
     return (
-      <PilotCommercialPage slug={slug} {...slots} relatedAutoPhotoSrc={relatedAutoPhotoSrc} />
+      <PilotCommercialPage
+        slug={slug}
+        {...slots}
+        relatedAutoPhotoSrc={relatedAutoPhotoSrc}
+        fullbleedHeroSrc={fullbleedHeroSrc}
+      />
     );
   }
 

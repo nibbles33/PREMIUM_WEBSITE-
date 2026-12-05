@@ -64,7 +64,7 @@ export default function CountUpStat({
   const completedRef = useRef(false);
   const startedRef = useRef(false);
   // Always start at 0 so the section does not show finished totals before trigger.
-  const [display, setDisplay] = useState(0);
+  const [display, setDisplay] = useState(value);
 
   useEffect(() => {
     const node = ref.current;

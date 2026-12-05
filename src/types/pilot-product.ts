@@ -63,6 +63,8 @@ export type PilotProductPageConfig = {
   introBelowHero?: string;
   /** Set by the server image-slot resolver when the owner file exists. */
   heroPhotoSrc?: string;
+  /** Set when `public/images/heroes/<slug>.webp` exists. Turns on the full-bleed hero. */
+  fullbleedHeroSrc?: string;
   /** Replaces the isometric coverage render when the owner file exists. */
   coveragePhotoSrc?: string;
   /** Owner auto photograph for related cards that used the repeated car photo. */

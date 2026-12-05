@@ -235,10 +235,17 @@ th {
 
 .reveal-on-scroll {
   opacity: 0;
-  transform: translateY(14px);
+  transform: translateY(16px);
   transition:
     opacity 450ms ease-out,
     transform 450ms ease-out;
+}
+
+@media (scripting: none) {
+  .reveal-on-scroll {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 .reveal-on-scroll.is-revealed {

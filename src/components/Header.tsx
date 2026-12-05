@@ -3,8 +3,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, Phone, X } from "lucide-react";
-import { useEffect, useState } from "react";
+import { Menu, Phone, Search, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import ProductFinder from "@/components/nav/ProductFinder";
 import {
   BusinessNavDropdown,
   MobileCascadingNavSection,
@@ -94,6 +95,9 @@ export default function Header() {
   const pathname = usePathname();
   const quoteHref = contextualQuoteHrefFromPathname(pathname);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const searchButtonRef = useRef<HTMLButtonElement>(null);
   const closeMenu = () => setMenuOpen(false);
 
   useEffect(() => {
@@ -113,6 +117,35 @@ export default function Header() {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [menuOpen]);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 80);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      const target = event.target as HTMLElement | null;
+      const typing =
+        target instanceof HTMLInputElement ||
+        target instanceof HTMLTextAreaElement ||
+        target?.isContentEditable;
+      const shortcut =
+        ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") ||
+        (event.key === "/" && !event.metaKey && !event.ctrlKey && !event.altKey && !typing);
+      if (!shortcut) return;
+      event.preventDefault();
+      if (window.matchMedia("(max-width: 1023px)").matches) {
+        setMenuOpen(true);
+        return;
+      }
+      setSearchOpen(true);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
 
   return (
     <>
@@ -162,10 +195,16 @@ export default function Header() {
         </div>
 
         <div
-          className="border-b border-border"
-          style={{ backgroundColor: "#FAFAF8", borderBottomColor: "#E5E3DC" }}
+          className={`relative border-b border-border transition-[background-color,backdrop-filter] duration-300 ${
+            scrolled ? "bg-[#FAFAF8]/80 backdrop-blur-md" : "bg-[#FAFAF8]"
+          }`}
+          style={{ borderBottomColor: "#E5E3DC" }}
         >
-          <div className="mx-auto flex h-16 max-w-6xl items-center gap-2 px-3 min-[380px]:gap-3 min-[380px]:px-4 sm:gap-4 sm:px-6 lg:h-[4.5rem] lg:gap-5 lg:px-8 xl:max-w-7xl xl:gap-8">
+          <div
+            className={`mx-auto flex max-w-6xl items-center gap-2 px-3 transition-[height] duration-300 min-[380px]:gap-3 min-[380px]:px-4 sm:gap-4 sm:px-6 lg:gap-5 lg:px-8 xl:max-w-7xl xl:gap-8 ${
+              scrolled ? "h-14 lg:h-16" : "h-16 lg:h-[4.5rem]"
+            }`}
+          >
             <LogoMark className="relative z-10 min-w-0 shrink" />
 
             <nav
@@ -183,6 +222,17 @@ export default function Header() {
             </nav>
 
             <div className="ml-auto hidden shrink-0 items-center gap-4 lg:flex xl:gap-5">
+              <button
+                ref={searchButtonRef}
+                type="button"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-md text-charcoal hover:text-gold-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+                aria-expanded={searchOpen}
+                aria-controls="product-finder"
+                aria-label="Search insurance pages"
+                onClick={() => setSearchOpen((open) => !open)}
+              >
+                <Search className="h-5 w-5" aria-hidden />
+              </button>
               <Link
                 href={BROKER_HREF}
                 className="nav-link-animated whitespace-nowrap text-[13px] font-medium text-charcoal hover:text-gold-dark xl:text-sm"
@@ -237,6 +287,16 @@ export default function Header() {
               </button>
             </div>
           </div>
+          <div id="product-finder">
+            <ProductFinder
+              mode="desktop"
+              open={searchOpen}
+              onOpenChange={(open) => {
+                setSearchOpen(open);
+                if (!open) searchButtonRef.current?.focus();
+              }}
+            />
+          </div>
         </div>
       </header>
 
@@ -249,7 +309,8 @@ export default function Header() {
           aria-label="Navigation menu"
         >
           <div className="flex min-h-full flex-col px-4 pb-8 pt-20 sm:px-6">
-            <nav className="flex flex-1 flex-col" aria-label="Mobile">
+            <ProductFinder mode="mobile" />
+            <nav className="mt-4 flex flex-1 flex-col" aria-label="Mobile">
               <MobileCascadingNavSection
                 title="Business"
                 categories={[

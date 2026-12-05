@@ -124,11 +124,6 @@ export default function AutoProductHero({
                 everywhere; let&apos;s make sure it&apos;s properly protected
                 without the runaround.
               </p>
-              <p className="mt-3 max-w-prose text-[14px] leading-relaxed text-secondary/90 sm:text-[15px]">
-                As a car insurance broker in Windsor-Essex, Premium helps you
-                compare Ontario auto options across markets and explains what
-                you&apos;re actually buying.
-              </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
                 <PremiumGoldCTA href={AUTO_QUOTE_HREF}>
                   Get an Auto Quote

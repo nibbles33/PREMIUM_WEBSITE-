@@ -33,8 +33,85 @@ type ProductHeroProps = {
     | "slug"
     | "layout"
     | "heroPhotoSrc"
+    | "fullbleedHeroSrc"
   >;
 };
+
+function insuranceLine(slug: string, quoteHref: string): string {
+  const href = quoteHref.toLowerCase();
+  if (
+    slug.includes("life") ||
+    slug.includes("disability") ||
+    slug === "group-benefits" ||
+    slug === "travel-insurance" ||
+    href.includes("inquiry=life")
+  ) {
+    return "LIFE & BENEFITS · ONTARIO";
+  }
+  if (
+    href.includes("type=commercial") ||
+    slug.includes("commercial") ||
+    slug.includes("contractor") ||
+    slug.includes("restaurant") ||
+    slug.includes("trucking")
+  ) {
+    return "COMMERCIAL INSURANCE · ONTARIO";
+  }
+  return "PERSONAL INSURANCE · ONTARIO";
+}
+
+function FullbleedProductHero({
+  config,
+  src,
+}: {
+  config: ProductHeroProps["config"];
+  src: string;
+}) {
+  return (
+    <section
+      className="pilot-product-hero relative min-h-[70vh] overflow-hidden bg-charcoal lg:min-h-[640px]"
+      aria-labelledby={`pilot-product-hero-${config.slug}`}
+    >
+      <Image
+        src={src}
+        alt=""
+        fill
+        preload
+        sizes="100vw"
+        quality={PILOT_AUTO_HERO_IMAGE.quality}
+        className="object-cover"
+      />
+      <div
+        className="absolute inset-0"
+        aria-hidden
+        style={{
+          background:
+            "linear-gradient(105deg, rgba(32,39,40,0.94) 0%, rgba(32,39,40,0.84) 36%, rgba(32,39,40,0.45) 68%, rgba(32,39,40,0.28) 100%)",
+        }}
+      />
+      <div className="relative z-10 mx-auto flex min-h-[70vh] max-w-6xl flex-col justify-center px-4 py-16 sm:px-6 lg:min-h-[640px] lg:px-8 lg:py-20 xl:max-w-7xl">
+        <div className="max-w-2xl">
+          <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-gold">
+            {insuranceLine(config.slug, config.quoteHref)}
+          </p>
+          <h1
+            id={`pilot-product-hero-${config.slug}`}
+            className="mt-3 text-[2.4rem] font-medium leading-[1.05] tracking-[-0.032em] text-white sm:text-[3rem] lg:text-[3.5rem]"
+          >
+            {config.headline}
+          </h1>
+          <p className="mt-4 max-w-prose text-[15px] leading-relaxed text-white/90 sm:text-base lg:text-[1.125rem]">
+            {config.heroLead}
+          </p>
+          <HeroCtaCluster config={config} className="mt-6 sm:mt-7" tone="dark" />
+          <p className="mt-6 text-[13px] font-medium tracking-wide text-white/80 sm:text-[14px]">
+            40+ insurers · Licensed Ontario brokers · Local Windsor team
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}
 
 function HeroSupportingCopy({
   text,
@@ -70,12 +147,14 @@ function externalLinkProps(href: string) {
 function HeroCtaCluster({
   config,
   className = "",
+  tone = "light",
 }: {
   config: Pick<
     PilotProductPageConfig,
     "quoteHref" | "quoteLabel" | "brokerHref" | "secondaryCta"
   >;
   className?: string;
+  tone?: "light" | "dark";
 }) {
   const secondaryHref =
     config.secondaryCta?.href ??
@@ -97,6 +176,7 @@ function HeroCtaCluster({
             href={secondaryHref}
             variant="secondary"
             showArrow={false}
+            className={tone === "dark" ? "pilot-charcoal-secondary-btn" : undefined}
             {...externalLinkProps(secondaryHref)}
           >
             {config.secondaryCta?.label ?? "Talk to a Broker"}
@@ -104,7 +184,7 @@ function HeroCtaCluster({
         ) : null}
       </div>
       <div className="mt-3">
-        <HeroPhoneLink tone="light" />
+        <HeroPhoneLink tone={tone === "dark" ? "dark" : "light"} />
       </div>
     </div>
   );
@@ -223,6 +303,12 @@ export default function ProductHero({ config }: ProductHeroProps) {
 
   if (config.layout === "commercial-hub") {
     return <CommercialHubHero config={config} photo={heroPhoto ?? null} />;
+  }
+
+  if (config.fullbleedHeroSrc) {
+    return (
+      <FullbleedProductHero config={config} src={config.fullbleedHeroSrc} />
+    );
   }
 
   return (

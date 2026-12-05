@@ -1,5 +1,6 @@
 import PilotPersonalPage from "@/components/pilot/product/PilotPersonalPage";
 import {
+  resolveFullbleedHero,
   resolveImageSlot,
   resolvePageImageSlots,
 } from "@/lib/photography/resolve-image-slot";
@@ -16,6 +17,7 @@ export default function PersonalProductRoute({ slug }: PersonalProductRouteProps
       slug={slug}
       {...slots}
       relatedAutoPhotoSrc={resolveImageSlot("AU2") ?? undefined}
+      fullbleedHeroSrc={resolveFullbleedHero(slug) ?? undefined}
     />
   );
 }

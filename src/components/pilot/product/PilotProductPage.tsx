@@ -12,15 +12,25 @@ import ProductHero from "@/components/pilot/product/ProductHero";
 import ProductRelatedProducts from "@/components/pilot/product/ProductRelatedProducts";
 import PremiumProductFAQ from "@/components/pilot/auto/PremiumProductFAQ";
 import RevealOnScroll from "@/components/RevealOnScroll";
+import { presentHeroCopy } from "@/lib/wow/hero-lead";
 import type { PilotProductPageConfig } from "@/types/pilot-product";
+
+const WOW_SLUGS = new Set([
+  "commercial-auto-insurance",
+  "contractors-insurance",
+  "restaurant-insurance",
+]);
 
 type PilotProductPageProps = {
   config: PilotProductPageConfig;
 };
 
-export default function PilotProductPage({ config }: PilotProductPageProps) {
+export default function PilotProductPage({ config: source }: PilotProductPageProps) {
+  const copy = presentHeroCopy(source);
+  const config = { ...source, ...copy };
   const isCommercialHub = config.layout === "commercial-hub";
   const hasCoverage = config.coverageItems.length > 0;
+  const wow = WOW_SLUGS.has(config.slug);
 
   return (
     <>
@@ -29,7 +39,7 @@ export default function PilotProductPage({ config }: PilotProductPageProps) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(config.jsonLd) }}
       />
       <Header />
-      <main>
+      <main className={wow ? "wow-scope" : undefined}>
         <ProductHero config={config} />
 
         {config.introBelowHero ? (

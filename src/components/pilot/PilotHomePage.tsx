@@ -1,9 +1,5 @@
 import Header from "@/components/Header";
 import CommercialIndustryExplorer from "@/components/CommercialIndustryExplorer";
-import HomepageVisualBreak, {
-  homepageBreakAfterAwards,
-  homepageBreakAfterWhy,
-} from "@/components/pilot/HomepageVisualBreak";
 import PilotAuthorityStrip from "@/components/pilot/PilotAuthorityStrip";
 import PilotBreadthUniverse from "@/components/pilot/PilotBreadthUniverse";
 import PilotCarrierMarquee from "@/components/pilot/PilotCarrierMarquee";
@@ -13,7 +9,6 @@ import PilotHomeHero from "@/components/pilot/PilotHomeHero";
 import PilotLocalProof from "@/components/pilot/PilotLocalProof";
 import PilotPersonalFilmstrip from "@/components/pilot/PilotPersonalFilmstrip";
 import PilotWhyPremium from "@/components/pilot/PilotWhyPremium";
-import PilotWindsorOracle from "@/components/pilot/PilotWindsorOracle";
 import { fetchGooglePlaceRating } from "@/lib/google/places";
 import { REVIEWS_OFFICE_FILENAME } from "@/data/photography/image-slots";
 import {
@@ -35,28 +30,19 @@ export default async function PilotHomePage() {
   return (
     <>
       <Header />
-      <main>
+      <main className="wow-scope">
         <PilotHomeHero heroSrc={homepageHeroSrc} />
         <PilotAuthorityStrip googleRating={googleRating} />
         <PilotCarrierMarquee />
         <PilotPersonalFilmstrip autoCarouselSrc={autoCarouselSrc} />
         <CommercialIndustryExplorer surface="homepage" />
         <PilotWhyPremium />
-        <HomepageVisualBreak
-          label="More coverage"
-          items={homepageBreakAfterWhy}
-        />
         <PilotBreadthUniverse autoCarouselSrc={autoCarouselSrc} />
         <PilotGoogleReviews
           ratingResult={googleRating}
           photoSrc={reviewsPhotoSrc}
         />
         <PilotLocalProof />
-        <HomepageVisualBreak
-          label="Personal and commercial"
-          items={homepageBreakAfterAwards}
-        />
-        <PilotWindsorOracle />
         <PilotFinalCta />
       </main>
     </>

@@ -3714,3 +3714,208 @@
     scroll-behavior: auto;
   }
 }
+
+/* —— Wow pilot utilities (opt-in via .wow-scope or .wow-*) —— */
+
+.wow-charcoal {
+  background-color: #202728;
+  background-image:
+    linear-gradient(rgba(208, 173, 38, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(208, 173, 38, 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.wow-scope .wow-card {
+  transition:
+    transform 220ms ease-out,
+    border-color 220ms ease-out,
+    box-shadow 220ms ease-out;
+}
+
+.wow-scope .wow-card img,
+.wow-scope .wow-card .wow-card-media {
+  transition: transform 220ms ease-out;
+}
+
+.wow-scope .wow-arrow {
+  transition: transform 220ms ease-out;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .wow-scope .wow-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(208, 173, 38, 0.6);
+    box-shadow: 0 14px 32px rgba(32, 39, 40, 0.14);
+  }
+
+  .wow-scope .wow-card:hover img,
+  .wow-scope .wow-card:hover .wow-card-media {
+    transform: scale(1.04);
+  }
+
+  .wow-scope .wow-card:hover .wow-arrow {
+    transform: translateX(4px);
+  }
+
+  .wow-scope .pilot-btn-primary::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      105deg,
+      transparent 20%,
+      rgba(255, 255, 255, 0.45) 50%,
+      transparent 80%
+    );
+    transform: translateX(-130%);
+    pointer-events: none;
+  }
+
+  .wow-scope .pilot-btn-primary:hover::after {
+    transform: translateX(130%);
+    transition: transform 520ms ease-out;
+  }
+
+  .wow-scope .pilot-btn-primary:hover .pilot-btn-arrow {
+    transform: translateX(4px);
+  }
+
+  .wow-scope .pilot-btn-secondary:hover,
+  .wow-scope .pilot-charcoal-secondary-btn.pilot-btn-secondary:hover {
+    background: #202728;
+    color: #fff;
+    border-color: #202728;
+  }
+}
+
+@media (hover: none) {
+  .wow-scope .wow-card:active,
+  .wow-scope .pilot-btn-primary:active,
+  .wow-scope .pilot-btn-secondary:active {
+    transform: scale(0.98);
+  }
+}
+
+.wow-scope :focus-visible {
+  outline: 2px solid #d0ad26;
+  outline-offset: 2px;
+}
+
+.wow-glow {
+  position: relative;
+}
+
+.wow-glow::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    160px circle at var(--glow-x, 50%) var(--glow-y, 50%),
+    rgba(208, 173, 38, 0.22),
+    transparent 70%
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms ease-out;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .wow-glow:hover::before {
+    opacity: 1;
+  }
+}
+
+@keyframes wow-hero-zoom {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.06);
+  }
+}
+
+@keyframes wow-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes wow-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes wow-draw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.wow-hero-photo {
+  animation: wow-hero-zoom 20s ease-out forwards;
+  transform-origin: center center;
+}
+
+.wow-rise {
+  animation: wow-rise 640ms ease-out both;
+}
+
+.wow-rise-2 {
+  animation-delay: 140ms;
+}
+
+.wow-rise-3 {
+  animation-delay: 280ms;
+}
+
+.wow-underline {
+  position: relative;
+  display: inline-block;
+}
+
+.wow-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0.08em;
+  width: 100%;
+  height: 3px;
+  background: #d0ad26;
+  transform: scaleX(0);
+  transform-origin: left center;
+  animation: wow-draw 700ms ease-out 520ms forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wow-hero-photo,
+  .wow-rise,
+  .wow-underline::after,
+  .wow-scope .wow-card,
+  .wow-scope .wow-card img {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+    opacity: 1;
+  }
+
+  .wow-scope .pilot-btn-primary::after {
+    display: none;
+  }
+
+  .wow-glow::before {
+    display: none;
+  }
+}

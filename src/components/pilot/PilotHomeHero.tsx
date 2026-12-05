@@ -98,7 +98,7 @@ export default function PilotHomeHero({ heroSrc }: PilotHomeHeroProps) {
     <section
       ref={sectionRef}
       id="hero"
-      className="pilot-page-hero pilot-hero-immersive relative min-h-[min(82vh,720px)] overflow-x-clip bg-charcoal"
+      className="pilot-page-hero pilot-hero-immersive relative min-h-[85vh] overflow-x-clip bg-charcoal lg:min-h-[min(82vh,720px)]"
       aria-labelledby="pilot-hero-heading"
       onPointerMove={onPointerMove}
     >
@@ -116,7 +116,7 @@ export default function PilotHomeHero({ heroSrc }: PilotHomeHeroProps) {
           sizes={PILOT_HERO_IMAGE.sizes}
           quality={PILOT_HERO_IMAGE.quality}
           unoptimized={PILOT_HERO_IMAGE.unoptimized}
-          className="object-cover object-[center_35%]"
+          className="wow-hero-photo object-cover object-[center_35%]"
         />
         {/* Left scrim keeps headline, chips, and gold type above 4.5:1 on the photo. */}
         <div
@@ -137,21 +137,21 @@ export default function PilotHomeHero({ heroSrc }: PilotHomeHeroProps) {
 
       <div className="pilot-hero-texture pointer-events-none absolute inset-0" aria-hidden />
 
-      <div className="relative z-10 mx-auto flex min-h-[min(86vh,820px)] max-w-6xl flex-col justify-center px-4 pb-16 pt-22 sm:px-6 lg:px-8 xl:max-w-7xl">
+      <div className="relative z-10 mx-auto flex min-h-[85vh] max-w-6xl flex-col justify-center px-4 pb-16 pt-22 sm:px-6 lg:min-h-[min(86vh,820px)] lg:px-8 xl:max-w-7xl">
         <div className="flex flex-col gap-8 xl:flex-row xl:items-center xl:justify-between xl:gap-10">
           <div className="max-w-2xl">
-            <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-gold sm:text-xs">
+            <p className="wow-rise text-[11px] font-medium uppercase tracking-[0.18em] text-gold sm:text-xs">
               Windsor-based · Serving all of Ontario · A division of Oracle RMS
             </p>
             <h1
               id="pilot-hero-heading"
               className="mt-4 text-[2.35rem] font-medium leading-[1.05] tracking-[-0.03em] text-white sm:mt-5 sm:text-5xl lg:text-[3.35rem]"
             >
-              Business insurance
-              <br />
-              across Ontario.
-              <br />
-              <span className="text-gold">Rooted in Windsor-Essex.</span>
+              <span className="wow-rise wow-rise-2 block">Business insurance</span>
+              <span className="wow-rise wow-rise-2 block">across Ontario.</span>
+              <span className="wow-rise wow-rise-3 wow-underline text-gold">
+                Rooted in Windsor-Essex.
+              </span>
             </h1>
             <p className="mt-5 max-w-xl text-base leading-relaxed text-white sm:text-lg">
               Contractors, restaurants, property, trucking, and manufacturing —
