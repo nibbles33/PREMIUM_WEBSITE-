@@ -30,6 +30,7 @@ export default function PilotAuthorityStrip({ googleRating }: Props) {
   return (
     <section
       className="pilot-authority-strip wow-charcoal border-b border-white/10"
+      style={{ backgroundColor: "#202728" }}
       aria-label="Premium Insurance Brokers at a glance"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 xl:max-w-7xl">

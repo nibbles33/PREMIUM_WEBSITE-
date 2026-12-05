@@ -23,9 +23,16 @@ const SYNONYMS: Record<string, string[]> = {
   "/dump-truck-insurance/": ["dump truck", "dumptruck"],
   "/landlord-insurance/": ["rental property", "tenant in my house", "landlord"],
   "/home-sharing-insurance/": ["airbnb", "uber", "ride share", "rideshare"],
-  "/auto-insurance/": ["car", "vehicle"],
+  "/auto-insurance/": ["car", "vehicle", "van"],
   "/trucking-insurance/": ["truck", "fleet", "trucking"],
-  "/commercial-auto-insurance/": ["truck", "fleet", "commercial auto"],
+  "/commercial-auto-insurance/": [
+    "car",
+    "vehicle",
+    "van",
+    "truck",
+    "fleet",
+    "commercial auto",
+  ],
   "/contractors-insurance/": ["contractor", "contractors", "trades", "trade"],
   "/restaurant-insurance/": ["bar", "pub", "restaurant"],
   "/liquor-liability-insurance/": ["bar", "pub", "liquor"],
@@ -87,26 +94,60 @@ function buildCatalog(): ProductSearchEntry[] {
 
 export const PRODUCT_SEARCH_CATALOG = buildCatalog();
 
+/**
+ * Exact words rank above words that start with the query.
+ * A query never matches the middle of a word, so "car" does not hit "daycare" or "cargo".
+ * Prefix matches need at least 4 letters so "car" and "bar" stay exact-word only.
+ */
+function scoreAgainstWords(words: string[], query: string): number {
+  let best = 0;
+  words.forEach((word, index) => {
+    if (word === query) {
+      // A word at the start of the name outranks the same word later in the name.
+      best = Math.max(best, index === 0 ? 100 : 94);
+      return;
+    }
+    if (query.length >= 4 && word.startsWith(query)) {
+      best = Math.max(best, 72);
+      return;
+    }
+    if (query.length < 4 || word.length < 4) return;
+    const distance = levenshtein(word, query);
+    if (distance === 1) best = Math.max(best, 58);
+    else if (distance === 2 && word.length >= 6 && query.length >= 6) {
+      best = Math.max(best, 46);
+    }
+  });
+  return best;
+}
+
 function scoreTerm(term: string, query: string): number {
   if (!query || !term) return 0;
   if (term === query) return 100;
-  if (term.startsWith(query)) return 86;
-  if (term.includes(query)) return 78;
-  if (query.length >= 5 && term.includes(query.slice(0, query.length - 1))) return 64;
 
-  const queryWords = query.split(" ");
-  if (queryWords.length > 1 && queryWords.every((word) => term.includes(word))) {
-    return 82;
-  }
+  const words = term.split(" ").filter(Boolean);
+  const queryWords = query.split(" ").filter(Boolean);
+  if (queryWords.length === 0) return 0;
+  if (queryWords.length === 1) return scoreAgainstWords(words, queryWords[0]);
 
-  let best = 0;
-  for (const word of term.split(" ")) {
-    if (word.length < 4 || query.length < 4) continue;
-    const distance = levenshtein(word, queryWords[0] ?? query);
-    if (distance === 1) best = Math.max(best, 70);
-    else if (distance === 2 && word.length >= 6) best = Math.max(best, 56);
+  const used = new Set<number>();
+  let weakest = 100;
+  for (const piece of queryWords) {
+    let matchIndex = -1;
+    let matchScore = 0;
+    words.forEach((word, index) => {
+      if (used.has(index) || matchScore === 100) return;
+      const score = scoreAgainstWords([word], piece);
+      if (score > matchScore) {
+        matchScore = score;
+        matchIndex = index;
+      }
+    });
+    if (matchIndex < 0) return 0;
+    used.add(matchIndex);
+    weakest = Math.min(weakest, matchScore);
   }
-  return best;
+  return weakest;
 }
 
 export function searchProducts(query: string, limit = 8): ProductSearchEntry[] {

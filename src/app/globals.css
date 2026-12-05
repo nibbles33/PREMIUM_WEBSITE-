@@ -640,12 +640,13 @@ th {
 
 .carrier-marquee-track {
   display: flex;
+  flex-wrap: nowrap;
   align-items: center;
   width: max-content;
   will-change: transform;
   backface-visibility: hidden;
   transform: translate3d(0, 0, 0);
-  animation: carrier-marquee-scroll 80s linear infinite;
+  animation: carrier-marquee-scroll 35s linear infinite;
 }
 
 .partner-logo-card img {
@@ -683,6 +684,15 @@ th {
 
 .carrier-marquee-segment {
   flex: 0 0 auto;
+  flex-wrap: nowrap;
+  /* Matches the logo gap so the duplicated set meets the first with no jump. */
+  padding-right: 2.25rem;
+}
+
+@media (min-width: 1024px) {
+  .carrier-marquee-segment {
+    padding-right: 3.5rem;
+  }
 }
 
 .carrier-static-grid {
@@ -864,14 +874,23 @@ th {
   .gold-ticker-track,
   .carrier-marquee-track {
     animation: none !important;
+    transform: none !important;
   }
 
   .carrier-marquee {
+    overflow-x: auto;
+    mask-image: none;
+    -webkit-mask-image: none;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-x;
+  }
+
+  .carrier-marquee-segment--clone {
     display: none !important;
   }
 
   .carrier-static-grid {
-    display: grid !important;
+    display: none !important;
   }
 
   .hero-coverage-float {

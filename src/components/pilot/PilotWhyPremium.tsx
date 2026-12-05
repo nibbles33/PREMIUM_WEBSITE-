@@ -102,10 +102,6 @@ export default function PilotWhyPremium() {
           >
             A brokerage built around better advice.
           </h2>
-          <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-white/70 sm:text-[17px]">
-            Built here. Connected beyond here. A Division of{" "}
-            {HOMEPAGE_AUTHORITY.oracle.name}.
-          </p>
         </RevealOnScroll>
         <ul className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
           {CARDS.map((card, index) => (

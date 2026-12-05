@@ -2,7 +2,6 @@
 
 import CommercialHubCategorySection from "@/components/CommercialHubCategorySection";
 import CommercialHubIndustryGrid from "@/components/CommercialHubIndustryGrid";
-import CommercialHubSectorIndex from "@/components/CommercialHubSectorIndex";
 import Header from "@/components/Header";
 import ProductBrokerStory from "@/components/pilot/product/ProductBrokerStory";
 import ProductConsiderations from "@/components/pilot/product/ProductConsiderations";
@@ -78,7 +77,6 @@ export default function PilotProductPage({ config: source }: PilotProductPagePro
               />
             ) : null}
             <CommercialHubIndustryGrid />
-            <CommercialHubSectorIndex />
           </>
         ) : null}
         {!isCommercialHub && hasCoverage ? (

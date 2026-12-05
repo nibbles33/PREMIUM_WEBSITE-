@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { Check } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import HeroPhoneLink from "@/components/pilot/HeroPhoneLink";
 import PremiumGoldCTA from "@/components/pilot/PremiumGoldCTA";
@@ -104,9 +105,22 @@ function FullbleedProductHero({
             {config.heroLead}
           </p>
           <HeroCtaCluster config={config} className="mt-6 sm:mt-7" tone="dark" />
-          <p className="mt-6 text-[13px] font-medium tracking-wide text-white/80 sm:text-[14px]">
-            40+ insurers · Licensed Ontario brokers · Local Windsor team
-          </p>
+          <ul className="mt-6 flex flex-col gap-2 text-[14px] text-white/85 sm:flex-row sm:flex-wrap sm:gap-x-6 sm:gap-y-2">
+            {[
+              "40+ insurers",
+              "Licensed Ontario brokers",
+              "Local Windsor team",
+            ].map((point) => (
+              <li key={point} className="flex items-center gap-2">
+                <Check
+                  className="h-4 w-4 shrink-0 text-gold"
+                  strokeWidth={2.25}
+                  aria-hidden
+                />
+                <span>{point}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

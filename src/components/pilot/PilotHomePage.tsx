@@ -4,6 +4,7 @@ import PilotAuthorityStrip from "@/components/pilot/PilotAuthorityStrip";
 import PilotBreadthUniverse from "@/components/pilot/PilotBreadthUniverse";
 import PilotCarrierMarquee from "@/components/pilot/PilotCarrierMarquee";
 import PilotFinalCta from "@/components/pilot/PilotFinalCta";
+import PilotHomeFaq from "@/components/pilot/PilotHomeFaq";
 import PilotGoogleReviews from "@/components/pilot/PilotGoogleReviews";
 import PilotHomeHero from "@/components/pilot/PilotHomeHero";
 import PilotLocalProof from "@/components/pilot/PilotLocalProof";
@@ -43,6 +44,7 @@ export default async function PilotHomePage() {
           photoSrc={reviewsPhotoSrc}
         />
         <PilotLocalProof />
+        <PilotHomeFaq />
         <PilotFinalCta />
       </main>
     </>

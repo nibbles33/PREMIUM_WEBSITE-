@@ -70,7 +70,12 @@ function shortenLongSentence(sentence: string): string {
   return clause.endsWith(".") ? clause : `${clause}.`;
 }
 
+/** Owner-approved hero sentence for /commercial-auto-insurance/. The original paragraph stays in the body. */
+export const COMMERCIAL_AUTO_HERO =
+  "Coverage for the vans, pickups and fleets your business puts on the road, placed with insurers who know commercial vehicles.";
+
 export function presentHeroCopy(input: {
+  slug?: string;
   heroLead: string;
   heroSupporting?: string;
   introBelowHero?: string;
@@ -79,6 +84,17 @@ export function presentHeroCopy(input: {
   heroSupporting?: string;
   introBelowHero?: string;
 } {
+  if (input.slug === "commercial-auto-insurance") {
+    const preserved = [input.heroLead, input.heroSupporting, input.introBelowHero]
+      .map((part) => part?.trim() ?? "")
+      .filter((part) => part.length > 0 && part !== COMMERCIAL_AUTO_HERO);
+    return {
+      heroLead: COMMERCIAL_AUTO_HERO,
+      heroSupporting: undefined,
+      introBelowHero: preserved.join(" ") || undefined,
+    };
+  }
+
   const split = splitHeroLead(input.heroLead);
   const support = input.heroSupporting?.trim() ?? "";
   const heroWords = countWords(split.hero);
