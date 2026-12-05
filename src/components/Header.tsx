@@ -159,19 +159,19 @@ export default function Header() {
               A Division of Oracle RMS
             </p>
             <div className="flex flex-wrap items-center justify-end gap-x-2.5 gap-y-0.5 text-[10px] font-medium text-[#D0AD26] sm:gap-x-3 sm:text-[11px]">
-              <Link href="/claims/" className="transition-colors hover:text-[#E4C558]">
+              <Link href="/claims/" className="inline-flex min-h-6 items-center px-1 transition-colors hover:text-[#E4C558]">
                 Claims
               </Link>
               <span className="text-[#D0AD26]/40" aria-hidden>
                 ·
               </span>
-              <Link href="/payment/" className="transition-colors hover:text-[#E4C558]">
+              <Link href="/payment/" className="inline-flex min-h-6 items-center px-1 transition-colors hover:text-[#E4C558]">
                 Make a Payment
               </Link>
               <span className="text-[#D0AD26]/40" aria-hidden>
                 ·
               </span>
-              <Link href="/contact/" className="transition-colors hover:text-[#E4C558]">
+              <Link href="/contact/" className="inline-flex min-h-6 items-center px-1 transition-colors hover:text-[#E4C558]">
                 Contact
               </Link>
               <span className="text-[#D0AD26]/40" aria-hidden>
@@ -180,7 +180,7 @@ export default function Header() {
               <a
                 href={PHONE_HREF}
                 data-track-location="header"
-                className="transition-colors hover:text-[#E4C558]"
+                className="inline-flex min-h-6 items-center px-1 transition-colors hover:text-[#E4C558]"
               >
                 {BROKERAGE_PHONE_DISPLAY}
               </a>

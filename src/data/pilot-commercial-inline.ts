@@ -7,18 +7,15 @@ import {
   Building2,
   FileCheck,
   Gavel,
-  Leaf,
   Package,
   ScrollText,
   Shield,
-  Sprout,
   Tractor,
   Warehouse,
   Wrench,
   Zap,
 } from "lucide-react";
 import {
-  AGRICORP_PRODUCTION_INSURANCE_URL,
   AGRICULTURE_ACCENT,
   QUOTE_FARM,
   agricultureRelatedExcept,
@@ -273,7 +270,7 @@ export const pilotCommercialInlineConfigs: Record<string, PilotProductPageConfig
     eyebrow: "Farm Insurance",
     headline: "Farm Insurance",
     heroLead:
-      "Farm insurance packages address working agricultural property in Essex County — barns, machinery, farm liability, and livestock — where purchased and subject to causes of loss, limits, and endorsements on your policy. That is different from a standard homeowner policy for a rural residence, from greenhouse and controlled-environment agribusiness on a separate route, and from Agricorp Production Insurance or other government AgriInsurance programs for crop yield loss. Licensed trucks and passenger vehicles used on public roads still require Ontario automobile insurance. Premium Insurance Brokers can help family and commercial farms compare private farm property and liability programs for how you actually farm.",
+      "Farm insurance packages address working agricultural property in Essex County — barns, machinery, farm liability, and livestock — where purchased and subject to causes of loss, limits, and endorsements on your policy. That is different from a standard homeowner policy for a rural residence, from greenhouse and controlled-environment agribusiness on a separate route, and from standing-crop yield insurance, which Premium does not offer. Crop inputs — seed, fertilizer and chemicals — and harvested crops in storage can be reviewed as part of a farm package. Licensed trucks and passenger vehicles used on public roads still require Ontario automobile insurance. Premium Insurance Brokers can help family and commercial farms compare private farm property and liability programs for how you actually farm.",
     photographySlug: "farm-insurance",
     accentColor: AGRICULTURE_ACCENT,
     quoteHref: QUOTE_FARM,
@@ -404,7 +401,7 @@ export const pilotCommercialInlineConfigs: Record<string, PilotProductPageConfig
       {
         question: "What information do I need for a farm quote?",
         answer:
-          "Expect questions about farm type and acreage, building descriptions and values, equipment lists, livestock counts and values, farming and side-income activities (including farm stands or agritourism), custom farming, fuel storage, prior claims, and current coverage. If you participate in Agricorp Production Insurance or other programs, note those separately — they are government crop programs administered by Agricorp, not products Premium sells or processes.",
+          "Expect questions about farm type and acreage, building descriptions and values, equipment lists, livestock counts and values, farming and side-income activities (including farm stands or agritourism), custom farming, fuel storage, prior claims, and current coverage. Standing-crop yield loss is not part of the private farm packages Premium places. Crop inputs and harvested crops in storage can be reviewed as part of your farm program.",
       },
     ],
     ctaHeading: "Ready to cover your farm?",
@@ -565,137 +562,6 @@ export const pilotCommercialInlineConfigs: Record<string, PilotProductPageConfig
     ctaSubhead:
       "Tell us about your structures, systems, and stock — a broker will compare options and explain what may fit.",
     serviceName: "Greenhouse & Nursery Insurance",
-    schemaKind: "agriculture",
-  }),
-  "crop-insurance": buildPilotProductConfig({
-    slug: "crop-insurance",
-    metaTitle:
-      "Crop Insurance & Agricorp Referral | Premium Insurance Brokers",
-    metaDescription:
-      "Ontario Production Insurance is administered by Agricorp. Premium Insurance Brokers points you there for crop programs and can help with separate private farm insurance needs.",
-    eyebrow: "Crop Insurance",
-    headline: "Crop Insurance",
-    heroLead:
-      "Looking for crop Production Insurance in Ontario? That program is administered by Agricorp — the agency that handles enrolment, premiums, and claims for Production Insurance. Premium Insurance Brokers does not sell or administer Agricorp programs; we send you to their official resources so you can review details and apply directly.",
-    heroSupporting:
-      "If you also need private farm insurance — buildings, machinery, liability, livestock, and related coverages we can place — start a farm quote with us. We’re here for the parts of your farm program that go through private insurance markets.",
-    photographySlug: "crop-insurance",
-    accentColor: AGRICULTURE_ACCENT,
-    quoteHref: AGRICORP_PRODUCTION_INSURANCE_URL,
-    quoteLabel: "Visit Agricorp",
-    secondaryCta: {
-      label: "Get a Farm Quote",
-      href: QUOTE_FARM,
-    },
-    trustStatement:
-      "Agricorp administers Ontario Production Insurance. Premium can assist with separate private farm and agriculture coverages available through the markets we access.",
-    coverageHeading: "How crop protection usually splits",
-    coverageIntro:
-      "Use this page to see where Agricorp fits — and where a private farm insurance conversation with Premium may still help.",
-    coverageItems: [
-      {
-        id: "agricorp-production-insurance",
-        title: "Agricorp Production Insurance",
-        shortLabel: "Agricorp",
-        description:
-          "Ontario Production Insurance is a government program administered by Agricorp. It addresses certain production and yield risks defined in Agricorp contracts — enrolment, premiums, and claims run through Agricorp, not through this brokerage.",
-        detailTitle: "Go to Agricorp for program details and applications",
-        detailDescription:
-          "Commodity eligibility, coverage levels, deadlines, and claim rules are set by Agricorp and the applicable program wording. Premium Insurance Brokers does not process Agricorp applications or represent Agricorp. Visit Agricorp’s Production Insurance pages for authoritative information and to enrol or manage a policy.",
-        icon: Sprout,
-      },
-      {
-        id: "private-farm-package",
-        title: "Private Farm Package Coverages",
-        shortLabel: "Farm Package",
-        description:
-          "Barns, outbuildings, scheduled machinery, farm liability, and related private farm coverages are typically placed through insurance markets — separate from Agricorp yield programs.",
-        detailTitle: "What brokers can help quote",
-        detailDescription:
-          "If your question is about buildings, equipment, liability, or other private farm exposures, a farm insurance review with Premium is the right starting point. Those policies do not replace Agricorp Production Insurance for insured yield loss.",
-        icon: Warehouse,
-      },
-      {
-        id: "field-vs-structure",
-        title: "Standing Crop vs Structures & Equipment",
-        shortLabel: "Boundaries",
-        description:
-          "Yield loss on standing crops under a government program is a different risk than fire or storm damage to a barn, bin, or tractor. Confirm which agreement responds before assuming one policy covers both.",
-        detailTitle: "Do not assume one policy covers every farm loss",
-        detailDescription:
-          "A production shortfall after drought or disease may belong under Agricorp wording where you are enrolled. Damage to buildings or scheduled equipment is usually a private property question. Mixing the two without checking often creates false comfort.",
-        icon: Leaf,
-      },
-      {
-        id: "greenhouse-nursery-path",
-        title: "Greenhouse & Nursery Operations",
-        shortLabel: "Greenhouse",
-        description:
-          "Controlled-environment and nursery operations often need a different commercial review than open-field crop programs. See our Greenhouse & Nursery page for that path.",
-        detailTitle: "Different structures, different underwriting",
-        detailDescription:
-          "Glasshouses, poly tunnels, and nursery stock treatment are reviewed under greenhouse or nursery commercial programs — not as a substitute for Agricorp field-crop Production Insurance.",
-        icon: Building2,
-      },
-    ],
-    considerations: [
-      {
-        title: "Start with Agricorp for Production Insurance",
-        description:
-          "Enrolment, deadlines, and commodity rules for Ontario Production Insurance are published by Agricorp. Use their site for authoritative program details and applications.",
-      },
-      {
-        title: "Private farm insurance is a separate conversation",
-        description:
-          "Buildings, machinery, liability, and related farm coverages are quoted through private markets when available — they are not a substitute for Agricorp Production Insurance.",
-      },
-      {
-        title: "Ask about any specialty crop products before assuming coverage",
-        description:
-          "If you are interested in private specialty crop options, availability depends on markets and underwriting at the time of quote. A broker can tell you what can actually be placed.",
-      },
-      {
-        title: "Greenhouse and nursery follow a different path",
-        description:
-          "Controlled-environment and nursery operations are reviewed on our Greenhouse & Nursery page rather than as open-field Production Insurance.",
-      },
-    ],
-    considerationsPresentation: "expandable",
-    brokerSteps: commercialBrokerSteps,
-    relatedProducts: relatedLinksToProducts(
-      agricultureRelatedExcept("crop-insurance"),
-    ),
-    relatedIntro:
-      "When you need private farm, livestock, greenhouse, or equipment coverage — explore the Agriculture pages Premium can help quote.",
-    faqTitle: "Crop insurance FAQ",
-    faqIntro: "Clear answers about Agricorp and private farm coverage.",
-    faqItems: [
-      {
-        question: "Does Premium Insurance Brokers sell Agricorp Production Insurance?",
-        answer:
-          "No. Agricorp administers Ontario Production Insurance and related government crop programs. We refer you to Agricorp for those products and help separately with private farm insurance we can place.",
-      },
-      {
-        question: "Where do I apply for Production Insurance?",
-        answer:
-          "Apply and manage Production Insurance through Agricorp using their official website and processes. Start at Agricorp’s Production Insurance program pages for current enrolment information.",
-      },
-      {
-        question: "What can Premium help with instead?",
-        answer:
-          "We can help review private farm property, buildings, machinery, farm liability, livestock scheduling, greenhouse or nursery commercial coverages, and related placements available in the markets we access — subject to underwriting and policy terms.",
-      },
-      {
-        question: "If I have Agricorp coverage, do I still need farm insurance?",
-        answer:
-          "Often yes for buildings, equipment, liability, and other private exposures that Production Insurance is not designed to replace. The right mix depends on your operation — a broker can help separate government crop programs from private farm package needs.",
-      },
-    ],
-    ctaHeading: "Ready for Agricorp — or a private farm review?",
-    ctaSubhead:
-      "Visit Agricorp for Production Insurance, or start a farm quote with Premium for private coverages we can place.",
-    ctaQuoteLabel: "Visit Agricorp",
-    serviceName: "Crop Insurance Information",
     schemaKind: "agriculture",
   }),
   "livestock-insurance": buildPilotProductConfig({

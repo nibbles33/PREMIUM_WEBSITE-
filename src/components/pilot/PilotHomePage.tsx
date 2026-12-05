@@ -24,7 +24,6 @@ import {
  */
 export default async function PilotHomePage() {
   const googleRating = await fetchGooglePlaceRating();
-  const homepageHeroSrc = resolveImageSlot("H1");
   const autoCarouselSrc = resolveImageSlot("AU2");
   const reviewsPhotoSrc = resolvePublicImage(REVIEWS_OFFICE_FILENAME);
 
@@ -32,8 +31,8 @@ export default async function PilotHomePage() {
     <>
       <Header />
       <main className="wow-scope">
-        <PilotHomeHero heroSrc={homepageHeroSrc} />
-        <PilotAuthorityStrip googleRating={googleRating} />
+        <PilotHomeHero />
+        <PilotAuthorityStrip />
         <PilotCarrierMarquee />
         <PilotPersonalFilmstrip autoCarouselSrc={autoCarouselSrc} />
         <CommercialIndustryExplorer surface="homepage" />

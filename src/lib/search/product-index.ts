@@ -42,6 +42,7 @@ const SYNONYMS: Record<string, string[]> = {
   "/condominium-corporation-insurance/": ["condo board", "condominium corporation"],
   "/medical-dental-insurance/": ["dentist", "clinic", "dental"],
   "/cyber-insurance/": ["e-commerce", "ecommerce", "data breach", "cyber"],
+  "/farm-insurance/": ["crop", "crops", "grain", "seed", "fertilizer", "farm"],
 };
 
 function normalize(value: string): string {
@@ -156,10 +157,17 @@ export function searchProducts(query: string, limit = 8): ProductSearchEntry[] {
 
   return PRODUCT_SEARCH_CATALOG.map((entry) => {
     const terms = [entry.name, ...entry.synonyms].map(normalize);
-    const score = terms.reduce(
+    let score = terms.reduce(
       (best, term) => Math.max(best, scoreTerm(term, normalized)),
       0,
     );
+    const name = normalize(entry.name);
+    if (
+      name === `${normalized} insurance` ||
+      name.startsWith(`${normalized} insurance `)
+    ) {
+      score = Math.max(score, 110);
+    }
     return { entry, score };
   })
     .filter((item) => item.score > 0)

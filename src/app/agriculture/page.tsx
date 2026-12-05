@@ -20,14 +20,14 @@ import { webPageStructuredData } from "@/lib/seo/structured-data";
 export const metadata: Metadata = buildPageMetadata({
   title: "Agriculture Insurance in Windsor-Essex | Premium Insurance Brokers",
   description:
-    "Agriculture insurance for Windsor-Essex and Essex County — farm packages, crop program referrals to Agricorp, livestock, greenhouse and nursery, and farm equipment through an independent broker.",
+    "Agriculture insurance for Windsor-Essex and Essex County — farm packages, livestock, greenhouse and nursery, and farm equipment through an independent broker.",
   path: "/agriculture/",
 });
 
 const agricultureHubJsonLd = webPageStructuredData({
   name: "Agriculture Insurance | Premium Insurance Brokers",
   description:
-    "Agriculture insurance for Windsor-Essex and Essex County — farm packages, crop program referrals to Agricorp, livestock, greenhouse and nursery, and farm equipment through an independent broker.",
+    "Agriculture insurance for Windsor-Essex and Essex County — farm packages, livestock, greenhouse and nursery, and farm equipment through an independent broker.",
   path: "/agriculture/",
   crumbs: [
     { name: "Home", path: "/" },
@@ -90,10 +90,10 @@ export default function AgricultureHubPage() {
                   </div>
                   <p className="mt-6 max-w-prose text-[15px] leading-relaxed text-secondary sm:text-base lg:text-[1.0625rem] lg:leading-[1.65]">
                     Explore private farm packages, livestock and equipment
-                    scheduling, greenhouse and nursery operations, and clear
-                    guidance on Ontario crop Production Insurance — administered
-                    by Agricorp. Premium helps with the private farm coverages
-                    we can place.
+                    scheduling, and greenhouse and nursery operations. Crop
+                    inputs and harvested crops in storage are reviewed on the
+                    Farm Insurance page. Premium does not offer standing-crop
+                    yield insurance.
                   </p>
                 </div>
               </RevealOnScroll>
@@ -176,9 +176,8 @@ export default function AgricultureHubPage() {
                   Agriculture coverage categories
                 </h2>
                 <p className="mt-2 text-[15px] leading-relaxed text-secondary">
-                  Start with the route that matches your operation. Crop
-                  Production Insurance links to Agricorp; the other pages cover
-                  private insurance conversations Premium can help quote.
+                  Start with the route that matches your operation. Crop inputs
+                  and stored crops are part of the farm insurance conversation.
                 </p>
               </div>
             </RevealOnScroll>
@@ -222,17 +221,16 @@ export default function AgricultureHubPage() {
           <div className="mx-auto max-w-3xl px-4 text-center sm:px-6">
             <RevealOnScroll>
               <p className="text-[14px] leading-relaxed text-secondary sm:text-[15px]">
-                For Ontario Production Insurance and related government crop
-                programs, we refer you to Agricorp. For private farm, livestock,
-                greenhouse, nursery, and equipment coverages we can place, talk
-                with a licensed local broker.
+                For private farm, livestock, greenhouse, nursery, and equipment
+                coverages we can place, talk with a licensed local broker.
+                Crop inputs and stored crops are reviewed with farm insurance.
               </p>
               <div className="mt-5">
                 <Link
-                  href="/crop-insurance/"
+                  href="/farm-insurance/#crop-inputs"
                   className="text-[13px] font-medium text-gold-dark transition-colors hover:text-charcoal"
                 >
-                  Read about crop insurance &amp; Agricorp →
+                  Crop inputs and stored crops →
                 </Link>
               </div>
             </RevealOnScroll>

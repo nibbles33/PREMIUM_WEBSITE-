@@ -445,7 +445,6 @@ export default function CommercialIndustryExplorer({
                 type="button"
                 role="tab"
                 id={`${baseId}-tab-${industry.id}`}
-                aria-label={industry.label}
                 aria-selected={isActive}
                 aria-controls={`${baseId}-panel`}
                 tabIndex={isActive ? 0 : -1}

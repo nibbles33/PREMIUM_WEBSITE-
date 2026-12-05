@@ -1,0 +1,149 @@
+{
+  "heroAspect": "16:9 reference frame (1280x720)",
+  "groundLinePctFromTop": 92.64,
+  "riseDurationMs": 850,
+  "easing": "cubic-bezier(0.34, 1.45, 0.64, 1)  /* back-out overshoot */",
+  "drawOrder": "all back layers first, then front",
+  "buildings": [
+    {
+      "file": "building-a5.webp",
+      "layer": "back",
+      "centerXPct": 47.66,
+      "heightPctOfHero": 31.91,
+      "groundOffsetPct": -0.28,
+      "delayMs": 250,
+      "brightness": 0.45,
+      "blurPx": 0.6
+    },
+    {
+      "file": "building-b4.webp",
+      "layer": "back",
+      "centerXPct": 54.69,
+      "heightPctOfHero": 33.95,
+      "groundOffsetPct": -0.28,
+      "delayMs": 360,
+      "brightness": 0.45,
+      "blurPx": 0.6
+    },
+    {
+      "file": "building-a3.webp",
+      "layer": "back",
+      "centerXPct": 63.28,
+      "heightPctOfHero": 37.45,
+      "groundOffsetPct": -0.28,
+      "delayMs": 470,
+      "brightness": 0.45,
+      "blurPx": 0.6
+    },
+    {
+      "file": "building-b6.webp",
+      "layer": "back",
+      "centerXPct": 72.66,
+      "heightPctOfHero": 31.03,
+      "groundOffsetPct": -0.28,
+      "delayMs": 580,
+      "brightness": 0.45,
+      "blurPx": 0.6
+    },
+    {
+      "file": "building-b3.webp",
+      "layer": "back",
+      "centerXPct": 80.86,
+      "heightPctOfHero": 34.82,
+      "groundOffsetPct": -0.28,
+      "delayMs": 690,
+      "brightness": 0.45,
+      "blurPx": 0.6
+    },
+    {
+      "file": "building-a4.webp",
+      "layer": "back",
+      "centerXPct": 89.84,
+      "heightPctOfHero": 33.77,
+      "groundOffsetPct": -0.28,
+      "delayMs": 800,
+      "brightness": 0.45,
+      "blurPx": 0.6
+    },
+    {
+      "file": "building-b2.webp",
+      "layer": "back",
+      "centerXPct": 96.88,
+      "heightPctOfHero": 35.0,
+      "groundOffsetPct": -0.28,
+      "delayMs": 910,
+      "brightness": 0.45,
+      "blurPx": 0.6
+    },
+    {
+      "file": "building-a1.webp",
+      "layer": "front",
+      "centerXPct": 50.39,
+      "heightPctOfHero": 57.52,
+      "groundOffsetPct": 0.83,
+      "delayMs": 50,
+      "brightness": 0.88,
+      "blurPx": 0
+    },
+    {
+      "file": "building-a0.webp",
+      "layer": "front",
+      "centerXPct": 58.98,
+      "heightPctOfHero": 67.83,
+      "groundOffsetPct": 0.83,
+      "delayMs": 190,
+      "brightness": 0.88,
+      "blurPx": 0
+    },
+    {
+      "file": "building-b1.webp",
+      "layer": "front",
+      "centerXPct": 67.58,
+      "heightPctOfHero": 48.82,
+      "groundOffsetPct": 0.83,
+      "delayMs": 330,
+      "brightness": 0.88,
+      "blurPx": 0
+    },
+    {
+      "file": "building-b0.webp",
+      "layer": "front",
+      "centerXPct": 75.0,
+      "heightPctOfHero": 69.92,
+      "groundOffsetPct": 0.83,
+      "delayMs": 470,
+      "brightness": 0.88,
+      "blurPx": 0
+    },
+    {
+      "file": "building-a2.webp",
+      "layer": "front",
+      "centerXPct": 83.2,
+      "heightPctOfHero": 57.44,
+      "groundOffsetPct": 0.83,
+      "delayMs": 610,
+      "brightness": 0.88,
+      "blurPx": 0
+    },
+    {
+      "file": "building-b5.webp",
+      "layer": "front",
+      "centerXPct": 92.97,
+      "heightPctOfHero": 44.31,
+      "groundOffsetPct": 0.83,
+      "delayMs": 750,
+      "brightness": 0.88,
+      "blurPx": 0
+    },
+    {
+      "file": "building-a6.webp",
+      "layer": "front",
+      "centerXPct": 98.83,
+      "heightPctOfHero": 37.22,
+      "groundOffsetPct": 0.83,
+      "delayMs": 890,
+      "brightness": 0.88,
+      "blurPx": 0
+    }
+  ]
+}

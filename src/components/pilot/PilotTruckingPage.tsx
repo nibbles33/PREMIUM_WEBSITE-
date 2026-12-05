@@ -13,13 +13,16 @@ import {
 } from "@/data/commercial-industries";
 import { getPageHeroPhotography } from "@/data/photography";
 import { serviceStructuredData } from "@/lib/seo/structured-data";
-import { splitHeroLead } from "@/lib/wow/hero-lead";
+import { APPROVED_HERO_LEADS, splitHeroLead } from "@/lib/wow/hero-lead";
 
 const BROKER_HREF = "/contact/?intent=broker";
 const TRUCKING_ACCENT = "#5A8A73";
 
 const content = industryPages.find((page) => page.slug === "trucking-insurance")!;
-const truckingHero = splitHeroLead(content.subhead);
+const approvedTrucking = APPROVED_HERO_LEADS["trucking-insurance"];
+const truckingHero = approvedTrucking
+  ? { hero: approvedTrucking.sentence, rest: content.subhead }
+  : splitHeroLead(content.subhead);
 
 const jsonLd = serviceStructuredData({
   serviceName: content.serviceName,

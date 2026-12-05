@@ -1,13 +1,8 @@
 "use client";
 
-import Image from "next/image";
-import { useCallback, useEffect, useRef, useState } from "react";
 import HeroPhoneLink from "@/components/pilot/HeroPhoneLink";
+import HeroSkyline from "@/components/pilot/HeroSkyline";
 import PremiumPilotButton from "@/components/pilot/PremiumPilotButton";
-import {
-  getHomepageHeroPhotography,
-  PILOT_HERO_IMAGE,
-} from "@/data/photography";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import { track } from "@/lib/analytics";
 
@@ -15,71 +10,17 @@ const QUOTE_HREF = "/get-a-quote/";
 const BROKER_HREF = "/contact/?intent=broker";
 const COMMERCIAL_EXPLORER_ID = "pilot-commercial-industries";
 
-type PilotHomeHeroProps = {
-  /** Owner slot H1. When omitted, the current homepage photograph stays. */
-  heroSrc?: string | null;
-};
-
-export default function PilotHomeHero({ heroSrc }: PilotHomeHeroProps) {
-  const registered = getHomepageHeroPhotography();
-  const heroPhoto = heroSrc
-    ? { ...registered, src: heroSrc, alt: "Glass office towers seen from below" }
-    : registered;
+export default function PilotHomeHero() {
   const reduceMotion = usePrefersReducedMotion();
-  const sectionRef = useRef<HTMLElement>(null);
-  const [isMobile, setIsMobile] = useState(false);
-  const [pointer, setPointer] = useState({ x: 0, y: 0 });
-  const rafRef = useRef<number | null>(null);
-
-  useEffect(() => {
-    const mq = window.matchMedia("(max-width: 767px)");
-    const update = () => setIsMobile(mq.matches);
-    update();
-    mq.addEventListener("change", update);
-    return () => mq.removeEventListener("change", update);
-  }, []);
-
-  const onPointerMove = useCallback(
-    (event: React.PointerEvent<HTMLElement>) => {
-      if (reduceMotion || isMobile || !sectionRef.current) return;
-      if (rafRef.current) cancelAnimationFrame(rafRef.current);
-      rafRef.current = requestAnimationFrame(() => {
-        const rect = sectionRef.current!.getBoundingClientRect();
-        setPointer({
-          x: (event.clientX - rect.left) / rect.width - 0.5,
-          y: (event.clientY - rect.top) / rect.height - 0.5,
-        });
-      });
-    },
-    [reduceMotion, isMobile],
-  );
-
-  const bgShift = reduceMotion || isMobile ? 0 : pointer.x * 8;
 
   return (
     <section
-      ref={sectionRef}
       id="hero"
       className="pilot-page-hero pilot-hero-immersive relative min-h-[85vh] overflow-x-clip bg-charcoal lg:min-h-[min(82vh,720px)]"
       aria-labelledby="pilot-hero-heading"
-      onPointerMove={onPointerMove}
     >
-      <div
-        className="pilot-hero-bg-layer pointer-events-none absolute inset-0"
-        aria-hidden
-        style={{ transform: `translate3d(${bgShift}px, 0, 0)` }}
-      >
-        <Image
-          src={heroPhoto.src}
-          alt={heroPhoto.alt}
-          fill
-          preload
-          fetchPriority="high"
-          sizes={PILOT_HERO_IMAGE.sizes}
-          quality={PILOT_HERO_IMAGE.quality}
-          unoptimized={PILOT_HERO_IMAGE.unoptimized}
-          className="wow-hero-photo object-cover object-[center_35%]"
-        />
+      <div className="pilot-hero-bg-layer pointer-events-none absolute inset-0" aria-hidden>
+        <HeroSkyline />
         {/* Left scrim keeps the headline and gold type above 4.5:1 on the photo. */}
         <div
           className="absolute inset-0"
@@ -92,7 +33,7 @@ export default function PilotHomeHero({ heroSrc }: PilotHomeHeroProps) {
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(180deg, rgba(32,39,40,0.45) 0%, rgba(32,39,40,0.12) 42%, rgba(32,39,40,0.78) 100%)",
+              "linear-gradient(180deg, rgba(32,39,40,0.45) 0%, rgba(32,39,40,0.08) 42%, rgba(32,39,40,0.35) 100%)",
           }}
         />
       </div>

@@ -35,8 +35,41 @@ type ProductHeroProps = {
     | "layout"
     | "heroPhotoSrc"
     | "fullbleedHeroSrc"
-  >;
+  > & {
+    heroLeadLink?: { phrase: string; href: string };
+  };
 };
+
+function HeroLeadText({
+  text,
+  link,
+  tone,
+}: {
+  text: string;
+  link?: { phrase: string; href: string };
+  tone: "light" | "dark" | "hub";
+}) {
+  if (!link || !text.includes(link.phrase)) return text;
+  const [before, after] = text.split(link.phrase);
+  const linkClass =
+    tone === "dark"
+      ? "font-medium text-gold underline decoration-gold/50 underline-offset-2 hover:text-white"
+      : tone === "hub"
+        ? "font-medium text-gold-dark underline decoration-gold/50 underline-offset-2 hover:text-charcoal lg:text-gold lg:hover:text-white"
+        : "font-medium text-gold-dark underline decoration-gold/50 underline-offset-2 hover:text-charcoal";
+  return (
+    <>
+      {before}
+      <Link
+        href={link.href}
+        className={`${linkClass} focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold`}
+      >
+        {link.phrase}
+      </Link>
+      {after}
+    </>
+  );
+}
 
 function insuranceLine(slug: string, quoteHref: string): string {
   const href = quoteHref.toLowerCase();
@@ -102,10 +135,10 @@ function FullbleedProductHero({
             {config.headline}
           </h1>
           <p className="mt-4 max-w-prose text-[15px] leading-relaxed text-white/90 sm:text-base lg:text-[1.125rem]">
-            {config.heroLead}
+            <HeroLeadText text={config.heroLead} link={config.heroLeadLink} tone="dark" />
           </p>
           <HeroCtaCluster config={config} className="mt-6 sm:mt-7" tone="dark" />
-          <ul className="mt-6 flex flex-col gap-2 text-[14px] text-white/85 sm:flex-row sm:flex-wrap sm:gap-x-6 sm:gap-y-2">
+          <ul className="mt-6 flex flex-col gap-2 text-[14px] text-white sm:flex-row sm:flex-wrap sm:gap-x-6 sm:gap-y-2">
             {[
               "40+ insurers",
               "Licensed Ontario brokers",
@@ -228,7 +261,7 @@ function CommercialHubHero({
             {config.headline}
           </h1>
           <p className="mt-4 max-w-prose text-[15px] leading-relaxed text-secondary sm:text-base lg:text-[1.125rem] lg:leading-[1.65] lg:text-white/90">
-            {config.heroLead}
+            <HeroLeadText text={config.heroLead} link={config.heroLeadLink} tone="hub" />
           </p>
           {config.heroSupporting ? (
             <p className="pilot-hub-supporting mt-3 max-w-prose text-[14px] leading-relaxed text-secondary/90 sm:text-[15px] lg:text-white/75">
@@ -362,7 +395,7 @@ export default function ProductHero({ config }: ProductHeroProps) {
               <p
                 className={`${elevateCtas ? "mt-6" : "mt-4"} max-w-prose text-[15px] leading-relaxed text-secondary sm:text-base lg:text-[1.125rem] lg:leading-[1.65]`}
               >
-                {config.heroLead}
+                <HeroLeadText text={config.heroLead} link={config.heroLeadLink} tone="light" />
               </p>
               {config.heroSupporting ? (
                 <p className="mt-3 max-w-prose text-[14px] leading-relaxed text-secondary/90 sm:text-[15px]">

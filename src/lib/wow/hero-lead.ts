@@ -74,6 +74,97 @@ function shortenLongSentence(sentence: string): string {
 export const COMMERCIAL_AUTO_HERO =
   "Coverage for the vans, pickups and fleets your business puts on the road, placed with insurers who know commercial vehicles.";
 
+type ApprovedHero = {
+  sentence: string;
+  link?: { phrase: string; href: string };
+};
+
+/** Owner-approved hero sentences. The previous lead moves into the body. */
+export const APPROVED_HERO_LEADS: Record<string, ApprovedHero> = {
+  "commercial-auto-insurance": { sentence: COMMERCIAL_AUTO_HERO },
+  "cannabis-producer-insurance": {
+    sentence:
+      "Insurance programs for federally licensed cannabis growers, nurseries and processors — built around production facilities, living plants and stock, climate controls and product liability.",
+  },
+  "fitness-gym-insurance": {
+    sentence:
+      "Insurance for gyms, fitness and yoga studios, personal trainers and martial arts schools — built around member injuries, instruction-related claims and your equipment.",
+  },
+  "garage-dealership-insurance": {
+    sentence:
+      "Insurance for Ontario repair garages and vehicle dealers, usually combining the Ontario Garage Automobile Policy (OAP 4) with commercial property and general liability.",
+  },
+  "grocery-specialty-food-insurance": {
+    sentence:
+      "Insurance for grocery stores, specialty food markets, butchers, bakeries and delis — built around perishable stock, refrigeration equipment and food-product liability.",
+  },
+  "manufacturing-insurance": {
+    sentence:
+      "Insurance for Windsor-Essex manufacturers, machine shops, fabricators and assemblers — built around your property, production equipment, products liability and income if production stops.",
+  },
+  "medical-dental-insurance": {
+    sentence:
+      "Insurance for the business side of medical and dental clinics — premises, property, equipment and patient-data incidents. Professional liability for clinical work is arranged separately by practitioners.",
+  },
+  "professional-liability-insurance": {
+    sentence:
+      "If a client claims your advice, design or service cost them money, professional liability insurance — also called errors and omissions (E&O) — is designed for that kind of claim.",
+  },
+  "retail-insurance": {
+    sentence:
+      "Insurance for storefront retailers — boutiques, gift, electronics, furniture and specialty shops — built around customer injuries, your stock and your fixtures.",
+  },
+  "trucking-insurance": {
+    sentence:
+      "Insurance for Ontario motor carriers and for-hire trucking fleets — starting with Ontario-regulated auto liability and physical damage for your tractors and trailers.",
+  },
+  "warehousing-insurance": {
+    sentence:
+      "Insurance for warehouse and storage operations — your building and handling equipment, injuries on your premises, and goods you store for others.",
+  },
+  "real-estate-insurance": {
+    sentence:
+      "Insurance for Ontario real estate brokerages — working alongside RECO's mandatory professional liability program to address your office, premises and business exposures.",
+  },
+  "commercial-property-insurance": {
+    sentence:
+      "Coverage for the building, contents, stock and equipment your business owns against direct physical loss or damage — subject to your policy's causes of loss, limits and deductibles.",
+  },
+  "directors-officers-insurance": {
+    sentence:
+      "Directors and officers insurance may help respond to certain claims alleging wrongful acts by your directors and officers in managing the organization — subject to policy terms and exclusions.",
+  },
+  "livestock-insurance": {
+    sentence:
+      "Insurance for dairy, beef, swine, poultry and other livestock operations, with your animals scheduled separately from barns and machinery.",
+  },
+  "condominium-corporation-insurance": {
+    sentence:
+      "Master insurance programs for Ontario condominium corporations. Own a unit? See Condo Insurance for unit-owner coverage.",
+    link: { phrase: "Condo Insurance", href: "/condo-insurance/" },
+  },
+  "life-insurance": {
+    sentence:
+      "Premium connects you with a licensed life insurance professional through Oracle RMS — separate from our home, auto and business quote process.",
+  },
+  "group-home-auto-insurance": {
+    sentence:
+      "Group home and auto programs for employers, associations and member organizations, arranged with specialists through Oracle RMS.",
+  },
+  "commercial-insurance": {
+    sentence:
+      "Your starting point for commercial insurance in Windsor-Essex and across Ontario — find your industry and talk to a broker who knows it.",
+  },
+  "small-business-insurance": {
+    sentence:
+      "There's no one-size-fits-all small business policy, so a broker builds coverage around what your business actually does.",
+  },
+  "bonding-insurance": {
+    sentence:
+      "Surety bonds back your promises on a project — a three-party agreement between you (the contractor), the project owner and the surety.",
+  },
+};
+
 export function presentHeroCopy(input: {
   slug?: string;
   heroLead: string;
@@ -83,13 +174,16 @@ export function presentHeroCopy(input: {
   heroLead: string;
   heroSupporting?: string;
   introBelowHero?: string;
+  heroLeadLink?: { phrase: string; href: string };
 } {
-  if (input.slug === "commercial-auto-insurance") {
+  const approved = input.slug ? APPROVED_HERO_LEADS[input.slug] : undefined;
+  if (approved) {
     const preserved = [input.heroLead, input.heroSupporting, input.introBelowHero]
       .map((part) => part?.trim() ?? "")
-      .filter((part) => part.length > 0 && part !== COMMERCIAL_AUTO_HERO);
+      .filter((part) => part.length > 0 && part !== approved.sentence);
     return {
-      heroLead: COMMERCIAL_AUTO_HERO,
+      heroLead: approved.sentence,
+      heroLeadLink: approved.link,
       heroSupporting: undefined,
       introBelowHero: preserved.join(" ") || undefined,
     };

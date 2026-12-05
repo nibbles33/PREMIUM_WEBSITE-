@@ -7,6 +7,7 @@ const nextConfig: NextConfig = {
   // one-hop legacy permanent redirects (and still enforce trailing slashes).
   skipTrailingSlashRedirect: true,
   images: {
+    formats: ["image/avif", "image/webp"],
     // Next.js 16 defaults to qualities: [75] only — allow premium photography tiers.
     qualities: [75, 82, 85, 88, 90, 92],
     // Include 1672 (native photography master width) for crisp near-source delivery.

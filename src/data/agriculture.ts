@@ -49,10 +49,6 @@ export const AGRICULTURE_PHOTOGRAPHY_ASSETS = [
   },
 ] as const;
 
-/** Official Agricorp Production Insurance program page (Ontario). */
-export const AGRICORP_PRODUCTION_INSURANCE_URL =
-  "https://www.agricorp.com/en-ca/Programs/ProductionInsurance/Pages/Default.aspx";
-
 export const QUOTE_FARM = "/get-a-quote?type=farm";
 export const QUOTE_BUSINESS = "/get-a-quote?type=business";
 
@@ -73,10 +69,10 @@ export const agricultureHubCategories: AgricultureHubCategory[] = [
     icon: Warehouse,
   },
   {
-    label: "Crop Insurance",
-    href: "/crop-insurance/",
+    label: "Crop inputs and stored crops",
+    href: "/farm-insurance/#crop-inputs",
     description:
-      "Ontario Production Insurance and related crop programs are delivered by Agricorp. We explain the distinction and refer you to the official source.",
+      "Seed, fertilizer, chemicals, and harvested crops in storage can be reviewed as part of a farm package. Standing-crop yield loss is not covered.",
     icon: Sprout,
   },
   {
@@ -104,7 +100,6 @@ export const agricultureHubCategories: AgricultureHubCategory[] = [
 
 export const agricultureRelatedLinks = [
   { label: "Farm Insurance", href: "/farm-insurance/" },
-  { label: "Crop Insurance", href: "/crop-insurance/" },
   { label: "Livestock Insurance", href: "/livestock-insurance/" },
   {
     label: "Greenhouse & Nursery Insurance",

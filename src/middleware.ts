@@ -32,6 +32,13 @@ export function middleware(request: NextRequest) {
   const rawPath = request.nextUrl.pathname;
   const path = normalizeLegacyPath(rawPath);
 
+  if (path === "/crop-insurance/") {
+    const target = new URL("/farm-insurance/", request.url);
+    target.hash = "crop-inputs";
+    target.search = request.nextUrl.search;
+    return NextResponse.redirect(target, 301);
+  }
+
   const destination = LEGACY_PERMANENT_REDIRECTS[path];
   if (destination) {
     return redirectToPath(request, destination);

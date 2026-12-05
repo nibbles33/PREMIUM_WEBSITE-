@@ -38,13 +38,6 @@ const greenhouseMetadata: Metadata = buildPageMetadata({
   path: "/greenhouse-agribusiness-insurance/",
 });
 
-const cropMetadata: Metadata = buildPageMetadata({
-  title: "Crop Insurance & Agricorp Referral | Premium Insurance Brokers",
-  description:
-    "Ontario crop Production Insurance is delivered by Agricorp. Premium Insurance Brokers explains the distinction and helps with private farm package coverages we can place.",
-  path: "/crop-insurance/",
-});
-
 const livestockMetadata: Metadata = buildPageMetadata({
   title:
     "Livestock & Animal Insurance in Windsor-Essex | Premium Insurance Brokers",
@@ -66,7 +59,6 @@ function metadataForSlug(slug: string): Metadata {
   if (slug === "bonding-insurance") return bondingMetadata;
   if (slug === "farm-insurance") return farmMetadata;
   if (slug === "greenhouse-agribusiness-insurance") return greenhouseMetadata;
-  if (slug === "crop-insurance") return cropMetadata;
   if (slug === "livestock-insurance") return livestockMetadata;
   if (slug === "farm-equipment-insurance") return farmEquipmentMetadata;
 
