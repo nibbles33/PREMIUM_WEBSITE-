@@ -11,67 +11,84 @@ export type PartnerGroup = {
   partners: PartnerLogo[];
 };
 
-/** Curated core markets for the homepage marquee (12 major carriers). */
+/**
+ * Homepage carrier strip, in owner order.
+ * Files in `public/images/carriers/strip/` are trimmed so the mark sits on
+ * the band without a white card. Alt text is the carrier name only.
+ */
 export const homepageCarriers: PartnerLogo[] = [
   {
-    name: "CAA Insurance",
-    src: "/images/carriers/carrier-caa.png",
-    alt: "CAA Insurance Company logo",
-  },
-  {
     name: "Intact Insurance",
-    src: "/images/carriers/carrier-intact.jpg",
-    alt: "Intact Insurance logo",
+    src: "/images/carriers/strip/intact.png",
+    alt: "Intact Insurance",
   },
+  { name: "Aviva", src: "/images/carriers/strip/aviva.png", alt: "Aviva" },
   {
-    name: "SGI Canada",
-    src: "/images/carriers/carrier-sgi.jpg",
-    alt: "SGI Canada logo",
+    name: "Travelers",
+    src: "/images/carriers/strip/travelers.png",
+    alt: "Travelers",
+  },
+  { name: "Chubb", src: "/images/carriers/strip/chubb.png", alt: "Chubb" },
+  {
+    name: "Definity",
+    src: "/images/carriers/strip/definity.png",
+    alt: "Definity",
   },
   {
     name: "Wawanesa Insurance",
-    src: "/images/carriers/carrier-wawanesa.jpg",
-    alt: "Wawanesa Insurance logo",
+    src: "/images/carriers/strip/wawanesa.png",
+    alt: "Wawanesa Insurance",
   },
   {
     name: "Northbridge Insurance",
-    src: "/images/carriers/carrier-northbridge.jpg",
-    alt: "Northbridge Insurance logo",
+    src: "/images/carriers/strip/northbridge.png",
+    alt: "Northbridge Insurance",
   },
   {
-    name: "Aviva",
-    src: "/images/carriers/carrier-aviva.jpg",
-    alt: "Aviva logo",
-  },
-  {
-    name: "Travelers",
-    src: "/images/partners/partner-travelers.jpg",
-    alt: "Travelers logo",
-  },
-  {
-    name: "Chubb",
-    src: "/images/carriers/carrier-chubb.jpg",
-    alt: "Chubb logo",
+    name: "CAA Insurance",
+    src: "/images/carriers/strip/caa.png",
+    alt: "CAA Insurance",
   },
   {
     name: "Gore Mutual",
-    src: "/images/carriers/carrier-gore.jpg",
-    alt: "Gore Mutual logo",
+    src: "/images/carriers/strip/gore.png",
+    alt: "Gore Mutual",
+  },
+  {
+    name: "Pembridge Insurance",
+    src: "/images/carriers/strip/pembridge.png",
+    alt: "Pembridge Insurance",
   },
   {
     name: "Echelon Insurance",
-    src: "/images/carriers/carrier-echelon.jpg",
-    alt: "Echelon Insurance logo",
+    src: "/images/carriers/strip/echelon.png",
+    alt: "Echelon Insurance",
   },
   {
     name: "Unica Insurance",
-    src: "/images/partners/partner-unica.png",
-    alt: "Unica Insurance logo",
+    src: "/images/carriers/strip/unica.png",
+    alt: "Unica Insurance",
   },
   {
-    name: "PemBridge Insurance Company",
-    src: "/images/carriers/carrier-pembridge.jpg",
-    alt: "PemBridge Insurance Company logo",
+    name: "SGI Canada",
+    src: "/images/carriers/strip/sgi.png",
+    alt: "SGI Canada",
+  },
+  { name: "Optimum", src: "/images/carriers/strip/optimum.png", alt: "Optimum" },
+  {
+    name: "Sovereign Insurance",
+    src: "/images/carriers/strip/sovereign.png",
+    alt: "Sovereign Insurance",
+  },
+  {
+    name: "Coachman Insurance",
+    src: "/images/carriers/strip/coachman.png",
+    alt: "Coachman Insurance",
+  },
+  {
+    name: "Apollo Insurance",
+    src: "/images/carriers/strip/apollo.png",
+    alt: "Apollo Insurance",
   },
 ];
 
@@ -164,11 +181,6 @@ export const allPartners: PartnerLogo[] = [
     name: "Definity",
     src: "/images/partners/partner-definity.png",
     alt: "Definity logo",
-  },
-  {
-    name: "AIG",
-    src: "/images/partners/partner-aig.jpg",
-    alt: "AIG logo",
   },
   {
     name: "Apollo Insurance",
@@ -276,11 +288,6 @@ export const allPartners: PartnerLogo[] = [
     alt: "Lions Gate Underwriting logo",
   },
   {
-    name: "Trinity Underwriting",
-    src: "/images/partners/partner-trinity-underwriting.png",
-    alt: "Trinity Underwriting logo",
-  },
-  {
     name: "Strategic Underwriting Managers Inc.",
     src: "/images/partners/partner-sum.png",
     alt: "Strategic Underwriting Managers Inc. logo",
@@ -298,6 +305,24 @@ export const allPartners: PartnerLogo[] = [
 ];
 
 const coreMarketNames = new Set(homepageCarriers.map((p) => p.name));
+
+/** Partner count rounded down to the nearest 5, for public "40+" style claims. */
+export function publicPartnerCountRounded(step = 5): number {
+  const count = getPublicPartners().length;
+  if (step <= 0) return count;
+  return Math.floor(count / step) * step;
+}
+
+export function carrierNetworkSentence(count = publicPartnerCountRounded()): string {
+  return `Premium compares coverage across ${count}+ insurers and specialty markets, including Intact, Aviva, Travelers, Chubb, Definity and Wawanesa.`;
+}
+
+export const CARRIER_FAQ_QUESTION =
+  "Which insurance companies does Premium work with?";
+
+export function carrierFaqAnswer(count = publicPartnerCountRounded()): string {
+  return `${carrierNetworkSentence(count)} See the full list on our Partners page.`;
+}
 
 /**
  * Public Partners directory — one unified collection (no Core vs Markets split).

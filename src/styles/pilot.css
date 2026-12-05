@@ -1087,6 +1087,21 @@
   border-color: rgba(208, 173, 38, 0.65);
 }
 
+@media (min-width: 1024px) {
+  .pilot-hub-hero-ctas .pilot-btn-secondary {
+    color: #fff;
+    border-color: rgba(255, 255, 255, 0.78);
+  }
+
+  .pilot-hub-hero-ctas a[data-track-location="hero"] {
+    color: rgba(255, 255, 255, 0.9);
+  }
+
+  .pilot-hub-supporting a {
+    color: #fff;
+  }
+}
+
 .pilot-charcoal-secondary-btn.pilot-btn-secondary:hover,
 .pilot-auto-final-broker-btn.pilot-btn-secondary:hover,
 .pilot-product-final-broker-btn.pilot-btn-secondary:hover {
@@ -2213,6 +2228,32 @@
 .pilot-product-coverage-card.is-active {
   border-color: color-mix(in srgb, var(--pilot-gold) 55%, var(--pilot-border));
   box-shadow: 0 10px 28px rgba(208, 173, 38, 0.12);
+}
+
+.pilot-product-coverage-card-copy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.2rem;
+  text-align: left;
+}
+
+.pilot-product-coverage-card-label,
+.pilot-product-coverage-card-desc {
+  display: block;
+}
+
+.pilot-product-coverage-card-label {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--pilot-charcoal);
+}
+
+.pilot-product-coverage-card-desc {
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--pilot-secondary);
 }
 
 .pilot-product-coverage-card-icon {
@@ -3428,6 +3469,18 @@
 }
 
 @media (max-width: 767px) {
+  .pilot-page-hero .pilot-btn-primary,
+  .pilot-page-hero .pilot-btn-secondary,
+  .pilot-page-hero .pilot-gold-cta,
+  .pilot-product-hero .pilot-btn-primary,
+  .pilot-product-hero .pilot-btn-secondary,
+  .pilot-product-hero .pilot-gold-cta,
+  .pilot-auto-hero .pilot-btn-primary,
+  .pilot-auto-hero .pilot-btn-secondary,
+  .pilot-auto-hero .pilot-gold-cta {
+    width: 100%;
+  }
+
   .pilot-ce-stage-frame {
     min-height: 17.5rem;
   }

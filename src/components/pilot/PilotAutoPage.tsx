@@ -23,7 +23,11 @@ const jsonLd = serviceStructuredData({
   faqItems: autoFaqItems,
 });
 
-export default function PilotAutoPage() {
+export default function PilotAutoPage({
+  heroSrc = null,
+}: {
+  heroSrc?: string | null;
+}) {
   return (
     <>
       <script
@@ -32,7 +36,7 @@ export default function PilotAutoPage() {
       />
       <Header />
       <main>
-        <AutoProductHero />
+        <AutoProductHero heroSrc={heroSrc} />
 
         <section className="border-b border-border bg-white py-8 sm:py-10">
           <div className="mx-auto max-w-3xl px-4 text-center sm:px-6">

@@ -30,6 +30,11 @@ const PERSONAL_CHIPS = [
   { label: "Home", href: "/home-insurance/" },
 ] as const;
 
+type PilotHomeHeroProps = {
+  /** Owner slot H1. When omitted, the current homepage photograph stays. */
+  heroSrc?: string | null;
+};
+
 function ChipLink({
   href,
   label,
@@ -53,8 +58,11 @@ function ChipLink({
   );
 }
 
-export default function PilotHomeHero() {
-  const heroPhoto = getHomepageHeroPhotography();
+export default function PilotHomeHero({ heroSrc }: PilotHomeHeroProps) {
+  const registered = getHomepageHeroPhotography();
+  const heroPhoto = heroSrc
+    ? { ...registered, src: heroSrc, alt: "Glass office towers seen from below" }
+    : registered;
   const reduceMotion = usePrefersReducedMotion();
   const sectionRef = useRef<HTMLElement>(null);
   const [isMobile, setIsMobile] = useState(false);
@@ -103,7 +111,7 @@ export default function PilotHomeHero() {
           src={heroPhoto.src}
           alt={heroPhoto.alt}
           fill
-          priority
+          preload
           fetchPriority="high"
           sizes={PILOT_HERO_IMAGE.sizes}
           quality={PILOT_HERO_IMAGE.quality}
@@ -115,7 +123,7 @@ export default function PilotHomeHero() {
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(105deg, rgba(32,39,40,0.94) 0%, rgba(32,39,40,0.90) 38%, rgba(32,39,40,0.62) 62%, rgba(32,39,40,0.38) 100%)",
+              "linear-gradient(105deg, rgba(32,39,40,0.96) 0%, rgba(32,39,40,0.92) 34%, rgba(32,39,40,0.58) 62%, rgba(32,39,40,0.28) 100%)",
           }}
         />
         <div
@@ -133,7 +141,7 @@ export default function PilotHomeHero() {
         <div className="flex flex-col gap-8 xl:flex-row xl:items-center xl:justify-between xl:gap-10">
           <div className="max-w-2xl">
             <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-gold sm:text-xs">
-              Proudly serving Windsor-Essex · A Division of Oracle RMS
+              Windsor-based · Serving all of Ontario · A division of Oracle RMS
             </p>
             <h1
               id="pilot-hero-heading"
@@ -141,9 +149,9 @@ export default function PilotHomeHero() {
             >
               Business insurance
               <br />
-              for Windsor-Essex.
+              across Ontario.
               <br />
-              <span className="text-gold">Commercial first.</span>
+              <span className="text-gold">Rooted in Windsor-Essex.</span>
             </h1>
             <p className="mt-5 max-w-xl text-base leading-relaxed text-white sm:text-lg">
               Contractors, restaurants, property, trucking, and manufacturing —

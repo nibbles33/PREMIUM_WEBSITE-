@@ -5,9 +5,21 @@ import { getPilotCommercialConfig } from "@/data/pilot-commercial-registry";
 
 type PilotCommercialPageProps = {
   slug: string;
+  heroPhotoSrc?: string;
+  coveragePhotoSrc?: string;
+  relatedAutoPhotoSrc?: string;
 };
 
-export default function PilotCommercialPage({ slug }: PilotCommercialPageProps) {
+export default function PilotCommercialPage({
+  slug,
+  heroPhotoSrc,
+  coveragePhotoSrc,
+  relatedAutoPhotoSrc,
+}: PilotCommercialPageProps) {
   const config = getPilotCommercialConfig(slug);
-  return <PilotProductPage config={config} />;
+  return (
+    <PilotProductPage
+      config={{ ...config, heroPhotoSrc, coveragePhotoSrc, relatedAutoPhotoSrc }}
+    />
+  );
 }

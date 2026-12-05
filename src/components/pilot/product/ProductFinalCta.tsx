@@ -61,17 +61,19 @@ export default function ProductFinalCta({
             >
               {quoteLabel}
             </PremiumGoldCTA>
-            <PremiumPilotButton
-              href={secondaryCta?.href ?? brokerHref}
-              variant="secondary"
-              showArrow={false}
-              className="pilot-charcoal-secondary-btn"
-              {...(/^https?:\/\//i.test(secondaryCta?.href ?? brokerHref)
-                ? { target: "_blank", rel: "noopener noreferrer" }
-                : {})}
-            >
-              {secondaryCta?.label ?? "Talk to a Broker"}
-            </PremiumPilotButton>
+            {(secondaryCta?.href ?? brokerHref) !== quoteHref ? (
+              <PremiumPilotButton
+                href={secondaryCta?.href ?? brokerHref}
+                variant="secondary"
+                showArrow={false}
+                className="pilot-charcoal-secondary-btn"
+                {...(/^https?:\/\//i.test(secondaryCta?.href ?? brokerHref)
+                  ? { target: "_blank", rel: "noopener noreferrer" }
+                  : {})}
+              >
+                {secondaryCta?.label ?? "Talk to a Broker"}
+              </PremiumPilotButton>
+            ) : null}
           </div>
         </RevealOnScroll>
       </div>

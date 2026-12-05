@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { buildPageMetadata } from "@/lib/seo";
-import PilotPersonalPage from "@/components/pilot/product/PilotPersonalPage";
+import PersonalProductRoute from "@/components/pilot/product/PersonalProductRoute";
 
 export const metadata: Metadata = buildPageMetadata({
   title:
@@ -11,5 +11,5 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 export default function TenantInsurancePage() {
-  return <PilotPersonalPage slug="tenant-insurance" />;
+  return <PersonalProductRoute slug="tenant-insurance" />;
 }

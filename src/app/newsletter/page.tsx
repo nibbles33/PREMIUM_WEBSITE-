@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { buildPageMetadata } from "@/lib/seo";
 import Header from "@/components/Header";
-import NewsletterSignup from "@/components/newsletter/NewsletterSignup";
 import RevealOnScroll from "@/components/RevealOnScroll";
 
 export const metadata: Metadata = buildPageMetadata({
@@ -48,7 +47,7 @@ export default function NewsletterPage() {
         </section>
 
         <section className="border-b border-border bg-white py-14 sm:py-16">
-          <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:px-8 xl:max-w-7xl">
+          <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
             <RevealOnScroll>
               <h2 className="text-xl font-medium text-charcoal">
                 What subscribers receive
@@ -70,9 +69,6 @@ export default function NewsletterPage() {
                 We do not publish subscriber counts or guarantee a fixed sending
                 schedule. Frequency depends on meaningful updates worth sharing.
               </p>
-            </RevealOnScroll>
-            <RevealOnScroll>
-              <NewsletterSignup />
             </RevealOnScroll>
           </div>
         </section>

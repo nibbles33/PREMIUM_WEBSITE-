@@ -39,8 +39,19 @@ function HeroCarSlot() {
   );
 }
 
-export default function AutoProductHero() {
-  const heroPhoto = getPageHeroPhotography("auto-insurance");
+export default function AutoProductHero({
+  heroSrc = null,
+}: {
+  /** Owner slot AU1. When omitted, the current auto photograph stays. */
+  heroSrc?: string | null;
+}) {
+  const registered = getPageHeroPhotography("auto-insurance");
+  const heroPhoto = heroSrc
+    ? {
+        src: heroSrc,
+        alt: registered?.alt ?? "Driving in Windsor",
+      }
+    : registered;
   const reduceMotion = usePrefersReducedMotion();
   const sectionRef = useRef<HTMLElement>(null);
   const [isMobile, setIsMobile] = useState(false);
@@ -149,7 +160,7 @@ export default function AutoProductHero() {
                     src={heroPhoto.src}
                     alt={heroPhoto.alt}
                     fill
-                    priority
+                    preload
                     sizes={PILOT_AUTO_HERO_IMAGE.sizes}
                     quality={PILOT_AUTO_HERO_IMAGE.quality}
                     className="object-cover object-center"

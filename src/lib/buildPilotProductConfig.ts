@@ -47,6 +47,7 @@ type BuildPilotProductConfigInput = {
   heroLead: string;
   heroSupporting?: string;
   heroSupportingLink?: PilotProductPageConfig["heroSupportingLink"];
+  introBelowHero?: string;
   photographySlug?: string;
   accentColor: string;
   quoteHref: string;
@@ -146,6 +147,7 @@ export function buildPilotProductConfig(
     heroLead: input.heroLead,
     heroSupporting: input.heroSupporting,
     heroSupportingLink: input.heroSupportingLink,
+    introBelowHero: input.introBelowHero,
     heroCtasAfterHeadline:
       (input.schemaKind === "commercial" ||
         input.schemaKind === "agriculture") &&
@@ -208,6 +210,7 @@ export function adaptCommercialProductContent(
     eyebrow: content.eyebrow ?? "Commercial Insurance",
     headline: content.headline,
     heroLead: content.subhead,
+    introBelowHero: content.introBelowHero,
     photographySlug: resolveCommercialPhotographySlug(
       content.photographySlug ?? content.slug,
     ),
@@ -390,6 +393,7 @@ export function adaptCommercialIndustryContent(
     eyebrow: "Commercial Insurance",
     headline: content.headline,
     heroLead: content.subhead,
+    introBelowHero: content.introBelowHero,
     photographySlug: resolveCommercialPhotographySlug(content.slug),
     accentColor: COMMERCIAL_ACCENT,
     quoteHref: content.quoteHref,
@@ -479,6 +483,7 @@ export function adaptProductPageContent(content: ProductPageContent): PilotProdu
     eyebrow: content.eyebrow,
     headline: content.headline,
     heroLead: content.subhead,
+    introBelowHero: content.introBelowHero,
     photographySlug: content.photographySlug,
     accentColor: accent,
     quoteHref: content.quoteHref,

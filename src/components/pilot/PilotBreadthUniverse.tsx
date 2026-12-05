@@ -2,9 +2,6 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import MarkedPhotoSlot, {
-  isRepeatedCarPhoto,
-} from "@/components/pilot/MarkedPhotoSlot";
 import PilotInfiniteRail from "@/components/pilot/PilotInfiniteRail";
 import RevealOnScroll from "@/components/RevealOnScroll";
 import { PILOT_RAIL_DURATIONS } from "@/data/pilot-rail-durations";
@@ -18,9 +15,18 @@ import {
   PILOT_YEP_TILE_IMAGE,
 } from "@/data/photography";
 
-function YepMediaTile({ item }: { item: CoverageStreamItem }) {
+function YepMediaTile({
+  item,
+  autoCarouselSrc,
+}: {
+  item: CoverageStreamItem;
+  autoCarouselSrc?: string | null;
+}) {
   const photo = getFilmstripPhoto(getPhotographySlugFromHref(item.href));
-  const hideCar = isRepeatedCarPhoto(photo?.src);
+  const src =
+    item.href === "/auto-insurance/" && autoCarouselSrc
+      ? autoCarouselSrc
+      : photo?.src;
   return (
     <Link
       href={item.href}
@@ -29,9 +35,9 @@ function YepMediaTile({ item }: { item: CoverageStreamItem }) {
       className="pilot-yep-tile group flex shrink-0 items-center gap-3.5 rounded-xl border border-white/15 bg-charcoal/85 py-2.5 pl-2.5 pr-5 backdrop-blur-sm transition-[border-color,box-shadow,transform] duration-200 hover:border-gold/50 hover:shadow-[0_10px_28px_rgba(208,173,38,0.18)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold sm:gap-4 sm:py-3 sm:pl-3 sm:pr-6"
     >
       <span className="relative h-16 w-[5.5rem] shrink-0 overflow-hidden rounded-lg sm:h-[4.75rem] sm:w-24">
-        {photo && !hideCar ? (
+        {src ? (
           <Image
-            src={photo.src}
+            src={src}
             alt={`${item.label} insurance coverage icon`}
             fill
             sizes={PILOT_YEP_TILE_IMAGE.sizes}
@@ -39,12 +45,7 @@ function YepMediaTile({ item }: { item: CoverageStreamItem }) {
             loading="lazy"
             className="object-cover transition-transform duration-300 ease-out group-hover:scale-[1.04]"
           />
-        ) : (
-          <MarkedPhotoSlot
-            compact
-            label={`${item.label} photo coming soon`}
-          />
-        )}
+        ) : null}
       </span>
       <span className="whitespace-nowrap text-[14px] font-medium tracking-tight text-white/92 group-hover:text-gold sm:text-[15px]">
         {item.label}
@@ -53,7 +54,11 @@ function YepMediaTile({ item }: { item: CoverageStreamItem }) {
   );
 }
 
-export default function PilotBreadthUniverse() {
+export default function PilotBreadthUniverse({
+  autoCarouselSrc = null,
+}: {
+  autoCarouselSrc?: string | null;
+}) {
   const doubled = [...yepCarouselItems, ...yepCarouselItems];
   const { normal, reduced } = PILOT_RAIL_DURATIONS.yep;
 
@@ -99,7 +104,11 @@ export default function PilotBreadthUniverse() {
           trackClassName="gap-3 sm:gap-3.5"
         >
           {doubled.map((item, i) => (
-            <YepMediaTile key={`${item.label}-${i}`} item={item} />
+            <YepMediaTile
+              key={`${item.label}-${i}`}
+              item={item}
+              autoCarouselSrc={autoCarouselSrc}
+            />
           ))}
         </PilotInfiniteRail>
       </RevealOnScroll>

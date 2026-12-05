@@ -7,17 +7,15 @@ import { Menu, Phone, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import {
   BusinessNavDropdown,
-  CascadingNavDropdown,
   MobileCascadingNavSection,
   MobileNavSection,
   PersonalNavDropdown,
   SimpleNavDropdown,
 } from "@/components/nav/NavDropdowns";
-import { businessNavCategories } from "@/data/nav-business";
-import { lifeInsuranceNavLinks } from "@/data/nav-life";
+import { aboutNavLinks, navItems } from "@/data/nav";
+import { businessCoverageLinks, businessNavCategories } from "@/data/nav-business";
+import { lifeInsuranceNavHub, lifeInsuranceNavLinks } from "@/data/nav-life";
 import { personalNavGroups } from "@/data/nav-personal";
-import { resourcesNavGroups } from "@/data/nav-resources";
-import { navItems } from "@/data/nav";
 import { contextualQuoteHrefFromPathname } from "@/lib/quote/contextualQuoteHref";
 import { BROKERAGE_PHONE_DISPLAY } from "@/lib/seo/structured-data";
 
@@ -63,24 +61,19 @@ function DesktopNavItem({
       return (
         <SimpleNavDropdown
           label={label}
-          hubHref={href}
-          hubLabel="View life insurance hub →"
+          hubHref={lifeInsuranceNavHub.href}
+          hubLabel="View life & benefits →"
           links={lifeInsuranceNavLinks}
           onNavigate={onNavigate}
         />
       );
-    case "resources":
+    case "about":
       return (
-        <CascadingNavDropdown
+        <SimpleNavDropdown
           label={label}
-          menu="resources"
-          categories={resourcesNavGroups.map((g) => ({
-            id: g.id,
-            title: g.title,
-            links: g.links,
-          }))}
-          hubHref={href}
-          hubLabel="View all resources →"
+          links={aboutNavLinks}
+          showQuoteCta={false}
+          showHubLink={false}
           onNavigate={onNavigate}
         />
       );
@@ -132,7 +125,25 @@ export default function Header() {
             <p className="shrink-0 text-[10px] font-normal tracking-wide text-[#8a8f8e] sm:text-[11px]">
               A Division of Oracle RMS
             </p>
-            <div className="flex flex-wrap items-center justify-end gap-x-3 gap-y-0.5 text-[10px] font-medium text-[#D0AD26] sm:gap-x-4 sm:text-[11px]">
+            <div className="flex flex-wrap items-center justify-end gap-x-2.5 gap-y-0.5 text-[10px] font-medium text-[#D0AD26] sm:gap-x-3 sm:text-[11px]">
+              <Link href="/claims/" className="transition-colors hover:text-[#E4C558]">
+                Claims
+              </Link>
+              <span className="text-[#D0AD26]/40" aria-hidden>
+                ·
+              </span>
+              <Link href="/payment/" className="transition-colors hover:text-[#E4C558]">
+                Make a Payment
+              </Link>
+              <span className="text-[#D0AD26]/40" aria-hidden>
+                ·
+              </span>
+              <Link href="/contact/" className="transition-colors hover:text-[#E4C558]">
+                Contact
+              </Link>
+              <span className="text-[#D0AD26]/40" aria-hidden>
+                ·
+              </span>
               <a
                 href={PHONE_HREF}
                 data-track-location="header"
@@ -140,10 +151,10 @@ export default function Header() {
               >
                 {BROKERAGE_PHONE_DISPLAY}
               </a>
-              <span className="text-[#D0AD26]/40" aria-hidden>
-                |
+              <span className="hidden text-[#D0AD26]/40 xl:inline" aria-hidden>
+                ·
               </span>
-              <span className="text-right">
+              <span className="hidden text-right xl:inline">
                 3063 Dougall Ave, Windsor, ON N9E 1S3
               </span>
             </div>
@@ -240,6 +251,28 @@ export default function Header() {
           <div className="flex min-h-full flex-col px-4 pb-8 pt-20 sm:px-6">
             <nav className="flex flex-1 flex-col" aria-label="Mobile">
               <MobileCascadingNavSection
+                title="Business"
+                categories={[
+                  ...businessNavCategories.map((c) => ({
+                    id: c.id,
+                    title: c.title,
+                    links: c.links,
+                    role: c.role,
+                  })),
+                  {
+                    id: "by-coverage",
+                    title: "By coverage",
+                    links: businessCoverageLinks,
+                  },
+                ]}
+                onNavigate={closeMenu}
+                showQuoteCta
+                quoteHref={quoteHref}
+                hubHref="/commercial-insurance/"
+                hubLabel="View commercial insurance hub →"
+                leftRailLabel="Industries"
+              />
+              <MobileCascadingNavSection
                 title="Personal"
                 categories={personalNavGroups.map((g) => ({
                   id: g.id,
@@ -252,48 +285,20 @@ export default function Header() {
                 hubHref="/personal/"
                 hubLabel="View personal insurance hub →"
               />
-              <MobileCascadingNavSection
-                title="Business"
-                categories={businessNavCategories.map((c) => ({
-                  id: c.id,
-                  title: c.title,
-                  links: c.links,
-                  role: c.role,
-                }))}
-                onNavigate={closeMenu}
-                showQuoteCta
-                quoteHref={quoteHref}
-                hubHref="/commercial-insurance/"
-                hubLabel="View commercial insurance hub →"
-                leftRailLabel="Industries"
-              />
               <MobileNavSection
-                title="Life Insurance"
+                title="Life & Benefits"
                 links={lifeInsuranceNavLinks}
                 onNavigate={closeMenu}
                 showQuoteCta
                 quoteHref={quoteHref}
                 hubHref="/life-insurance/"
-                hubLabel="View life insurance hub →"
+                hubLabel="View life & benefits →"
               />
-              <MobileCascadingNavSection
-                title="Resources"
-                categories={resourcesNavGroups.map((g) => ({
-                  id: g.id,
-                  title: g.title,
-                  links: g.links,
-                }))}
+              <MobileNavSection
+                title="About"
+                links={aboutNavLinks}
                 onNavigate={closeMenu}
-                hubHref="/resources/"
-                hubLabel="View all resources →"
               />
-              <Link
-                href="/about/"
-                className="flex min-h-14 items-center border-b border-border py-4 text-lg font-medium text-charcoal"
-                onClick={closeMenu}
-              >
-                About
-              </Link>
             </nav>
             <div className="mt-6 flex flex-col gap-3">
               <a

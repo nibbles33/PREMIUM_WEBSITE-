@@ -123,3 +123,62 @@ The hub exists at `/commercial-insurance/` (`src/app/commercial-insurance/page.t
 `PilotProductPage.tsx` lines 47–60 renders, in order: icon category cards with no image (`CommercialHubCategorySection.tsx`), the same industry explorer used on the homepage, then a text sector index (`CommercialHubSectorIndex.tsx`). There is no visual grid of industry cards with an image slot, name, one line, and link.
 
 Homepage commercial presentation is that shared explorer. Homepage personal presentation is the filmstrip of 14 product photos, which appears first.
+
+## Dec 3 visual and content pass
+
+Audit date: 2026-12-03. Source tree: `cursor/visual-pass-2026-12` (parent of this branch) before the Dec 3 edits. Awards, review counts, client counts, years of experience, and the footer line "Founded in July 2019" were left as the owner confirmed them.
+
+### A. Placeholder and drafting text
+
+| Item | Exists | File |
+| --- | --- | --- |
+| Ninth-award sentence | Already removed on the parent branch. Eight badges remain. | `src/components/pilot/PilotLocalProof.tsx` |
+| Privacy Policy Generator sentence | Yes. Visible paragraph. | `src/app/privacy-policy/page.tsx` lines 55–61 |
+| Newsletter drafting copy | Yes. "coming soon", mailing list not accepting, Mailchimp/Resend note. | `src/components/newsletter/NewsletterSignup.tsx` lines 11–28, rendered by `src/app/newsletter/page.tsx` |
+| Value bullets | Yes. "What subscribers receive". | `src/app/newsletter/page.tsx` lines 14–20 and 53–67 |
+| Insurance articles section | Yes, empty of articles. A card also points at `#articles`. | `src/app/resources/page.tsx` lines 70–73 and 163–190 |
+
+### B. Links, labels, FAQ, meta
+
+| Item | Exists | File |
+| --- | --- | --- |
+| `/contractors-equipment-insurance/` | No inbound link in `src/`, config, or redirects. 404 left alone. | Search of the repo |
+| Cottage quote uses home params | Yes. `quoteHref` is `type=home&homeType=home`. Cottage is not in `PATH_QUOTE_ALLOWLIST`, so the header quote button falls back to `/get-a-quote/`. | `src/data/pilot-personal-inline.ts` line 829; `src/lib/quote/contextualQuoteHref.ts` |
+| Cottage quote engine values | Home type options are home, condo, tenant, landlord. Occupancy includes `secondary` ("Secondary or seasonal"). | `src/lib/quote/configs.ts` lines 67–102 |
+| Umbrella, two broker buttons in one block | Yes. Quote label is "Talk to a Broker About Umbrella Coverage" and the default secondary button is "Talk to a Broker". Both go to `/contact/?intent=broker`. | `src/data/product-pages/personal-specialty.ts` lines 155–156; `src/components/pilot/product/ProductHero.tsx` `HeroCtaCluster` |
+| Life quote vs "bypasses the quote process" | Yes. Trust copy says life is separate from the P&C quote process. Buttons still say "Get a Quote" and go to `/contact/?inquiry=life`. Copy not changed. | `src/data/pilot-life-inline.ts` lines 71–77 and 108–110 |
+| Chubb payment link | Not a payment page. Locations page. | `src/data/payment-carriers.ts` lines 26–28 |
+| Northbridge payment link | Not a payment page. Contact page on nbins.com. No public pay-my-bill URL confirmed. | `src/data/payment-carriers.ts` lines 50–53 |
+| "GLMay help" / "ToolsMay help" | Not a single string. Coverage cards render `shortLabel` "GL" or "Tools" beside a description that starts "May help". | `src/components/pilot/product/ProductCoverageExplorer.tsx` lines 200–206; `src/components/pilot/auto/AutoCoverageExplorer.tsx` lines 147–151; short labels in `src/data/commercial-industries.ts` and `src/data/product-pages/commercial-products-*.ts` |
+| Empty FAQ answers | None. Every `answer` string in `src/` is longer than 20 characters. | Product FAQ data and `src/components/pilot/auto/PremiumProductFAQ.tsx` |
+| Empty meta descriptions | None. Every `page.tsx` exports a description, including `src/app/careers/[slug]/page.tsx` via `generateMetadata`. | `src/lib/seo.ts` `buildPageMetadata` |
+
+### C. Image slots
+
+Isometric "What's covered" renders are `CoverageVisualStage` (`sceneMode` interactive-master or state images), reached from `ProductCoverageVisualStage.tsx`. Heroes use `getPageHeroPhotography` in `src/data/photography/placements.ts`.
+
+Current files that stay until the owner file exists:
+
+| Slot | Current render |
+| --- | --- |
+| H1 | `src/data/photography/placements.ts` slug `homepage-hero` |
+| CA1 | slug `commercial-auto-insurance` (skyline / fleet photo) |
+| PH1 | slug `plumbing-hvac-insurance` |
+| AU1 | slug `auto-insurance` (car photo also used as the homepage-family scene's twin) |
+| AU2 | Personal filmstrip hides that car and shows a placeholder. `src/components/pilot/PilotPersonalFilmstrip.tsx` |
+| HM1 / HM2 | Home hero slug `home-insurance`; coverage stage is the isometric explorer |
+| CO1, LL1, RS1, MF1, WH1, RT1, GH1, FM1, BD1, PL1, MO1, BT1, CT1 | Coverage explorers on those product slugs |
+| AB1 | slug `about`, `isTemporary: true` |
+| TM1 | slug `team`, `isTemporary: true`. Headshots in `src/data/team.ts` are real files under `public/images/team/`. |
+| CL1 | Claims page has no hero image. `src/app/claims/page.tsx` |
+| Term life, builders & developers | Named in the brief, no filename in the manifest |
+
+### E. Layout
+
+Long intros above the hero photo: contractors and trucking `subhead` in `src/data/commercial-industries.ts`; roofing, excavation, event, and small business `subhead` in `src/data/product-pages/commercial-products-*.ts`; greenhouse `heroLead` in `src/data/pilot-commercial-inline.ts` (already two sentences); agriculture intro in `src/app/agriculture/page.tsx` (already two sentences).
+
+Commercial hub hero is the split `ProductHero`. The hub also renders `CommercialHubIndustryGrid` (photos, including contractor framing where approved) and `CommercialIndustryExplorer` (pill / tab table). `src/components/pilot/product/PilotProductPage.tsx`.
+
+Payment logos: `src/app/payment/page.tsx` logo box `h-14`, image `max-h-12`. Partners directory: `src/components/PartnerLogoCard.tsx` directory shell `h-[92px]`.
+
+Product heroes and the coverage explorer each render the same primary quote button, and the final band renders it again. Umbrella and cottage are in that pattern. `ProductCoverageExplorer.tsx` and `ProductFinalCta.tsx`.

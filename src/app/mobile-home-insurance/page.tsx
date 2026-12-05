@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { buildPageMetadata } from "@/lib/seo";
-import PilotPersonalPage from "@/components/pilot/product/PilotPersonalPage";
+import PersonalProductRoute from "@/components/pilot/product/PersonalProductRoute";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Mobile & Manufactured Home Insurance in Windsor-Essex | Premium Insurance Brokers",
@@ -10,5 +10,5 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 export default function MobileHomeInsurancePage() {
-  return <PilotPersonalPage slug="mobile-home-insurance" />;
+  return <PersonalProductRoute slug="mobile-home-insurance" />;
 }

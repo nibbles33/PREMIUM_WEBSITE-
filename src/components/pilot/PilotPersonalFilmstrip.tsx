@@ -10,9 +10,6 @@ import {
   useState,
   type KeyboardEvent,
 } from "react";
-import MarkedPhotoSlot, {
-  isRepeatedCarPhoto,
-} from "@/components/pilot/MarkedPhotoSlot";
 import PremiumPilotButton from "@/components/pilot/PremiumPilotButton";
 import RevealOnScroll from "@/components/RevealOnScroll";
 import {
@@ -55,7 +52,12 @@ const PRODUCT_IMAGE_ALT: Record<string, string> = {
  * NO autoplay conveyor. All 14 products remain discoverable.
  * Rev 3: denser desktop cards; single Explore CTA.
  */
-export default function PilotPersonalFilmstrip() {
+export default function PilotPersonalFilmstrip({
+  autoCarouselSrc = null,
+}: {
+  /** Owner slot AU2. When omitted, the auto card keeps its placeholder. */
+  autoCarouselSrc?: string | null;
+}) {
   const scrollerRef = useRef<HTMLDivElement>(null);
   const dragSession = useRef<PointerDragSession & { scrollLeft: number }>({
     ...idlePointerDragSession(),
@@ -304,8 +306,11 @@ export default function PilotPersonalFilmstrip() {
           <ul className="pilot-personal-editorial-track">
             {ITEMS.map((item, index) => {
               const photo = getFilmstripPhoto(item.slug);
-              const showCarPlaceholder =
-                item.slug === "auto-insurance" || isRepeatedCarPhoto(photo?.src);
+              const autoSlot =
+                item.slug === "auto-insurance" && autoCarouselSrc
+                  ? autoCarouselSrc
+                  : null;
+              const photoSrc = autoSlot ?? photo?.src ?? null;
               const isActive = index === activeIndex;
               return (
                 <li
@@ -325,9 +330,9 @@ export default function PilotPersonalFilmstrip() {
                     aria-current={isActive ? "true" : undefined}
                   >
                     <div className="relative aspect-[4/5] w-full sm:aspect-[5/6] lg:aspect-[4/5]">
-                      {photo && !showCarPlaceholder ? (
+                      {photoSrc ? (
                         <Image
-                          src={photo.src}
+                          src={photoSrc}
                           alt={PRODUCT_IMAGE_ALT[item.slug] || `${item.label} insurance coverage`}
                           fill
                           sizes={PILOT_FILMSTRIP_IMAGE.sizes}
@@ -336,18 +341,8 @@ export default function PilotPersonalFilmstrip() {
                           className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
                           draggable={false}
                         />
-                      ) : (
-                        <MarkedPhotoSlot
-                          label={`${item.label} photo coming soon`}
-                        />
-                      )}
-                      <div
-                        className={`absolute inset-0 ${
-                          showCarPlaceholder
-                            ? "bg-gradient-to-t from-charcoal/80 via-transparent to-transparent"
-                            : "bg-gradient-to-t from-charcoal/85 via-charcoal/20 to-transparent"
-                        }`}
-                      />
+                      ) : null}
+                      <div className="absolute inset-0 bg-gradient-to-t from-charcoal/85 via-charcoal/20 to-transparent" />
                       <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5">
                         <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-gold">
                           Personal

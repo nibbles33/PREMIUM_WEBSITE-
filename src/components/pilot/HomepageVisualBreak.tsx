@@ -5,8 +5,6 @@ import {
   Home,
   Truck,
   UserRound,
-  UtensilsCrossed,
-  Warehouse,
   type LucideIcon,
 } from "lucide-react";
 
@@ -50,16 +48,6 @@ export default function HomepageVisualBreak({
     </nav>
   );
 }
-
-export const homepageBreakAfterCarriers: HomepageBreakItem[] = [
-  { label: "Contractors", href: "/contractors-insurance/", icon: HardHat },
-  { label: "Restaurants", href: "/restaurant-insurance/", icon: UtensilsCrossed },
-  {
-    label: "Commercial Property",
-    href: "/commercial-property-insurance/",
-    icon: Warehouse,
-  },
-];
 
 export const homepageBreakAfterWhy: HomepageBreakItem[] = [
   { label: "Trucking", href: "/trucking-insurance/", icon: Truck },

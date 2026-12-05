@@ -193,7 +193,7 @@ export const commercialHubFaqs: FaqItem[] = [
   {
     question: "How is this page different from small business insurance?",
     answer:
-      "This hub helps you find industry and coverage routes across the commercial site. Small business insurance explains how to assemble a program for owner-operators in more detail. Start here for navigation; follow the links that match your operations.",
+      "This page helps you find industry and coverage routes across the commercial site. Small business insurance explains how to assemble a program for owner-operators in more detail. Start here for navigation; follow the links that match your operations.",
   },
   {
     question: "How is commercial insurance priced?",
@@ -216,6 +216,8 @@ export type IndustryPageContent = {
   metaDescription: string;
   headline: string;
   subhead: string;
+  /** Sentences moved below the hero so the intro above the photo stays short. */
+  introBelowHero?: string;
   /** Optional trust-band copy — when set, used instead of subhead for the trust statement. */
   whoItIsFor?: string;
   quoteHref: string;
@@ -383,7 +385,9 @@ export const industryPages: IndustryPageContent[] = [
       "Ontario trucking insurance for motor carriers, owner-operators, and fleets. Vehicle and cargo coverage are separate, arranged with a Windsor-Essex broker.",
     headline: "Trucking Insurance for Ontario Motor Carriers",
     subhead:
-      "Ontario motor carriers and for-hire trucking operations face a layered insurance picture — Ontario-regulated commercial automobile liability and physical damage for tractors and trailers on the highway, and additional underwriting when lanes cross into the United States. Motor truck cargo for freight hauled for others is a separate coverage: it requires its own underwriting, limits, and terms, and it is not included automatically with the automobile policy. That is different from light commercial auto, cargo-only transit cover, or dump-truck jobsite hauling. Ontario operators of qualifying commercial motor vehicles must also hold a valid Commercial Vehicle Operator's Registration (CVOR) certificate from the Ministry of Transportation — a regulatory safety-registration program separate from purchasing insurance. From our Windsor-Essex office, Premium Insurance Brokers helps carriers across Ontario align automobile, cargo, and contract requirements to how the fleet actually runs.",
+      "Ontario motor carriers and for-hire trucking operations face a layered insurance picture — Ontario-regulated commercial automobile liability and physical damage for tractors and trailers on the highway, and additional underwriting when lanes cross into the United States. Motor truck cargo for freight hauled for others is a separate coverage: it requires its own underwriting, limits, and terms, and it is not included automatically with the automobile policy.",
+    introBelowHero:
+      "That is different from light commercial auto, cargo-only transit cover, or dump-truck jobsite hauling. Ontario operators of qualifying commercial motor vehicles must also hold a valid Commercial Vehicle Operator's Registration (CVOR) certificate from the Ministry of Transportation — a regulatory safety-registration program separate from purchasing insurance. From our Windsor-Essex office, Premium Insurance Brokers helps carriers across Ontario align automobile, cargo, and contract requirements to how the fleet actually runs.",
     quoteHref: QUOTE_COMMERCIAL_VEHICLES,
     quoteLabel: "Get a Trucking Quote",
     coverageIntro:
@@ -522,7 +526,9 @@ export const industryPages: IndustryPageContent[] = [
       "Contractors insurance for Windsor-Essex trades — CGL, tools, certificates, and project participation through a licensed Ontario brokerage.",
     headline: "Contractors Insurance for Windsor-Essex Trades",
     subhead:
-      "Contractors insurance is about the operating contracting business — the trade or general contractor that bids work, manages crews and subcontractors, and moves between job sites in Windsor-Essex and across Ontario. Commercial general liability addresses certain third-party injury and property-damage claims arising from your operations. Tools and contractors equipment coverage, where purchased, addresses owned tools and mobile equipment. Project property (builder's risk) and wrap-up or OCIP programs are usually project-specific overlays — not substitutes for ongoing business coverage. Owners and general contractors often require certificates of insurance, additional-insured status, and related wording before mobilization — those contractual asks must match what your policy can actually support. Needs differ across general contractors, electricians, plumbers and HVAC, roofers, excavation and concrete trades, renovators, and landscapers. Premium Insurance Brokers can help align certificates, additional-insured requests, and trade exposures with how you actually work.",
+      "Contractors insurance is about the operating contracting business — the trade or general contractor that bids work, manages crews and subcontractors, and moves between job sites in Windsor-Essex and across Ontario. Commercial general liability addresses certain third-party injury and property-damage claims arising from your operations.",
+    introBelowHero:
+      "Tools and contractors equipment coverage, where purchased, addresses owned tools and mobile equipment. Project property (builder's risk) and wrap-up or OCIP programs are usually project-specific overlays — not substitutes for ongoing business coverage. Owners and general contractors often require certificates of insurance, additional-insured status, and related wording before mobilization — those contractual asks must match what your policy can actually support. Needs differ across general contractors, electricians, plumbers and HVAC, roofers, excavation and concrete trades, renovators, and landscapers. Premium Insurance Brokers can help align certificates, additional-insured requests, and trade exposures with how you actually work.",
     quoteHref: `${QUOTE_BUSINESS}&businessType=contractor`,
     quoteLabel: "Get a Contractors Quote",
     coverageIntro:
@@ -530,7 +536,7 @@ export const industryPages: IndustryPageContent[] = [
     coverageTypes: [
       {
         title: "General Liability",
-        shortLabel: "GL",
+        shortLabel: "Liability",
         description:
           "May help respond to certain third-party bodily injury or property-damage claims arising from your contracting operations — subject to policy terms, exclusions, and limits.",
         detailTitle: "Job-site injury claims follow your operations — not the owner's property policy",
@@ -1095,7 +1101,7 @@ export const industryPages: IndustryPageContent[] = [
     coverageTypes: [
       {
         title: "General Liability",
-        shortLabel: "GL",
+        shortLabel: "Liability",
         description:
           "May help respond to certain third-party bodily injury or property-damage claims arising from your office premises or business operations — such as a client injury in reception or a property-damage allegation tied to your operations — subject to policy terms, exclusions, and limits.",
         detailTitle: "A client visit creates premises exposure separate from your advice",
@@ -1245,7 +1251,7 @@ export const industryPages: IndustryPageContent[] = [
       },
       {
         title: "General Liability",
-        shortLabel: "GL",
+        shortLabel: "Liability",
         description:
           "May help respond to certain third-party bodily injury or property-damage claims arising from brokerage premises or operations — such as open-house visitors, office walk-ins, or parking-lot incidents — subject to policy terms, exclusions, and limits.",
         detailTitle: "An open-house visitor injury is a premises claim — not a transaction E&O claim",
@@ -1366,7 +1372,7 @@ export const industryPages: IndustryPageContent[] = [
       },
       {
         title: "General Liability",
-        shortLabel: "GL",
+        shortLabel: "Liability",
         description:
           "May help respond to certain third-party injury or property-damage claims arising from development operations — subject to policy terms.",
         detailTitle: "Sales centres and site supervision create liability",

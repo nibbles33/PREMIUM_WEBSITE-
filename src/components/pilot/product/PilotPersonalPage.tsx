@@ -5,9 +5,26 @@ import { getPilotPersonalConfig } from "@/data/pilot-personal-registry";
 
 type PilotPersonalPageProps = {
   slug: string;
+  heroPhotoSrc?: string;
+  coveragePhotoSrc?: string;
+  relatedAutoPhotoSrc?: string;
 };
 
-export default function PilotPersonalPage({ slug }: PilotPersonalPageProps) {
+export default function PilotPersonalPage({
+  slug,
+  heroPhotoSrc,
+  coveragePhotoSrc,
+  relatedAutoPhotoSrc,
+}: PilotPersonalPageProps) {
   const config = getPilotPersonalConfig(slug);
-  return <PilotProductPage config={config} />;
+  return (
+    <PilotProductPage
+      config={{
+        ...config,
+        heroPhotoSrc,
+        coveragePhotoSrc,
+        relatedAutoPhotoSrc,
+      }}
+    />
+  );
 }

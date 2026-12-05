@@ -826,7 +826,7 @@ export const pilotPersonalInlineConfigs: Record<string, PilotProductPageConfig> 
       "Coverage for seasonal and secondary properties — built around part-year occupancy, waterfront risks, and the realities of closing up for winter.",
     photographySlug: "cottage",
     accentColor: "#4A7A6A",
-    quoteHref: "/get-a-quote?type=home&homeType=home",
+    quoteHref: "/get-a-quote?type=home&homeType=cottage&occupancy=secondary",
     quoteLabel: "Get a Cottage Quote",
     trustStatement:
       "Cottage insurance is for Windsor-Essex owners of seasonal homes, lake properties, and secondary residences used part of the year — whether you visit on weekends, for the summer season, or eventually plan to retire there.",

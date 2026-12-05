@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { buildPageMetadata } from "@/lib/seo";
 import Link from "next/link";
+import { resolveImageSlot } from "@/lib/photography/resolve-image-slot";
 import Header from "@/components/Header";
 import CarrierClaimsDirectory from "@/components/claims/CarrierClaimsDirectory";
 import ClaimsScenarioCards from "@/components/claims/ClaimsScenarioCards";
@@ -38,6 +40,8 @@ const claimsJsonLd = webPageStructuredData({
 });
 
 export default function ClaimsPage() {
+  const claimsPhoto = resolveImageSlot("CL1");
+
   return (
     <>
       <JsonLd data={claimsJsonLd} />
@@ -80,6 +84,17 @@ export default function ClaimsPage() {
                 </div>
               </div>
             </RevealOnScroll>
+            {claimsPhoto ? (
+              <div className="relative mx-auto mt-10 aspect-[16/9] max-w-4xl overflow-hidden rounded-2xl">
+                <Image
+                  src={claimsPhoto}
+                  alt="A calm local claims conversation"
+                  fill
+                  sizes="(max-width: 896px) 100vw, 896px"
+                  className="object-cover"
+                />
+              </div>
+            ) : null}
           </div>
         </section>
 

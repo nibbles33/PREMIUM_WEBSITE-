@@ -2,14 +2,9 @@
 
 import { useId, useMemo, useState } from "react";
 import CoverageVisualStage from "@/components/pilot/coverage-explorer/CoverageVisualStage";
-import PremiumGoldCTA from "@/components/pilot/PremiumGoldCTA";
 import RevealOnScroll from "@/components/RevealOnScroll";
 import { buildRouteExplorerConfig } from "@/data/coverage-explorer/buildRouteExplorerConfig";
-import {
-  AUTO_ACCENT,
-  AUTO_QUOTE_HREF,
-  autoCoverageItems,
-} from "@/data/pilot-auto";
+import { AUTO_ACCENT, autoCoverageItems } from "@/data/pilot-auto";
 import { useCoverageTabKeyboard } from "@/hooks/useCoverageTabKeyboard";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 
@@ -142,11 +137,11 @@ export default function AutoCoverageExplorer() {
                         aria-hidden
                       />
                     </span>
-                    <span className="min-w-0 text-left">
-                      <span className="block text-[15px] font-medium text-charcoal">
+                    <span className="pilot-product-coverage-card-copy">
+                      <span className="pilot-product-coverage-card-label">
                         {item.shortLabel}
                       </span>
-                      <span className="mt-0.5 block text-[13px] leading-snug text-secondary">
+                      <span className="pilot-product-coverage-card-desc">
                         {item.description}
                       </span>
                     </span>
@@ -161,11 +156,6 @@ export default function AutoCoverageExplorer() {
           </div>
         </div>
 
-        <RevealOnScroll className="pilot-auto-explorer-cta mt-10 text-center lg:mt-6">
-          <PremiumGoldCTA href={AUTO_QUOTE_HREF}>
-            Get an Auto Quote
-          </PremiumGoldCTA>
-        </RevealOnScroll>
       </div>
     </section>
   );
