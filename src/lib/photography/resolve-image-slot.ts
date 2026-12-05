@@ -12,9 +12,14 @@ import {
  */
 export function resolveImageSlot(id: ImageSlotId): string | null {
   const slot = IMAGE_SLOTS[id];
-  const absolute = path.join(process.cwd(), "public", "images", slot.filename);
+  return resolvePublicImage(slot.filename);
+}
+
+/** Public URL when `public/images/<filename>` exists, otherwise null. */
+export function resolvePublicImage(filename: string): string | null {
+  const absolute = path.join(process.cwd(), "public", "images", filename);
   if (!fs.existsSync(absolute)) return null;
-  return `/images/${slot.filename}`;
+  return `/images/${filename}`;
 }
 
 export function resolvePageImageSlots(slug: string): {

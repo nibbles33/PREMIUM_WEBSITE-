@@ -65,6 +65,8 @@ export type PilotProductPageConfig = {
   heroPhotoSrc?: string;
   /** Replaces the isometric coverage render when the owner file exists. */
   coveragePhotoSrc?: string;
+  /** Owner auto photograph for related cards that used the repeated car photo. */
+  relatedAutoPhotoSrc?: string;
   /**
    * When true, quote / broker / phone CTAs render directly under the H1
    * with heroLead preserved below. Used for commercial product heroes only.

@@ -1,5 +1,8 @@
 import PilotPersonalPage from "@/components/pilot/product/PilotPersonalPage";
-import { resolvePageImageSlots } from "@/lib/photography/resolve-image-slot";
+import {
+  resolveImageSlot,
+  resolvePageImageSlots,
+} from "@/lib/photography/resolve-image-slot";
 
 type PersonalProductRouteProps = {
   slug: string;
@@ -8,5 +11,11 @@ type PersonalProductRouteProps = {
 /** Server wrapper so image slots resolve before the client product page. */
 export default function PersonalProductRoute({ slug }: PersonalProductRouteProps) {
   const slots = resolvePageImageSlots(slug);
-  return <PilotPersonalPage slug={slug} {...slots} />;
+  return (
+    <PilotPersonalPage
+      slug={slug}
+      {...slots}
+      relatedAutoPhotoSrc={resolveImageSlot("AU2") ?? undefined}
+    />
+  );
 }

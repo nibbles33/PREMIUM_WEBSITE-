@@ -7,17 +7,19 @@ type PilotCommercialPageProps = {
   slug: string;
   heroPhotoSrc?: string;
   coveragePhotoSrc?: string;
+  relatedAutoPhotoSrc?: string;
 };
 
 export default function PilotCommercialPage({
   slug,
   heroPhotoSrc,
   coveragePhotoSrc,
+  relatedAutoPhotoSrc,
 }: PilotCommercialPageProps) {
   const config = getPilotCommercialConfig(slug);
   return (
     <PilotProductPage
-      config={{ ...config, heroPhotoSrc, coveragePhotoSrc }}
+      config={{ ...config, heroPhotoSrc, coveragePhotoSrc, relatedAutoPhotoSrc }}
     />
   );
 }

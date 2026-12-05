@@ -1,5 +1,5 @@
+import Image from "next/image";
 import Link from "next/link";
-import MarkedPhotoSlot from "@/components/pilot/MarkedPhotoSlot";
 import RevealOnScroll from "@/components/RevealOnScroll";
 import { HOMEPAGE_AUTHORITY } from "@/data/homepage-authority";
 import type { GooglePlaceRatingResult } from "@/lib/google/places";
@@ -29,6 +29,8 @@ function Stars({ rating, size = "md" }: { rating: number; size?: "md" | "lg" }) 
 
 type Props = {
   ratingResult: GooglePlaceRatingResult;
+  /** Owner reviews photograph. Omitted when the file is not in public/images. */
+  photoSrc?: string | null;
 };
 
 /**
@@ -36,7 +38,7 @@ type Props = {
  * Live rating/reviews when Places succeeds; polished customer fallback otherwise.
  * Never fabricates rating, count, or review text. Never exposes API/dev messaging.
  */
-export default function PilotGoogleReviews({ ratingResult }: Props) {
+export default function PilotGoogleReviews({ ratingResult, photoSrc }: Props) {
   const { google } = HOMEPAGE_AUTHORITY;
   const isLive = ratingResult.status === "live";
   const reviews = isLive ? ratingResult.reviews : [];
@@ -67,9 +69,17 @@ export default function PilotGoogleReviews({ ratingResult }: Props) {
                 <li>Review excerpts are the text Google returns.</li>
                 <li>The full set of reviews stays on the Google profile.</li>
               </ul>
-              <div className="relative mt-6 aspect-[16/9] max-h-52 overflow-hidden rounded-2xl">
-                <MarkedPhotoSlot label="Client photography coming soon" />
-              </div>
+              {photoSrc ? (
+                <div className="relative mt-6 aspect-[16/9] max-h-52 overflow-hidden rounded-2xl">
+                  <Image
+                    src={photoSrc}
+                    alt="Bright office interior with a desk and windows"
+                    fill
+                    sizes="(min-width: 1024px) 480px, 100vw"
+                    className="object-cover"
+                  />
+                </div>
+              ) : null}
 
               {isLive ? (
                 <div className="mt-8">

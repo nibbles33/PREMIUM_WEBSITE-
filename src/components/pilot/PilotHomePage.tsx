@@ -2,7 +2,6 @@ import Header from "@/components/Header";
 import CommercialIndustryExplorer from "@/components/CommercialIndustryExplorer";
 import HomepageVisualBreak, {
   homepageBreakAfterAwards,
-  homepageBreakAfterCarriers,
   homepageBreakAfterWhy,
 } from "@/components/pilot/HomepageVisualBreak";
 import PilotAuthorityStrip from "@/components/pilot/PilotAuthorityStrip";
@@ -16,7 +15,11 @@ import PilotPersonalFilmstrip from "@/components/pilot/PilotPersonalFilmstrip";
 import PilotWhyPremium from "@/components/pilot/PilotWhyPremium";
 import PilotWindsorOracle from "@/components/pilot/PilotWindsorOracle";
 import { fetchGooglePlaceRating } from "@/lib/google/places";
-import { resolveImageSlot } from "@/lib/photography/resolve-image-slot";
+import { REVIEWS_OFFICE_FILENAME } from "@/data/photography/image-slots";
+import {
+  resolveImageSlot,
+  resolvePublicImage,
+} from "@/lib/photography/resolve-image-slot";
 
 /**
  * Homepage Authority Concept F — Revision 2 (Premium Actual).
@@ -27,6 +30,7 @@ export default async function PilotHomePage() {
   const googleRating = await fetchGooglePlaceRating();
   const homepageHeroSrc = resolveImageSlot("H1");
   const autoCarouselSrc = resolveImageSlot("AU2");
+  const reviewsPhotoSrc = resolvePublicImage(REVIEWS_OFFICE_FILENAME);
 
   return (
     <>
@@ -35,10 +39,6 @@ export default async function PilotHomePage() {
         <PilotHomeHero heroSrc={homepageHeroSrc} />
         <PilotAuthorityStrip googleRating={googleRating} />
         <PilotCarrierMarquee />
-        <HomepageVisualBreak
-          label="Commercial lines"
-          items={homepageBreakAfterCarriers}
-        />
         <PilotPersonalFilmstrip autoCarouselSrc={autoCarouselSrc} />
         <CommercialIndustryExplorer surface="homepage" />
         <PilotWhyPremium />
@@ -46,8 +46,11 @@ export default async function PilotHomePage() {
           label="More coverage"
           items={homepageBreakAfterWhy}
         />
-        <PilotBreadthUniverse />
-        <PilotGoogleReviews ratingResult={googleRating} />
+        <PilotBreadthUniverse autoCarouselSrc={autoCarouselSrc} />
+        <PilotGoogleReviews
+          ratingResult={googleRating}
+          photoSrc={reviewsPhotoSrc}
+        />
         <PilotLocalProof />
         <HomepageVisualBreak
           label="Personal and commercial"

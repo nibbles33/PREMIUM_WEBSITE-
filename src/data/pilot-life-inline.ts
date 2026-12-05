@@ -48,10 +48,12 @@ function lifeRelatedExcept(slug: string) {
   return relatedLinksToProducts(
     [
       { label: "Life Insurance Overview", href: "/life-insurance/" },
-      ...lifeInsuranceNavLinks.map((link) => ({
-        label: link.label,
-        href: link.href,
-      })),
+      ...lifeInsuranceNavLinks
+        .filter((link) => link.href !== "/travel-insurance/")
+        .map((link) => ({
+          label: link.label,
+          href: link.href,
+        })),
     ].filter((link) => link.href !== `/${slug}/`),
   );
 }
@@ -100,7 +102,7 @@ function buildLifePage(input: LifePageInput): PilotProductPageConfig {
     relatedProducts: lifeRelatedExcept(input.slug),
     relatedHeading: "More Life Insurance paths",
     relatedIntro:
-      "Explore other life, disability, and benefits inquiry paths — or return to the Life Insurance hub.",
+      "Explore other life, disability, and benefits inquiry paths — or return to Life Insurance.",
     faqTitle: `${input.headline} FAQ`,
     faqIntro: "Straight answers about how this coverage path works with Premium.",
     faqItems: [

@@ -186,6 +186,12 @@ export const IMAGE_SLOTS: Record<ImageSlotId, ImageSlot> = {
   },
 };
 
+/** Homepage reviews photograph. Not a coverage slot. */
+export const REVIEWS_OFFICE_FILENAME = "reviews-office.webp";
+
+/** Saved for a later placement. Do not render yet. */
+export const SPARE_WORKSITE_FILENAME = "spare-worksite-arrival.webp";
+
 export type PageImageSlotMapping = {
   hero?: ImageSlotId;
   coverage?: ImageSlotId;

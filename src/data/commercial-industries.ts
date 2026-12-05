@@ -193,7 +193,7 @@ export const commercialHubFaqs: FaqItem[] = [
   {
     question: "How is this page different from small business insurance?",
     answer:
-      "This hub helps you find industry and coverage routes across the commercial site. Small business insurance explains how to assemble a program for owner-operators in more detail. Start here for navigation; follow the links that match your operations.",
+      "This page helps you find industry and coverage routes across the commercial site. Small business insurance explains how to assemble a program for owner-operators in more detail. Start here for navigation; follow the links that match your operations.",
   },
   {
     question: "How is commercial insurance priced?",

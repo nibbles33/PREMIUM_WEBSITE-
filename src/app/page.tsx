@@ -5,13 +5,13 @@ import { buildPageMetadata } from "@/lib/seo";
 import { homepageStructuredData } from "@/lib/seo/structured-data";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Insurance Brokers in Windsor, Ontario | Premium Insurance Brokers",
+  title: "Insurance Brokers in Windsor & Across Ontario | Premium Insurance Brokers",
   description:
-    "Independent insurance brokers in Windsor-Essex for personal and business coverage across Ontario. Compare options with a licensed local brokerage — not a call centre.",
+    "Windsor-based insurance brokers protecting businesses and families across Ontario. Compare 40+ insurers with a local, licensed broker.",
   path: "/",
-  ogTitle: "Insurance Brokers in Windsor, Ontario | Premium Insurance Brokers",
+  ogTitle: "Insurance Brokers in Windsor & Across Ontario | Premium Insurance Brokers",
   ogDescription:
-    "Independent Windsor-Essex brokerage for personal and business insurance — serving clients throughout Ontario.",
+    "Windsor-based insurance brokers protecting businesses and families across Ontario. Compare 40+ insurers with a local, licensed broker.",
 });
 
 export default function Home() {

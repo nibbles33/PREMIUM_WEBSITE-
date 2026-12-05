@@ -280,7 +280,7 @@ const verifiedInsuranceCompanies: CarrierClaimEntry[] = [
   {
     id: "aig",
     carrierName: "AIG",
-    logoPath: partnerLogo("AIG"),
+    logoPath: "/images/partners/partner-aig.jpg",
     group: "insurance-companies",
     verified: true,
     isDirectInsurer: true,
@@ -339,7 +339,7 @@ const verifiedSpecialtyMgas: CarrierClaimEntry[] = [
   {
     id: "trinity-underwriting",
     carrierName: "Trinity Underwriting",
-    logoPath: partnerLogo("Trinity Underwriting"),
+    logoPath: "/images/partners/partner-trinity-underwriting.png",
     group: "specialty-mgas",
     verified: true,
     isDirectInsurer: false,

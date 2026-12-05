@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import PilotCommercialPage from "@/components/pilot/product/PilotCommercialPage";
-import { resolvePageImageSlots } from "@/lib/photography/resolve-image-slot";
+import {
+  resolveImageSlot,
+  resolvePageImageSlots,
+} from "@/lib/photography/resolve-image-slot";
 import { industryPages } from "@/data/commercial-industries";
 import { getProductPage } from "@/data/product-pages";
 import { buildPageMetadata } from "@/lib/seo";
@@ -92,7 +95,10 @@ export function createPilotCommercialPageExports(slug: string) {
 
   function Page() {
     const slots = resolvePageImageSlots(slug);
-    return <PilotCommercialPage slug={slug} {...slots} />;
+    const relatedAutoPhotoSrc = resolveImageSlot("AU2") ?? undefined;
+    return (
+      <PilotCommercialPage slug={slug} {...slots} relatedAutoPhotoSrc={relatedAutoPhotoSrc} />
+    );
   }
 
   return { metadata, default: Page };

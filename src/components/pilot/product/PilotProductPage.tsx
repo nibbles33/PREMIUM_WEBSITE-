@@ -101,6 +101,7 @@ export default function PilotProductPage({ config }: PilotProductPageProps) {
             intro={config.relatedIntro}
             products={config.relatedProducts}
             fromSlug={config.slug}
+            autoPhotoSrc={config.relatedAutoPhotoSrc}
           />
         ) : null}
         {config.faqItems.length > 0 ? (
