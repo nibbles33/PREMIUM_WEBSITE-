@@ -350,7 +350,7 @@ export default function ProductHero({ config }: ProductHeroProps) {
   const photoShiftY = reduceMotion || isMobile ? 0 : pointer.y * 6;
   const copyShiftX = reduceMotion || isMobile ? 0 : pointer.x * -4;
 
-  if (config.layout === "commercial-hub") {
+  if (config.layout === "commercial-hub" && !config.fullbleedHeroSrc) {
     return <CommercialHubHero config={config} photo={heroPhoto ?? null} />;
   }
 

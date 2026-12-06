@@ -197,7 +197,7 @@ export default function ProductHeroStatic({ config: source }: { config: HeroConf
       }
     : registered;
 
-  if (config.layout === "commercial-hub") {
+  if (config.layout === "commercial-hub" && !config.fullbleedHeroSrc) {
     return (
       <section
         className="pilot-hub-hero pilot-product-hero relative overflow-hidden border-b border-border bg-offwhite lg:min-h-[640px] lg:bg-charcoal"
