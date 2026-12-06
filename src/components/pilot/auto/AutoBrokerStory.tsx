@@ -21,7 +21,7 @@ export default function AutoBrokerStory() {
             >
               Why a broker?
             </h2>
-            <p className="mx-auto mt-4 max-w-2xl text-[15px] leading-relaxed text-secondary sm:text-base lg:text-lg">
+            <p className="mx-auto mt-4 max-w-2xl text-[15px] leading-relaxed text-charcoal sm:text-base lg:text-lg">
               One relationship. Multiple markets. Coverage explained in plain
               language.
             </p>

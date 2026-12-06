@@ -3,7 +3,8 @@
 /*
   Brand palette — do not introduce other primary colors without asking.
   - Gold (#D0AD26): headlines, accents, buttons
-  - Gold dark (#B8940F): small text / links on light backgrounds
+  - Gold dark (#B8940F): button hover
+  - Gold ink (#6E5206): small text and links on light backgrounds
   - Charcoal (#202728): dark surfaces, primary text
   - Off-white (#FAFAF8): primary page background
   - Secondary (#726F66): supporting body text
@@ -15,6 +16,7 @@
   --foreground: #202728;
   --brand-gold: #d0ad26;
   --brand-gold-dark: #b8940f;
+  --brand-gold-ink: #6e5206;
   --brand-charcoal: #202728;
   --brand-offwhite: #fafaf8;
   --brand-white: #ffffff;
@@ -26,7 +28,7 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-gold: var(--brand-gold);
-  --color-gold-dark: var(--brand-gold-dark);
+  --color-gold-dark: var(--brand-gold-ink);
   --color-charcoal: var(--brand-charcoal);
   --color-offwhite: var(--brand-offwhite);
   --color-white: var(--brand-white);
@@ -235,10 +237,17 @@ th {
 
 .reveal-on-scroll {
   opacity: 0;
-  transform: translateY(14px);
+  transform: translateY(16px);
   transition:
     opacity 450ms ease-out,
     transform 450ms ease-out;
+}
+
+@media (scripting: none) {
+  .reveal-on-scroll {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 .reveal-on-scroll.is-revealed {
@@ -633,12 +642,13 @@ th {
 
 .carrier-marquee-track {
   display: flex;
+  flex-wrap: nowrap;
   align-items: center;
   width: max-content;
   will-change: transform;
   backface-visibility: hidden;
   transform: translate3d(0, 0, 0);
-  animation: carrier-marquee-scroll 80s linear infinite;
+  animation: carrier-marquee-scroll 35s linear infinite;
 }
 
 .partner-logo-card img {
@@ -676,6 +686,15 @@ th {
 
 .carrier-marquee-segment {
   flex: 0 0 auto;
+  flex-wrap: nowrap;
+  /* Matches the logo gap so the duplicated set meets the first with no jump. */
+  padding-right: 2.25rem;
+}
+
+@media (min-width: 1024px) {
+  .carrier-marquee-segment {
+    padding-right: 3.5rem;
+  }
 }
 
 .carrier-static-grid {
@@ -857,14 +876,23 @@ th {
   .gold-ticker-track,
   .carrier-marquee-track {
     animation: none !important;
+    transform: none !important;
   }
 
   .carrier-marquee {
+    overflow-x: auto;
+    mask-image: none;
+    -webkit-mask-image: none;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-x;
+  }
+
+  .carrier-marquee-segment--clone {
     display: none !important;
   }
 
   .carrier-static-grid {
-    display: grid !important;
+    display: none !important;
   }
 
   .hero-coverage-float {

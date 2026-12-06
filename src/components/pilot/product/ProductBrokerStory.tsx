@@ -25,7 +25,7 @@ export default function ProductBrokerStory({ steps }: ProductBrokerStoryProps) {
             >
               Why a broker?
             </h2>
-            <p className="mx-auto mt-4 max-w-2xl text-[15px] leading-relaxed text-secondary sm:text-base lg:text-lg">
+            <p className="mx-auto mt-4 max-w-2xl text-[15px] leading-relaxed text-charcoal sm:text-base lg:text-lg">
               One relationship. Multiple markets. Coverage explained in plain language.
             </p>
           </div>
@@ -56,15 +56,15 @@ export default function ProductBrokerStory({ steps }: ProductBrokerStoryProps) {
             />
           </svg>
 
-          <ol className="pilot-product-broker-steps">
+          <ol className="pilot-product-broker-steps" role="list">
             {steps.map((step, index) => (
-              <RevealOnScroll key={step.id}>
-                <li className="pilot-product-broker-step">
+              <li key={step.id} className="pilot-product-broker-step" role="listitem">
+                <RevealOnScroll>
                   <span className="pilot-product-broker-node">{index + 1}</span>
                   <h3 className="pilot-product-broker-step-title">{step.label}</h3>
                   <p className="pilot-product-broker-step-detail">{step.detail}</p>
-                </li>
-              </RevealOnScroll>
+                </RevealOnScroll>
+              </li>
             ))}
           </ol>
         </div>

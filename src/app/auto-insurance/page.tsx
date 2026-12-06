@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import PilotAutoPage from "@/components/pilot/PilotAutoPage";
-import { resolveImageSlot } from "@/lib/photography/resolve-image-slot";
+import {
+  resolveFullbleedHero,
+  resolveImageSlot,
+} from "@/lib/photography/resolve-image-slot";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
@@ -11,5 +14,9 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 export default function AutoInsurancePage() {
-  return <PilotAutoPage heroSrc={resolveImageSlot("AU1")} />;
+  return (
+    <PilotAutoPage
+      heroSrc={resolveFullbleedHero("auto-insurance") ?? resolveImageSlot("AU1")}
+    />
+  );
 }

@@ -15,6 +15,14 @@ export function resolveImageSlot(id: ImageSlotId): string | null {
   return resolvePublicImage(slot.filename);
 }
 
+/** Public URL when `public/images/heroes/<slug>.webp` exists, otherwise null. */
+export function resolveFullbleedHero(slug: string): string | null {
+  const relative = path.join("heroes", `${slug}.webp`);
+  const absolute = path.join(process.cwd(), "public", "images", relative);
+  if (!fs.existsSync(absolute)) return null;
+  return `/images/heroes/${slug}.webp`;
+}
+
 /** Public URL when `public/images/<filename>` exists, otherwise null. */
 export function resolvePublicImage(filename: string): string | null {
   const absolute = path.join(process.cwd(), "public", "images", filename);

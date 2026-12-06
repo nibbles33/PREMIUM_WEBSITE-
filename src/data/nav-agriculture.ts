@@ -20,17 +20,12 @@ export const agricultureNavLinks: NavLink[] = [
   {
     label: "Agriculture Overview",
     href: "/agriculture/",
-    description: "Farm, crop, livestock, greenhouse, and equipment coverage.",
+    description: "Farm, livestock, greenhouse, and equipment coverage.",
   },
   {
     label: "Farm Insurance",
     href: "/farm-insurance/",
     description: "Farm property, buildings, machinery, and liability packages.",
-  },
-  {
-    label: "Crop Insurance",
-    href: "/crop-insurance/",
-    description: "Agricorp Production Insurance referral and farm package context.",
   },
   {
     label: "Livestock / Animal Insurance",

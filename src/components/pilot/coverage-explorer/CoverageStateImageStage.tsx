@@ -64,7 +64,8 @@ export default function CoverageStateImageStage({
   const aspectRatio = sceneWidth / sceneHeight;
   const stackRef = useRef<HTMLDivElement>(null);
 
-  usePreloadCoverageStateImages(Object.values(stateImagesByCoverageId), true);
+  // The stage sits below the fold. Preloading every state file here pulled
+  // multi-megabyte PNGs onto the first paint and made one of them the LCP.
 
   const motionPreloadUrls = useMemo(() => {
     if (!motionRecipes) return [];
@@ -257,8 +258,8 @@ export default function CoverageStateImageStage({
           width={sceneWidth}
           height={sceneHeight}
           sizes={sizes}
-          quality={90}
-          priority
+          quality={75}
+          loading="lazy"
           className="pilot-ce-state-image pilot-ce-state-image--current"
           style={{
             ...containImageStyle,

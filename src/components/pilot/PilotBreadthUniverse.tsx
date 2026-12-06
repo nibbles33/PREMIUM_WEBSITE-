@@ -32,7 +32,7 @@ function YepMediaTile({
       href={item.href}
       data-track="yep_tile_click"
       data-track-product-slug={getPhotographySlugFromHref(item.href) || item.href.replace(/^\/|\/$/g, "")}
-      className="pilot-yep-tile group flex shrink-0 items-center gap-3.5 rounded-xl border border-white/15 bg-charcoal/85 py-2.5 pl-2.5 pr-5 backdrop-blur-sm transition-[border-color,box-shadow,transform] duration-200 hover:border-gold/50 hover:shadow-[0_10px_28px_rgba(208,173,38,0.18)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold sm:gap-4 sm:py-3 sm:pl-3 sm:pr-6"
+      className="pilot-yep-tile wow-card group flex shrink-0 items-center gap-3.5 rounded-xl border border-white/15 bg-charcoal py-2.5 pl-2.5 pr-5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold sm:gap-4 sm:py-3 sm:pl-3 sm:pr-6"
     >
       <span className="relative h-16 w-[5.5rem] shrink-0 overflow-hidden rounded-lg sm:h-[4.75rem] sm:w-24">
         {src ? (
@@ -64,7 +64,7 @@ export default function PilotBreadthUniverse({
 
   return (
     <section
-      className="pilot-section-yep relative overflow-hidden border-t border-charcoal bg-charcoal py-10 sm:py-12 lg:py-14"
+      className="pilot-section-yep relative overflow-hidden border-t border-border bg-[#FAFAF8] py-10 sm:py-12 lg:py-14"
       aria-labelledby="pilot-yep-heading"
     >
       <div
@@ -81,13 +81,13 @@ export default function PilotBreadthUniverse({
           <div className="mx-auto max-w-2xl text-center">
             <h2
               id="pilot-yep-heading"
-              className="text-[2rem] font-medium leading-[1.05] tracking-[-0.03em] text-white sm:text-4xl"
+              className="text-[2rem] font-medium leading-[1.05] tracking-[-0.03em] text-charcoal sm:text-4xl"
             >
               Yep.
               <br />
               We insure that too.
             </h2>
-            <p className="mt-3 text-[15px] leading-relaxed text-white/65 sm:text-base">
+            <p className="mt-3 text-[15px] leading-relaxed text-secondary sm:text-base">
               Your car. Your boat. Your business. Your daughter&apos;s wedding.
               Yep — there&apos;s a lot we can help protect.
             </p>

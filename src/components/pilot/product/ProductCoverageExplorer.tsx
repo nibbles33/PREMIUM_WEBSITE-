@@ -1,16 +1,19 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
-import ProductCoverageVisualStage from "@/components/pilot/product/ProductCoverageVisualStage";
 import PremiumGoldCTA from "@/components/pilot/PremiumGoldCTA";
 import RevealOnScroll from "@/components/RevealOnScroll";
-import { getContractorsStateImagePreloadUrls } from "@/data/coverage-explorer/contractors-coverage-state-images";
-import { getRestaurantStateImagePreloadUrls } from "@/data/coverage-explorer/restaurant-coverage-state-images";
-import { usePreloadCoverageStateImages } from "@/hooks/usePreloadCoverageStateImages";
+import { coverageIcon } from "@/components/pilot/coverage-icons";
 import { useCoverageTabKeyboard } from "@/hooks/useCoverageTabKeyboard";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import { track } from "@/lib/analytics";
 import type { PilotProductPageConfig } from "@/types/pilot-product";
+
+const ProductCoverageVisualStage = dynamic(
+  () => import("@/components/pilot/product/ProductCoverageVisualStage"),
+  { ssr: false },
+);
 
 type ProductCoverageExplorerProps = {
   config: Pick<
@@ -35,32 +38,23 @@ export default function ProductCoverageExplorer({ config }: ProductCoverageExplo
   const reduceMotion = usePrefersReducedMotion();
   const [activeId, setActiveId] = useState(config.coverageItems[0]?.id ?? "");
   const [hasImageInteracted, setHasImageInteracted] = useState(false);
-  const isStateImageExplorer =
-    config.coverageExplorer?.sceneMode === "coverage-state-images";
   const usesInteractionGate = config.slug === "restaurant-insurance";
-  const [preloadEnabled, setPreloadEnabled] = useState(false);
-
-  const stateImagePreloadUrls =
-    config.slug === "restaurant-insurance"
-      ? getRestaurantStateImagePreloadUrls()
-      : config.slug === "contractors-insurance"
-        ? getContractorsStateImagePreloadUrls()
-        : [];
-
-  usePreloadCoverageStateImages(stateImagePreloadUrls, preloadEnabled);
+  const [stageReady, setStageReady] = useState(false);
 
   useEffect(() => {
-    if (!isStateImageExplorer || !sectionRef.current) return;
     const node = sectionRef.current;
+    if (!node) return;
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry?.isIntersecting) setPreloadEnabled(true);
+        if (!entry?.isIntersecting) return;
+        setStageReady(true);
+        observer.disconnect();
       },
-      { rootMargin: "240px 0px", threshold: 0.05 },
+      { rootMargin: "0px", threshold: 0.2 },
     );
     observer.observe(node);
     return () => observer.disconnect();
-  }, [isStateImageExplorer]);
+  }, []);
 
   const selectCoverage = useCallback(
     (id: string) => {
@@ -80,7 +74,7 @@ export default function ProductCoverageExplorer({ config }: ProductCoverageExplo
     config.coverageItems[0];
   const detailTitle = active.detailTitle ?? active.title;
   const detailDescription = active.detailDescription ?? active.detail;
-  const ActiveIcon = active.icon;
+  const ActiveIcon = coverageIcon(active.icon);
   const handleTabKeyDown = useCoverageTabKeyboard(
     config.coverageItems,
     activeId,
@@ -121,13 +115,20 @@ export default function ProductCoverageExplorer({ config }: ProductCoverageExplo
                   : "max-w-full sm:max-w-lg lg:max-w-xl"
               }`}
             >
-              <ProductCoverageVisualStage
-                active={active}
-                accentColor={config.accentColor}
-                explorer={config.coverageExplorer}
-                hasImageInteracted={hasImageInteracted}
-                coveragePhotoSrc={config.coveragePhotoSrc}
-              />
+              {stageReady ? (
+                <ProductCoverageVisualStage
+                  active={active}
+                  accentColor={config.accentColor}
+                  explorer={config.coverageExplorer}
+                  hasImageInteracted={hasImageInteracted}
+                  coveragePhotoSrc={config.coveragePhotoSrc}
+                />
+              ) : (
+                <div
+                  className="aspect-[16/10] w-full rounded-xl bg-[#F3EBD4]"
+                  aria-hidden
+                />
+              )}
               {config.coverageExplorer?.sceneNote ? (
                 <p className="pilot-product-explorer-scene-note mt-3 text-center text-[12px] leading-snug text-secondary sm:text-[13px]">
                   {config.coverageExplorer.sceneNote}
@@ -167,7 +168,7 @@ export default function ProductCoverageExplorer({ config }: ProductCoverageExplo
             aria-label={config.coverageExplorerLabel}
           >
             {config.coverageItems.map((item, index) => {
-              const Icon = item.icon;
+              const Icon = coverageIcon(item.icon);
               const isActive = item.id === activeId;
               return (
                 <RevealOnScroll key={item.id}>

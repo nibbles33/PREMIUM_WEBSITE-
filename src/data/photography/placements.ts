@@ -323,7 +323,7 @@ export const photographyPlacements: PhotographyPlacement[] = [
   {
     slug: "crop-insurance",
     category: "commercial",
-    route: "/crop-insurance/",
+    route: "/farm-insurance/#crop-inputs",
     src: "/images/photography/commercial/crop-insurance.webp",
     alt: "Rows of healthy soybean plants stretching toward a treeline at golden hour",
     confidence: "HIGH",

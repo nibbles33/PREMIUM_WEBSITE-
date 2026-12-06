@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { coverageIcon } from "@/components/pilot/coverage-icons";
 import RevealOnScroll from "@/components/RevealOnScroll";
 import type { ProductCoverageItem } from "@/types/pilot-product";
 
@@ -35,7 +36,7 @@ export default function CommercialHubCategorySection({
 
         <ul className="mt-10 grid grid-cols-1 gap-3 sm:mt-12 sm:grid-cols-2 sm:gap-4 lg:grid-cols-2 lg:gap-5 xl:grid-cols-4">
           {categories.map((category) => {
-            const Icon = category.icon;
+            const Icon = coverageIcon(category.icon);
             const href = category.href ?? "#";
             return (
               <li key={category.id}>

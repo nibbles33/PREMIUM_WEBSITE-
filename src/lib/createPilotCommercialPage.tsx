@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
-import PilotCommercialPage from "@/components/pilot/product/PilotCommercialPage";
+import Header from "@/components/Header";
+import PilotProductPage from "@/components/pilot/product/PilotProductPage";
+import ProductHeroStatic from "@/components/pilot/product/ProductHeroStatic";
+import { getPilotCommercialConfig } from "@/data/pilot-commercial-registry";
 import {
+  resolveFullbleedHero,
   resolveImageSlot,
   resolvePageImageSlots,
 } from "@/lib/photography/resolve-image-slot";
@@ -37,13 +41,6 @@ const greenhouseMetadata: Metadata = buildPageMetadata({
   path: "/greenhouse-agribusiness-insurance/",
 });
 
-const cropMetadata: Metadata = buildPageMetadata({
-  title: "Crop Insurance & Agricorp Referral | Premium Insurance Brokers",
-  description:
-    "Ontario crop Production Insurance is delivered by Agricorp. Premium Insurance Brokers explains the distinction and helps with private farm package coverages we can place.",
-  path: "/crop-insurance/",
-});
-
 const livestockMetadata: Metadata = buildPageMetadata({
   title:
     "Livestock & Animal Insurance in Windsor-Essex | Premium Insurance Brokers",
@@ -65,7 +62,6 @@ function metadataForSlug(slug: string): Metadata {
   if (slug === "bonding-insurance") return bondingMetadata;
   if (slug === "farm-insurance") return farmMetadata;
   if (slug === "greenhouse-agribusiness-insurance") return greenhouseMetadata;
-  if (slug === "crop-insurance") return cropMetadata;
   if (slug === "livestock-insurance") return livestockMetadata;
   if (slug === "farm-equipment-insurance") return farmEquipmentMetadata;
 
@@ -96,8 +92,19 @@ export function createPilotCommercialPageExports(slug: string) {
   function Page() {
     const slots = resolvePageImageSlots(slug);
     const relatedAutoPhotoSrc = resolveImageSlot("AU2") ?? undefined;
+    const fullbleedHeroSrc = resolveFullbleedHero(slug) ?? undefined;
+    const config = {
+      ...getPilotCommercialConfig(slug),
+      ...slots,
+      relatedAutoPhotoSrc,
+      fullbleedHeroSrc,
+    };
     return (
-      <PilotCommercialPage slug={slug} {...slots} relatedAutoPhotoSrc={relatedAutoPhotoSrc} />
+      <>
+        <Header />
+        <ProductHeroStatic config={config} />
+        <PilotProductPage config={config} skipHero skipHeader />
+      </>
     );
   }
 

@@ -1,5 +1,10 @@
 /* Premium cookie consent UI — scoped .pib-consent-* */
 
+/* Hide the banner before first paint when a choice is already stored. */
+html.pib-consent-set .pib-consent-banner {
+  display: none;
+}
+
 .pib-consent-banner {
   position: fixed;
   left: 0;
@@ -157,7 +162,7 @@
   }
 
   body:has(.pib-consent-banner) {
-    padding-bottom: var(--pib-consent-banner-height, 170px);
+    padding-bottom: 8.5rem;
   }
 }
 

@@ -148,7 +148,6 @@ export const businessNavCategories: BusinessNavCategory[] = [
     role: "industry",
     links: [
       { label: "Farm Insurance", href: "/farm-insurance/" },
-      { label: "Crop Insurance", href: "/crop-insurance/" },
       { label: "Livestock / Animal Insurance", href: "/livestock-insurance/" },
       { label: "Greenhouse & Nursery", href: "/greenhouse-agribusiness-insurance/" },
       { label: "Farm Equipment Coverage", href: "/farm-equipment-insurance/" },

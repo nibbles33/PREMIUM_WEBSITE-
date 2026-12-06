@@ -2,7 +2,6 @@
 
 import CommercialHubCategorySection from "@/components/CommercialHubCategorySection";
 import CommercialHubIndustryGrid from "@/components/CommercialHubIndustryGrid";
-import CommercialHubSectorIndex from "@/components/CommercialHubSectorIndex";
 import Header from "@/components/Header";
 import ProductBrokerStory from "@/components/pilot/product/ProductBrokerStory";
 import ProductConsiderations from "@/components/pilot/product/ProductConsiderations";
@@ -12,15 +11,33 @@ import ProductHero from "@/components/pilot/product/ProductHero";
 import ProductRelatedProducts from "@/components/pilot/product/ProductRelatedProducts";
 import PremiumProductFAQ from "@/components/pilot/auto/PremiumProductFAQ";
 import RevealOnScroll from "@/components/RevealOnScroll";
+import { presentHeroCopy } from "@/lib/wow/hero-lead";
 import type { PilotProductPageConfig } from "@/types/pilot-product";
+
+const WOW_SLUGS = new Set([
+  "commercial-auto-insurance",
+  "contractors-insurance",
+  "restaurant-insurance",
+]);
 
 type PilotProductPageProps = {
   config: PilotProductPageConfig;
+  /** The server route already painted the hero, so this client tree must not render a second one. */
+  skipHero?: boolean;
+  /** Header is rendered by the server route, ahead of the static hero. */
+  skipHeader?: boolean;
 };
 
-export default function PilotProductPage({ config }: PilotProductPageProps) {
+export default function PilotProductPage({
+  config: source,
+  skipHero = false,
+  skipHeader = false,
+}: PilotProductPageProps) {
+  const copy = presentHeroCopy(source);
+  const config = { ...source, ...copy };
   const isCommercialHub = config.layout === "commercial-hub";
   const hasCoverage = config.coverageItems.length > 0;
+  const wow = WOW_SLUGS.has(config.slug);
 
   return (
     <>
@@ -28,9 +45,9 @@ export default function PilotProductPage({ config }: PilotProductPageProps) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(config.jsonLd) }}
       />
-      <Header />
-      <main>
-        <ProductHero config={config} />
+      {skipHeader ? null : <Header />}
+      <main className={wow ? "wow-scope" : undefined}>
+        {skipHero ? null : <ProductHero config={config} />}
 
         {config.introBelowHero ? (
           <section className="border-b border-border bg-white py-8 sm:py-10">
@@ -40,6 +57,25 @@ export default function PilotProductPage({ config }: PilotProductPageProps) {
                   {config.introBelowHero}
                 </p>
               </RevealOnScroll>
+            </div>
+          </section>
+        ) : null}
+
+        {config.slug === "farm-insurance" ? (
+          <section className="farm-crop-inputs border-b border-border bg-white py-10 sm:py-12">
+            <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:max-w-4xl">
+              <h2
+                id="crop-inputs"
+                className="text-[1.55rem] font-medium tracking-[-0.025em] text-charcoal sm:text-[1.75rem]"
+              >
+                Crop inputs and stored crops
+              </h2>
+              <p className="mt-3 text-[15px] leading-relaxed text-secondary sm:text-base">
+                Many farm packages can protect crop inputs — seed, fertilizer and
+                chemicals — and harvested crops in storage, as part of your farm
+                insurance program. These options don&apos;t cover standing-crop yield
+                loss. Ask a broker which insurers and limits fit your operation.
+              </p>
             </div>
           </section>
         ) : null}
@@ -68,7 +104,6 @@ export default function PilotProductPage({ config }: PilotProductPageProps) {
               />
             ) : null}
             <CommercialHubIndustryGrid />
-            <CommercialHubSectorIndex />
           </>
         ) : null}
         {!isCommercialHub && hasCoverage ? (

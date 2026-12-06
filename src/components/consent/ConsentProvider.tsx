@@ -43,24 +43,42 @@ type ConsentContextValue = {
 
 const ConsentContext = createContext<ConsentContextValue | null>(null);
 
-function applyVendors(record: ConsentRecord) {
+function applyConsentState(record: ConsentRecord) {
   ensureGtagStub();
   applyConsentMode(record.analytics);
   setAnalyticsConsentGranted(record.analytics);
-  // GTM may load with denied consent (Consent Mode); tags wait for grant.
-  loadGoogleTagManager();
-  if (record.experience) {
-    loadClarity();
-    grantClarityConsent();
-  } else {
-    revokeClarityConsent();
-  }
+  if (!record.experience) revokeClarityConsent();
+}
+
+/** GTM and Clarity stay off the first-paint network so they don't queue behind the hero. */
+function scheduleNonEssentialScripts(load: () => void) {
+  const start = () => {
+    const idle = window.requestIdleCallback;
+    if (typeof idle === "function") {
+      idle(load, { timeout: 2000 });
+      return;
+    }
+    window.setTimeout(load, 1);
+  };
+  if (document.readyState === "complete") start();
+  else window.addEventListener("load", start, { once: true });
+}
+
+function applyVendors(record: ConsentRecord) {
+  applyConsentState(record);
+  scheduleNonEssentialScripts(() => {
+    loadGoogleTagManager();
+    if (record.experience) {
+      loadClarity();
+      grantClarityConsent();
+    }
+  });
 }
 
 export function ConsentProvider({ children }: { children: ReactNode }) {
   const [record, setRecord] = useState<ConsentRecord | null>(null);
-  const [uiMode, setUiMode] = useState<ConsentUiMode>("hidden");
-  const [ready, setReady] = useState(false);
+  // Present in the first HTML so it cannot pop in later and replace the LCP.
+  const [uiMode, setUiMode] = useState<ConsentUiMode>("banner");
 
   useEffect(() => {
     ensureGtagStub();
@@ -72,11 +90,10 @@ export function ConsentProvider({ children }: { children: ReactNode }) {
     } else {
       setAnalyticsConsentGranted(false);
       applyConsentMode(false);
-      // Load GTM with denied Consent Mode so tags remain gated.
-      loadGoogleTagManager();
+      // Consent defaults are already denied. Load GTM after first paint.
+      scheduleNonEssentialScripts(() => loadGoogleTagManager());
       setUiMode("banner");
     }
-    setReady(true);
   }, []);
 
   useEffect(() => {
@@ -120,7 +137,7 @@ export function ConsentProvider({ children }: { children: ReactNode }) {
   const value = useMemo(
     () => ({
       record,
-      uiMode: ready ? uiMode : "hidden",
+      uiMode,
       acceptAll,
       rejectNonEssential,
       savePreferences,
@@ -130,7 +147,6 @@ export function ConsentProvider({ children }: { children: ReactNode }) {
     [
       record,
       uiMode,
-      ready,
       acceptAll,
       rejectNonEssential,
       savePreferences,

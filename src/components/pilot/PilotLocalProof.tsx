@@ -69,7 +69,7 @@ export default function PilotLocalProof() {
   return (
     <section
       id="awards-heading"
-      className="pilot-section-awards relative overflow-hidden border-t border-border bg-[#FBF5E5] py-12 sm:py-14 lg:py-[4.25rem]"
+      className="pilot-section-awards relative overflow-hidden border-t border-border bg-[#FAFAF8] py-12 sm:py-14 lg:py-[4.25rem]"
       aria-labelledby="pilot-local-heading"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 xl:max-w-7xl">

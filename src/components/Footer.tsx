@@ -25,7 +25,6 @@ const businessLinks = [
 const agricultureLinks = [
   { label: "Agriculture Overview", href: "/agriculture/" },
   { label: "Farm Insurance", href: "/farm-insurance/" },
-  { label: "Crop Insurance", href: "/crop-insurance/" },
   { label: "Livestock Insurance", href: "/livestock-insurance/" },
   { label: "Greenhouse & Nursery", href: "/greenhouse-agribusiness-insurance/" },
   { label: "Farm Equipment", href: "/farm-equipment-insurance/" },

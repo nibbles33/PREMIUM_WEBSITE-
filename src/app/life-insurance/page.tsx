@@ -5,7 +5,7 @@ import PersonalProductRoute from "@/components/pilot/product/PersonalProductRout
 export const metadata: Metadata = buildPageMetadata({
   title: "Life Insurance Guidance in Windsor-Essex | Premium Insurance Brokers",
   description:
-    "Life insurance inquiry coordination for Windsor-Essex — Premium connects you with licensed life-insurance professionals through Oracle/head office.",
+    "Life insurance inquiry coordination for Windsor-Essex — Premium connects you with licensed life-insurance professionals through Oracle RMS.",
   path: "/life-insurance/",
 });
 

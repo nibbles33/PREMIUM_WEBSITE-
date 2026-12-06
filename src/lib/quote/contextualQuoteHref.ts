@@ -17,7 +17,7 @@ const QUOTE_COMMERCIAL_VEHICLES = "/get-a-quote?type=commercial-vehicles";
  *
  * Excludes:
  * - commercial-insurance (hub — keep generic)
- * - agriculture hub / crop-insurance (Agricorp referral — keep generic)
+ * - agriculture hub (keep generic)
  */
 const PATH_QUOTE_ALLOWLIST: Readonly<Record<string, string>> = {
   // Agriculture product pages (supported quote params only)
