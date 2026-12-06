@@ -1111,11 +1111,6 @@ export const commercialProductBatchAPages: ProductPageContent[] = [
         description:
           "Umbrellas usually will not replace professional liability, pollution, or cyber when those are excluded or never written underlying.",
       },
-      {
-        title: "Illustration is not the policy form",
-        description:
-          "The scene shows premises and vehicles that can sit under a commercial umbrella. It does not depict wording, follow-form terms, or an additional limit. The issued form still controls.",
-      },
     ],
     relatedLinks: [
       { label: "Small Business", href: "/small-business-insurance/" },

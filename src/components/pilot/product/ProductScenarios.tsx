@@ -2,20 +2,19 @@ import { AlertTriangle } from "lucide-react";
 import PremiumGoldCTA from "@/components/pilot/PremiumGoldCTA";
 import ProductScenariosSwitch from "@/components/pilot/product/ProductScenariosSwitch";
 import {
-  scenarioCta,
   scenarioEyebrow,
-  scenarioFinePrint,
-  scenarioSubtitle,
+  scenarioPresentation,
   scenariosFor,
   type Scenario,
+  type ScenarioPresentation,
 } from "@/data/scenarios";
 
 function ScenarioAnswer({
-  slug,
   scenario,
+  presentation,
 }: {
-  slug: string;
   scenario: Scenario;
+  presentation: ScenarioPresentation;
 }) {
   return (
     <div className="pilot-scenarios-card">
@@ -38,10 +37,10 @@ function ScenarioAnswer({
           </p>
         </div>
       ) : null}
-      <PremiumGoldCTA href={`/contact/?intent=broker&topic=${slug}`}>
-        {scenarioCta}
+      <PremiumGoldCTA href={presentation.href}>
+        {presentation.cta}
       </PremiumGoldCTA>
-      <p className="pilot-scenarios-fine">{scenarioFinePrint}</p>
+      <p className="pilot-scenarios-fine">{presentation.finePrint}</p>
     </div>
   );
 }
@@ -51,6 +50,7 @@ export default function ProductScenarios({ slug }: { slug: string }) {
   const page = scenariosFor(slug);
   if (!page) return null;
 
+  const presentation = scenarioPresentation(slug);
   const tabs = page.scenarios.map((scenario, index) => ({
     id: `${slug}-${index + 1}`,
     icon: scenario.icon,
@@ -64,13 +64,13 @@ export default function ProductScenarios({ slug }: { slug: string }) {
         <h2 id={`scenarios-${slug}`} className="pilot-scenarios-title">
           {page.title}
         </h2>
-        <p className="pilot-scenarios-subtitle">{scenarioSubtitle}</p>
+        <p className="pilot-scenarios-subtitle">{presentation.subtitle}</p>
         <ProductScenariosSwitch tabs={tabs}>
           {page.scenarios.map((scenario, index) => (
             <ScenarioAnswer
               key={tabs[index].id}
-              slug={slug}
               scenario={scenario}
+              presentation={presentation}
             />
           ))}
         </ProductScenariosSwitch>

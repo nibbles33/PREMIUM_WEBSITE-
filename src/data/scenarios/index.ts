@@ -7,6 +7,7 @@ import batch6 from "./batch6.json";
 import batch7 from "./batch7.json";
 import batch8 from "./batch8.json";
 import batch9 from "./batch9.json";
+import { SPECIALIST_PRODUCT_HREFS } from "@/lib/quote/entry";
 
 export type Scenario = {
   icon: string;
@@ -46,9 +47,71 @@ const data = {
 } as ScenarioFile;
 
 export const scenarioEyebrow = data.eyebrow;
-export const scenarioSubtitle = data.subtitle;
-export const scenarioFinePrint = data.finePrint;
-export const scenarioCta = data.cta;
+
+const PERSONAL_SCENARIO_SLUGS = new Set([
+  "home-insurance",
+  "auto-insurance",
+  "condo-insurance",
+  "tenant-insurance",
+  "landlord-insurance",
+  "cottage-insurance",
+  "boat-insurance",
+  "motorcycle-insurance",
+  "mobile-home-insurance",
+  "personal-umbrella-insurance",
+  "home-sharing-insurance",
+  "group-home-auto-insurance",
+  "travel-insurance",
+]);
+
+const LIFE_SCENARIO_SLUGS = new Set([
+  "life-insurance",
+  "term-life-insurance",
+  "whole-life-insurance",
+  "universal-life-insurance",
+  "disability-insurance",
+  "group-benefits",
+]);
+
+const PERSONAL_SUBTITLE =
+  "Pick a situation. A broker matches the coverage to your situation.";
+const LIFE_SUBTITLE =
+  "Pick a situation. A licensed specialist can walk you through the options.";
+const LIFE_CTA = "Start an inquiry";
+const LIFE_FINE_PRINT =
+  "Product availability and underwriting depend on the insurer. This isn't financial advice.";
+
+export type ScenarioPresentation = {
+  subtitle: string;
+  cta: string;
+  finePrint: string;
+  href: string;
+};
+
+export function scenarioPresentation(slug: string): ScenarioPresentation {
+  if (LIFE_SCENARIO_SLUGS.has(slug)) {
+    return {
+      subtitle: LIFE_SUBTITLE,
+      cta: LIFE_CTA,
+      finePrint: LIFE_FINE_PRINT,
+      href: SPECIALIST_PRODUCT_HREFS[slug] ?? "/contact/?inquiry=life",
+    };
+  }
+  if (PERSONAL_SCENARIO_SLUGS.has(slug)) {
+    return {
+      subtitle: PERSONAL_SUBTITLE,
+      cta: data.cta,
+      finePrint: data.finePrint,
+      href: `/contact/?intent=broker&topic=${slug}`,
+    };
+  }
+  return {
+    subtitle: data.subtitle,
+    cta: data.cta,
+    finePrint: data.finePrint,
+    href: `/contact/?intent=broker&topic=${slug}`,
+  };
+}
 
 export function scenariosFor(slug: string): ScenarioPage | null {
   return data.pages[slug] ?? null;
