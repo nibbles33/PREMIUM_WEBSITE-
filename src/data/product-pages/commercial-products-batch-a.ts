@@ -1167,7 +1167,7 @@ export const commercialProductBatchAPages: ProductPageContent[] = [
       "Equipment breakdown insurance for Windsor-Essex and Ontario businesses — mechanical and electrical breakdown of equipment distinct from named-peril commercial property. Not guaranteed.",
     headline: "Equipment Breakdown Insurance",
     subhead:
-      "Equipment breakdown insurance (often called boiler and machinery coverage) can help address certain sudden and accidental mechanical or electrical breakdown of covered equipment — from boilers and pressure vessels to production machinery and building systems — for Windsor-Essex and Ontario operations. It is not the same as commercial property insurance for fire, wind, or theft, though the two are often coordinated. In-page Coverage Explorer facets named equipment-breakdown on other product pages remain orientation tools on those pages; this route is the dedicated product explanation. Availability and wording vary; coverage is not guaranteed.",
+      "Equipment breakdown insurance (often called boiler and machinery coverage) can help address certain sudden and accidental mechanical or electrical breakdown of covered equipment — from boilers and pressure vessels to production machinery and building systems — for Windsor-Essex and Ontario operations. It is not the same as commercial property insurance for fire, wind, or theft, though the two are often coordinated. Availability and wording vary; coverage is not guaranteed.",
     quoteHref: QUOTE_BUSINESS,
     quoteLabel: "Get an Equipment Breakdown Quote",
     photographySlug: "equipment-breakdown-insurance",
@@ -1231,11 +1231,6 @@ export const commercialProductBatchAPages: ProductPageContent[] = [
         title: "Maintenance and inspection",
         description:
           "Jurisdictional boiler inspections and maintenance logs often matter. Risk-management practices support insurability discussions; they do not guarantee coverage.",
-      },
-      {
-        title: "Explorer facets on other pages",
-        description:
-          "Coverage Explorer tabs labeled equipment-breakdown on property, manufacturing, restaurant, and similar pages remain valid in-page facets. This route is the dedicated landing page for the product explanation.",
       },
       {
         title: "Valuation and replacement lead times",

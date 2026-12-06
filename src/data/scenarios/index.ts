@@ -2,6 +2,7 @@ import batch1 from "./batch1.json";
 import batch2 from "./batch2.json";
 import batch3 from "./batch3.json";
 import batch4 from "./batch4.json";
+import batch5 from "./batch5.json";
 
 export type Scenario = {
   icon: string;
@@ -27,7 +28,7 @@ type ScenarioFile = {
 
 const data = {
   ...batch1,
-  pages: { ...batch1.pages, ...batch2.pages, ...batch3, ...batch4 },
+  pages: { ...batch1.pages, ...batch2.pages, ...batch3, ...batch4, ...batch5 },
 } as ScenarioFile;
 
 export const scenarioEyebrow = data.eyebrow;
