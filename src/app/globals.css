@@ -235,6 +235,16 @@ th {
   outline-offset: 2px;
 }
 
+.finder-esc {
+  display: none;
+}
+
+@media (hover: hover) and (min-width: 769px) {
+  .finder-esc {
+    display: inline;
+  }
+}
+
 .reveal-on-scroll {
   opacity: 0;
   transform: translateY(16px);

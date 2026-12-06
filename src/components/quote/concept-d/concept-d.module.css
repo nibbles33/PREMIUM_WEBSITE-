@@ -46,7 +46,7 @@
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(180deg, rgba(18, 20, 20, 0.12) 0%, rgba(18, 20, 20, 0.02) 34%, rgba(18, 20, 20, 0.34) 62%, rgba(12, 14, 14, 0.78) 100%);
+    linear-gradient(180deg, rgba(18, 20, 20, 0.22) 0%, rgba(18, 20, 20, 0.08) 28%, rgba(12, 14, 14, 0.62) 58%, rgba(8, 10, 10, 0.9) 100%);
 }
 
 .copy {
@@ -61,11 +61,14 @@
 
 .kicker {
   margin: 0 0 0.7rem;
-  color: #e0c15a;
+  color: #fff;
   font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.18em;
   text-transform: uppercase;
+  text-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.92),
+    0 0 12px rgba(0, 0, 0, 0.75);
 }
 
 .display,
@@ -950,6 +953,8 @@ a.submit {
 
 .callout .kicker {
   margin-bottom: 0.15rem;
+  color: #e0c15a;
+  text-shadow: none;
 }
 
 .actions {
@@ -1178,6 +1183,7 @@ a.submit {
   .display,
   .displayWide {
     font-size: clamp(2.05rem, 8.4vw, 2.55rem);
+    letter-spacing: -0.012em;
   }
 
   .lede {
@@ -1198,7 +1204,7 @@ a.submit {
   :global(body:has(.pib-consent-banner)) .opening {
     height: calc(100dvh - var(--header) - 17.8rem);
     min-height: 0;
-    margin-bottom: 18rem;
+    margin-bottom: 0;
     padding-bottom: 0;
   }
 
