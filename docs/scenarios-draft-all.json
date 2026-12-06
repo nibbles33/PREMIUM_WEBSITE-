@@ -14,7 +14,7 @@
   ],
   "pages": {
     "commercial-insurance": {
-      "title": "Real Commercial insurance, built for your industry situations, and what may respond",
+      "title": "Real commercial situations, and what may respond",
       "scenarios": [
         {
           "icon": "home-x",
@@ -591,7 +591,7 @@
       ]
     },
     "trucking-insurance": {
-      "title": "Real Trucking Insurance for Ontario Motor Carriers situations, and what may respond",
+      "title": "Real Trucking situations, and what may respond",
       "scenarios": [
         {
           "icon": "alert-triangle",
@@ -816,7 +816,7 @@
       ]
     },
     "small-business-insurance": {
-      "title": "Real Small Business Insurance in Windsor-Essex situations, and what may respond",
+      "title": "Real Small Business situations, and what may respond",
       "scenarios": [
         {
           "icon": "user-exclamation",
@@ -2076,7 +2076,7 @@
       ]
     },
     "roofing-contractors-insurance": {
-      "title": "Real Roofing Contractors Insurance in Windsor-Essex situations, and what may respond",
+      "title": "Real Roofing Contractors situations, and what may respond",
       "scenarios": [
         {
           "icon": "user-exclamation",
@@ -2121,7 +2121,7 @@
       ]
     },
     "electrical-contractors-insurance": {
-      "title": "Real Electrical Contractors Insurance in Windsor-Essex situations, and what may respond",
+      "title": "Real Electrical Contractors situations, and what may respond",
       "scenarios": [
         {
           "icon": "user-exclamation",
@@ -2516,7 +2516,7 @@
       ]
     },
     "condo-insurance": {
-      "title": "Real Condo Insurance in Windsor-Essex situations, and what may respond",
+      "title": "Real Condo situations, and what may respond",
       "scenarios": [
         {
           "icon": "home-x",
@@ -2561,7 +2561,7 @@
       ]
     },
     "tenant-insurance": {
-      "title": "Real Tenant Insurance in Windsor-Essex situations, and what may respond",
+      "title": "Real Tenant situations, and what may respond",
       "scenarios": [
         {
           "icon": "home-x",
@@ -2606,7 +2606,7 @@
       ]
     },
     "landlord-insurance": {
-      "title": "Real Landlord Insurance in Windsor-Essex situations, and what may respond",
+      "title": "Real Landlord situations, and what may respond",
       "scenarios": [
         {
           "icon": "alert-triangle",
@@ -2651,7 +2651,7 @@
       ]
     },
     "motorcycle-insurance": {
-      "title": "Real Motorcycle Insurance in Windsor-Essex situations, and what may respond",
+      "title": "Real Motorcycle situations, and what may respond",
       "scenarios": [
         {
           "icon": "user-exclamation",
@@ -3255,7 +3255,7 @@
       ]
     },
     "auto-insurance": {
-      "title": "Real Car and auto situations, and what may respond",
+      "title": "Real auto situations, and what may respond",
       "scenarios": [
         {
           "icon": "car",
@@ -3339,7 +3339,7 @@
       ]
     },
     "personal": {
-      "title": "Real Personal situations, and what may respond",
+      "title": "Real personal situations, and what may respond",
       "scenarios": [
         {
           "icon": "alert-triangle",

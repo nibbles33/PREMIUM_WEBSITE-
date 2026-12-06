@@ -609,53 +609,6 @@ Answer: This page does not have another coverage card that says what may respond
 
 Source: No source on this page supports a coverage answer.
 
-### Real Commercial insurance, built for your industry situations, and what may respond
-
-`/commercial-insurance/`
-
-#### 1. A covered physical loss stops operations
-
-What happens: A covered physical loss stops operations.
-
-Coverage that may respond: Business Interruption
-
-Answer: Where purchased with property, may help replace income after a covered physical loss stops operations.
-
-Source: coverage card — Business Interruption
-
-#### 2. Pollution Liability
-
-What happens: For environmental contamination exposures that general liability may restrict — when your operations warrant review.
-
-Coverage that may respond: Pollution Liability
-
-Answer: For environmental contamination exposures that general liability may restrict — when your operations warrant review.
-
-Watch out: Pollution, product recall expense, crime, cyber, directors and officers, and surety bonding address exposures base liability or property may restrict.
-
-Source: coverage card — Pollution Liability
-Watch-out source: practical considerations — Specialty coverages when base lines are not enough
-
-#### 3. NEEDS OWNER INPUT
-
-What happens: NEEDS OWNER INPUT
-
-Coverage that may respond: —
-
-Answer: This page does not have another coverage card that says what may respond. Which loss should this situation show, and which sentence already on the page is the answer?
-
-Source: No source on this page supports a coverage answer.
-
-#### 4. NEEDS OWNER INPUT
-
-What happens: NEEDS OWNER INPUT
-
-Coverage that may respond: —
-
-Answer: This page does not have another coverage card that says what may respond. Which loss should this situation show, and which sentence already on the page is the answer?
-
-Source: No source on this page supports a coverage answer.
-
 ### Real Condominium Corporation situations, and what may respond
 
 `/condominium-corporation-insurance/`
@@ -1036,7 +989,7 @@ Watch out: Do not assume automobile liability automatically covers every inciden
 Source: coverage card — Commercial Auto Liability
 Watch-out source: coverage detail for “Commercial Auto Liability”
 
-### Real Electrical Contractors Insurance in Windsor-Essex situations, and what may respond
+### Real Electrical Contractors situations, and what may respond
 
 `/electrical-contractors-insurance/`
 
@@ -2453,7 +2406,7 @@ Watch out: Retailers who sell or distribute goods — even when they did not man
 Source: coverage card — Products You Sell
 Watch-out source: coverage detail for “Products You Sell”
 
-### Real Roofing Contractors Insurance in Windsor-Essex situations, and what may respond
+### Real Roofing Contractors situations, and what may respond
 
 `/roofing-contractors-insurance/`
 
@@ -2565,7 +2518,7 @@ Watch out: What triggers coverage, how completed products are defined, and wheth
 Source: coverage card — Product Liability
 Watch-out source: coverage detail for “Product Liability”
 
-### Real Small Business Insurance in Windsor-Essex situations, and what may respond
+### Real Small Business situations, and what may respond
 
 `/small-business-insurance/`
 
@@ -2730,7 +2683,7 @@ Watch out: Standard auto liability does not automatically insure the customer's 
 Source: coverage card — On-Hook & Customer Vehicle Care
 Watch-out source: coverage detail for “On-Hook & Customer Vehicle Care”
 
-### Real Trucking Insurance for Ontario Motor Carriers situations, and what may respond
+### Real Trucking situations, and what may respond
 
 `/trucking-insurance/`
 
@@ -2842,6 +2795,53 @@ Watch out: Coverage limits, per-item caps, and excluded commodities vary by poli
 Source: coverage card — Warehouse Legal Liability
 Watch-out source: coverage detail for “Warehouse Legal Liability”
 
+### Real commercial situations, and what may respond
+
+`/commercial-insurance/`
+
+#### 1. A covered physical loss stops operations
+
+What happens: A covered physical loss stops operations.
+
+Coverage that may respond: Business Interruption
+
+Answer: Where purchased with property, may help replace income after a covered physical loss stops operations.
+
+Source: coverage card — Business Interruption
+
+#### 2. Pollution Liability
+
+What happens: For environmental contamination exposures that general liability may restrict — when your operations warrant review.
+
+Coverage that may respond: Pollution Liability
+
+Answer: For environmental contamination exposures that general liability may restrict — when your operations warrant review.
+
+Watch out: Pollution, product recall expense, crime, cyber, directors and officers, and surety bonding address exposures base liability or property may restrict.
+
+Source: coverage card — Pollution Liability
+Watch-out source: practical considerations — Specialty coverages when base lines are not enough
+
+#### 3. NEEDS OWNER INPUT
+
+What happens: NEEDS OWNER INPUT
+
+Coverage that may respond: —
+
+Answer: This page does not have another coverage card that says what may respond. Which loss should this situation show, and which sentence already on the page is the answer?
+
+Source: No source on this page supports a coverage answer.
+
+#### 4. NEEDS OWNER INPUT
+
+What happens: NEEDS OWNER INPUT
+
+Coverage that may respond: —
+
+Answer: This page does not have another coverage card that says what may respond. Which loss should this situation show, and which sentence already on the page is the answer?
+
+Source: No source on this page supports a coverage answer.
+
 ## Personal
 
 ### Real Boat situations, and what may respond
@@ -2897,57 +2897,7 @@ Watch out: High-value items may need separate scheduling or may belong on a home
 Source: coverage card — Personal Effects
 Watch-out source: coverage detail for “Personal Effects”
 
-### Real Car and auto situations, and what may respond
-
-`/auto-insurance/`
-
-#### 1. A crash
-
-What happens: Optional coverage that can help pay to repair or replace your vehicle after a crash — subject to deductibles, limits, and policy terms.
-
-Coverage that may respond: Collision Coverage
-
-Answer: Optional coverage that can help pay to repair or replace your vehicle after a crash — subject to deductibles, limits, and policy terms.
-
-Watch out: When collision coverage is on your policy, it is intended to respond to damage to your own vehicle from a crash with another car or object — including situations where fault isn't clear or you're at fault, subject to deductibles, limits, and policy terms.
-
-Source: coverage card — Collision Coverage
-Watch-out source: coverage detail for “Collision Coverage”
-
-#### 2. Accident Benefits
-
-What happens: Mandatory medical, rehabilitation, and attendant care benefits for Ontario policies entered into on or after July 1, 2026 — with other accident benefits available to add.
-
-Coverage that may respond: Accident Benefits
-
-Answer: Mandatory medical, rehabilitation, and attendant care benefits for Ontario policies entered into on or after July 1, 2026 — with other accident benefits available to add.
-
-Watch out: Other accident benefits — such as income replacement and caregiver benefits — are optional and must be added to your policy if you want them, subject to policy terms and who is covered under your policy.
-
-Source: coverage card — Accident Benefits
-Watch-out source: coverage detail for “Accident Benefits”
-
-#### 3. You're responsible for injury or damage to others
-
-What happens: You're responsible for injury or damage to others.
-
-Coverage that may respond: Liability Coverage
-
-Answer: Protects you if you're responsible for injury or damage to others.
-
-Source: coverage card — Liability Coverage
-
-#### 4. Comprehensive Coverage
-
-What happens: Optional coverage intended to address theft, vandalism, weather damage, and other non-collision events — subject to deductibles, limits, exclusions, and policy terms.
-
-Coverage that may respond: Comprehensive Coverage
-
-Answer: Optional coverage intended to address theft, vandalism, weather damage, and other non-collision events — subject to deductibles, limits, exclusions, and policy terms.
-
-Source: coverage card — Comprehensive Coverage
-
-### Real Condo Insurance in Windsor-Essex situations, and what may respond
+### Real Condo situations, and what may respond
 
 `/condo-insurance/`
 
@@ -3155,7 +3105,7 @@ Answer: This page does not have another coverage card that says what may respond
 
 Source: No source on this page supports a coverage answer.
 
-### Real Landlord Insurance in Windsor-Essex situations, and what may respond
+### Real Landlord situations, and what may respond
 
 `/landlord-insurance/`
 
@@ -3258,7 +3208,7 @@ Answer: Helps protect furniture, appliances, and personal belongings inside the 
 
 Source: coverage card — Personal Property
 
-### Real Motorcycle Insurance in Windsor-Essex situations, and what may respond
+### Real Motorcycle situations, and what may respond
 
 `/motorcycle-insurance/`
 
@@ -3367,51 +3317,7 @@ Watch out: Some umbrella policies may respond to a broader set of personal liabi
 Source: coverage card — Broader Liability Protection
 Watch-out source: coverage detail for “Broader Liability Protection”
 
-### Real Personal situations, and what may respond
-
-`/personal/`
-
-#### 1. NEEDS OWNER INPUT
-
-What happens: NEEDS OWNER INPUT
-
-Coverage that may respond: —
-
-Answer: The personal hub only names each line and links to its page. Which situations belong on the hub, or should they stay on the product pages?
-
-Source: No source on this page supports a coverage answer.
-
-#### 2. NEEDS OWNER INPUT
-
-What happens: NEEDS OWNER INPUT
-
-Coverage that may respond: —
-
-Answer: The personal hub only names each line and links to its page. Which situations belong on the hub, or should they stay on the product pages?
-
-Source: No source on this page supports a coverage answer.
-
-#### 3. NEEDS OWNER INPUT
-
-What happens: NEEDS OWNER INPUT
-
-Coverage that may respond: —
-
-Answer: The personal hub only names each line and links to its page. Which situations belong on the hub, or should they stay on the product pages?
-
-Source: No source on this page supports a coverage answer.
-
-#### 4. NEEDS OWNER INPUT
-
-What happens: NEEDS OWNER INPUT
-
-Coverage that may respond: —
-
-Answer: The personal hub only names each line and links to its page. Which situations belong on the hub, or should they stay on the product pages?
-
-Source: No source on this page supports a coverage answer.
-
-### Real Tenant Insurance in Windsor-Essex situations, and what may respond
+### Real Tenant situations, and what may respond
 
 `/tenant-insurance/`
 
@@ -3519,6 +3425,100 @@ Watch out: Pre-existing conditions and destination medical costs (especially in 
 
 Source: coverage card — Emergency Medical
 Watch-out source: coverage detail for “Emergency Medical”
+
+### Real auto situations, and what may respond
+
+`/auto-insurance/`
+
+#### 1. A crash
+
+What happens: Optional coverage that can help pay to repair or replace your vehicle after a crash — subject to deductibles, limits, and policy terms.
+
+Coverage that may respond: Collision Coverage
+
+Answer: Optional coverage that can help pay to repair or replace your vehicle after a crash — subject to deductibles, limits, and policy terms.
+
+Watch out: When collision coverage is on your policy, it is intended to respond to damage to your own vehicle from a crash with another car or object — including situations where fault isn't clear or you're at fault, subject to deductibles, limits, and policy terms.
+
+Source: coverage card — Collision Coverage
+Watch-out source: coverage detail for “Collision Coverage”
+
+#### 2. Accident Benefits
+
+What happens: Mandatory medical, rehabilitation, and attendant care benefits for Ontario policies entered into on or after July 1, 2026 — with other accident benefits available to add.
+
+Coverage that may respond: Accident Benefits
+
+Answer: Mandatory medical, rehabilitation, and attendant care benefits for Ontario policies entered into on or after July 1, 2026 — with other accident benefits available to add.
+
+Watch out: Other accident benefits — such as income replacement and caregiver benefits — are optional and must be added to your policy if you want them, subject to policy terms and who is covered under your policy.
+
+Source: coverage card — Accident Benefits
+Watch-out source: coverage detail for “Accident Benefits”
+
+#### 3. You're responsible for injury or damage to others
+
+What happens: You're responsible for injury or damage to others.
+
+Coverage that may respond: Liability Coverage
+
+Answer: Protects you if you're responsible for injury or damage to others.
+
+Source: coverage card — Liability Coverage
+
+#### 4. Comprehensive Coverage
+
+What happens: Optional coverage intended to address theft, vandalism, weather damage, and other non-collision events — subject to deductibles, limits, exclusions, and policy terms.
+
+Coverage that may respond: Comprehensive Coverage
+
+Answer: Optional coverage intended to address theft, vandalism, weather damage, and other non-collision events — subject to deductibles, limits, exclusions, and policy terms.
+
+Source: coverage card — Comprehensive Coverage
+
+### Real personal situations, and what may respond
+
+`/personal/`
+
+#### 1. NEEDS OWNER INPUT
+
+What happens: NEEDS OWNER INPUT
+
+Coverage that may respond: —
+
+Answer: The personal hub only names each line and links to its page. Which situations belong on the hub, or should they stay on the product pages?
+
+Source: No source on this page supports a coverage answer.
+
+#### 2. NEEDS OWNER INPUT
+
+What happens: NEEDS OWNER INPUT
+
+Coverage that may respond: —
+
+Answer: The personal hub only names each line and links to its page. Which situations belong on the hub, or should they stay on the product pages?
+
+Source: No source on this page supports a coverage answer.
+
+#### 3. NEEDS OWNER INPUT
+
+What happens: NEEDS OWNER INPUT
+
+Coverage that may respond: —
+
+Answer: The personal hub only names each line and links to its page. Which situations belong on the hub, or should they stay on the product pages?
+
+Source: No source on this page supports a coverage answer.
+
+#### 4. NEEDS OWNER INPUT
+
+What happens: NEEDS OWNER INPUT
+
+Coverage that may respond: —
+
+Answer: The personal hub only names each line and links to its page. Which situations belong on the hub, or should they stay on the product pages?
+
+Source: No source on this page supports a coverage answer.
 
 ## Life & Benefits
 
