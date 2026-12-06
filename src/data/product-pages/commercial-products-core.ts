@@ -648,7 +648,7 @@ export const commercialProductPages: ProductPageContent[] = [
           "May help respond to certain claims alleging errors in tax preparation, audits, compilations, financial statements, or advisory work that caused a client financial loss — subject to policy terms, limits, and whether the services are within the policy's professional-services definition.",
         detailTitle: "A reporting mistake can become a client loss claim",
         detailDescription:
-          "Clients may allege missed deadlines, calculation errors, or flawed advice caused tax penalties, audit costs, or lost financing. For CPA Ontario firms engaged in public accounting or providing accounting services to the public, Regulation 14-1 sets minimum professional liability limits by firm size — separate from what any single client contract requires. Bookkeepers and non-public accounting firms may still face contractual E&O requirements even when CPA firm rules do not apply. Confirm which services you perform are disclosed and covered under your policy wording.",
+          "Clients may allege missed deadlines, calculation errors, or flawed advice caused tax penalties, audit costs, or lost financing. Bookkeepers and non-public accounting firms may still face contractual E&O requirements even when CPA firm rules do not apply. Confirm which services you perform are disclosed and covered under your policy wording.",
         icon: FileCheck,
       },
       {

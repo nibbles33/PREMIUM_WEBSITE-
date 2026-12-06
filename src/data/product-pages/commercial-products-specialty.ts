@@ -1253,7 +1253,7 @@ export const commercialProductSpecialtyPages: ProductPageContent[] = [
       "Daycare and private school insurance — liability, abuse coverage, property, and student injury for Windsor-Essex childcare and education providers.",
     headline: "Daycare & Private School Insurance",
     subhead:
-      "Licensed child-care operations in Ontario have specific insurance obligations. Ontario Regulation 137/15, s. 71 requires licensees to maintain insurance that includes comprehensive general liability and personal injury coverage and, where the licensee owns vehicles, motor vehicle coverage for those vehicles. Ontario's licensing guidance also tells operators to make their broker aware of activities such as transportation, field trips, volunteers, contractual liability and board/officer exposures. Private schools and other education operations have different insurance considerations, which should be reviewed based on how they operate.",
+      "Licensed child-care operations in Ontario have specific insurance obligations. Ontario's child care licensing rules require licensees to maintain insurance that includes comprehensive general liability and personal injury coverage and, where the licensee owns vehicles, motor vehicle coverage for those vehicles. Ontario's licensing guidance also tells operators to make their broker aware of activities such as transportation, field trips, volunteers, contractual liability and board/officer exposures. Private schools and other education operations have different insurance considerations, which should be reviewed based on how they operate.",
     quoteHref: QUOTE_BUSINESS,
     quoteLabel: "Get a School Quote",
     coverageIntro:
@@ -1350,7 +1350,7 @@ export const commercialProductSpecialtyPages: ProductPageContent[] = [
       {
         title: "Licensing status affects your insurance obligations directly",
         description:
-          "Ontario Regulation 137/15 s. 71 applies specifically to licensed operators; unlicensed arrangements are structured differently under provincial rules, which affects what coverage applies and what's expected.",
+          "Ontario's child care licensing rules apply specifically to licensed operators; unlicensed arrangements are structured differently under provincial rules, which affects what coverage applies and what's expected.",
       },
       {
         title: "Abuse liability coverage typically comes with real conditions",
@@ -1388,7 +1388,7 @@ export const commercialProductSpecialtyPages: ProductPageContent[] = [
       {
         question: "What if we transport children in a van or bus?",
         answer:
-          "If your operation transports children, tell your broker exactly how transportation is provided, who owns the vehicle and how it's used. Ontario's child-care licensing guidance specifically identifies transportation as something licensees should disclose to their insurance broker, and s. 71 requires motor vehicle coverage for vehicles owned by the licensee.",
+          "If your operation transports children, tell your broker exactly how transportation is provided, who owns the vehicle and how it's used. Ontario's child-care licensing guidance specifically identifies transportation as something licensees should disclose to their insurance broker, and Ontario's child care licensing rules require motor vehicle coverage for vehicles owned by the licensee.",
       },
       {
         question: "Do I need special insurance if I provide child care from my home?",

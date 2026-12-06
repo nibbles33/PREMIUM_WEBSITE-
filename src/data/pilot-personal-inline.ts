@@ -587,7 +587,7 @@ export const pilotPersonalInlineConfigs: Record<string, PilotProductPageConfig> 
         description:
           "Required for public-road riding in Ontario — responds when you are legally liable for injury or damage to others.",
         detail:
-          "Third-party liability is required when riding on public roads in Ontario (not for private-property-only use). FSRA specifies minimum third-party liability of at least $200,000. This coverage is intended to respond when you are legally liable for injury or property damage to others — subject to your policy limits, exclusions, and terms. Many riders choose higher limits.",
+          "Third-party liability is required when riding on public roads in Ontario (not for private-property-only use). This coverage is intended to respond when you are legally liable for injury or property damage to others — subject to your policy limits, exclusions, and terms. Many riders choose higher limits.",
         icon: Shield,
       },
       {
