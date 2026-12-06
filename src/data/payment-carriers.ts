@@ -24,7 +24,7 @@ export const paymentCarriers: PaymentCarrier[] = [
   },
   {
     name: "Chubb",
-    href: "https://www.chubb.com/ca-en/contact-us/locations.aspx",
+    href: "https://prsclientview.chubb.com",
     logo: "/images/carriers/carrier-chubb.jpg",
     logoAlt: "Chubb logo",
   },
@@ -48,7 +48,7 @@ export const paymentCarriers: PaymentCarrier[] = [
   },
   {
     name: "Northbridge",
-    href: "https://www.nbins.com/contact-us/",
+    href: "https://pci.northbridgeinsurance.ca/credit-card.php",
     logo: "/images/carriers/carrier-northbridge.jpg",
     logoAlt: "Northbridge Insurance logo",
   },
