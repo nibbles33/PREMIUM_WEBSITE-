@@ -4,6 +4,7 @@ import PageHeroPhoto from "@/components/PageHeroPhoto";
 import RevealOnScroll from "@/components/RevealOnScroll";
 import TrustBar from "@/components/TrustBar";
 import { getPageHeroPhotography } from "@/data/photography";
+import { resolveImageSlot } from "@/lib/photography/resolve-image-slot";
 import { buildPageMetadata } from "@/lib/seo";
 import {
   breadcrumbList,
@@ -37,7 +38,16 @@ const jsonLd = {
 };
 
 export default function AboutPage() {
-  const heroPhoto = getPageHeroPhotography("about");
+  const registered = getPageHeroPhotography("about");
+  const aboutSlot = resolveImageSlot("AB1");
+  const heroPhoto =
+    registered && aboutSlot
+      ? {
+          ...registered,
+          src: aboutSlot,
+          alt: "Premium Insurance Brokers office on Dougall Avenue in Windsor",
+        }
+      : registered;
 
   return (
     <>

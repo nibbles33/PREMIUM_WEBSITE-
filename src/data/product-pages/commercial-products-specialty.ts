@@ -357,7 +357,7 @@ export const commercialProductHospitalityPages: ProductPageContent[] = [
       {
         title: "Food preparation level — deli, bakery, or prepack only",
         description:
-          "Limited slicing, baking, or deli preparation on this route differs from primarily prepared-food and table-service restaurants on our restaurant page. O. Reg. 493/17 under the Health Protection and Promotion Act may apply where food is prepared or served — a regulatory obligation separate from insurance. Disclose preparation activities so products and premises coverage match your actual operation.",
+          "Limited slicing, baking, or deli preparation on this route differs from primarily prepared-food and table-service restaurants on our restaurant page. Ontario's food premises rules may apply where food is prepared or served — a regulatory obligation separate from insurance. Disclose preparation activities so products and premises coverage match your actual operation.",
       },
       {
         title: "Product liability vs recall expense",
@@ -432,7 +432,7 @@ export const commercialProductHospitalityPages: ProductPageContent[] = [
       "Medical and dental office insurance for Windsor-Essex clinics — liability, property, cyber/privacy, and practice exposures through an independent broker.",
     headline: "Medical & Dental Office Insurance",
     subhead:
-      "Medical and dental clinics carry two distinct insurance layers: commercial coverage for the office entity — premises, property, equipment, and patient-data incidents — and separate professional liability or malpractice protection for regulated practitioners who provide treatment. A clinic commercial package may help with certain slip-and-fall, property, and cyber-related costs subject to policy terms, but it does not replace a physician's CPSO-required professional liability arrangement (typically through CMPA membership) or a dentist's RCDSO-required professional liability coverage. CMPA is a mutual medical defence organization — not an insurance company — and its assistance to clinics is discretionary and conditional. Premium Insurance Brokers helps Windsor–Essex clinics coordinate commercial lines while keeping entity coverage and individual professional protection clearly separated.",
+      "Medical and dental clinics carry two distinct insurance layers: commercial coverage for the office entity — premises, property, equipment, and patient-data incidents — and separate professional liability or malpractice protection for regulated practitioners who provide treatment. A clinic commercial package may help with certain slip-and-fall, property, and cyber-related costs subject to policy terms, but it does not replace a physician's CPSO-required professional liability arrangement (typically through CMPA membership) or a dentist's RCDSO-required professional liability coverage. CMPA is a mutual medical defence organization — not an insurance company — and its assistance to clinics is discretionary and conditional. Premium Insurance Brokers helps Windsor–Essex clinics coordinate commercial lines while keeping entity coverage and individual professional protection clearly separated. Premium Insurance Brokers does not sell professional liability or malpractice coverage to dentists or physicians.",
     quoteHref: `${QUOTE_BUSINESS}&businessType=professional`,
     quoteLabel: "Get a Clinic Quote",
     coverageIntro:
@@ -440,7 +440,7 @@ export const commercialProductHospitalityPages: ProductPageContent[] = [
     coverageTypes: [
       {
         title: "Commercial General Liability",
-        shortLabel: "GL",
+        shortLabel: "Liability",
         description:
           "May help respond to certain third-party bodily injury or property-damage claims arising from premises incidents — such as slip-and-fall in waiting or reception areas — subject to policy terms, exclusions, and limits.",
         detailTitle: "A waiting-room fall is not a treatment-error claim",
@@ -495,7 +495,7 @@ export const commercialProductHospitalityPages: ProductPageContent[] = [
       {
         title: "For dentists — RCDSO professional liability requirements",
         description:
-          "RCDSO members must maintain professional liability coverage for professional dental services in Ontario. College by-law requirements establish minimum limits of $2,000,000 per occurrence and $6,000,000 annual aggregate for the current program framework, plus unlimited investigative and defence cost coverage as defined under the program. Corporate policies may satisfy member requirements only when structured as permitted under college rules — confirm with your broker and the college rather than assuming a clinic policy covers every dentist.",
+          "RCDSO members must maintain professional liability coverage for professional dental services in Ontario. College by-law requirements establish minimum limits of $2,000,000 per occurrence and $6,000,000 annual aggregate for the current program framework, plus unlimited investigative and defence cost coverage as defined under the program. A clinic commercial policy does not cover a dentist's or physician's professional liability. Practitioners arrange that protection through their colleges and defence organizations. Premium Insurance Brokers does not sell it.",
       },
       {
         title: "Medical and dental equipment values",
@@ -714,7 +714,7 @@ export const commercialProductHospitalityPages: ProductPageContent[] = [
       {
         id: "general-liability",
         title: "Premises & Operations Liability",
-        shortLabel: "GL",
+        shortLabel: "Liability",
         description:
           "May help respond to certain third-party bodily injury or property-damage claims arising from premises conditions — slip-and-fall hazards, equipment layout, or maintenance issues in workout areas — subject to policy terms, exclusions, and limits.",
         detailTitle: "A loose cable on the gym floor is a premises claim",
@@ -1253,7 +1253,7 @@ export const commercialProductSpecialtyPages: ProductPageContent[] = [
       "Daycare and private school insurance — liability, abuse coverage, property, and student injury for Windsor-Essex childcare and education providers.",
     headline: "Daycare & Private School Insurance",
     subhead:
-      "Licensed child-care operations in Ontario have specific insurance obligations. Ontario Regulation 137/15, s. 71 requires licensees to maintain insurance that includes comprehensive general liability and personal injury coverage and, where the licensee owns vehicles, motor vehicle coverage for those vehicles. Ontario's licensing guidance also tells operators to make their broker aware of activities such as transportation, field trips, volunteers, contractual liability and board/officer exposures. Private schools and other education operations have different insurance considerations, which should be reviewed based on how they operate.",
+      "Licensed child-care operations in Ontario have specific insurance obligations. Ontario's child care licensing rules require licensees to maintain insurance that includes comprehensive general liability and personal injury coverage and, where the licensee owns vehicles, motor vehicle coverage for those vehicles. Ontario's licensing guidance also tells operators to make their broker aware of activities such as transportation, field trips, volunteers, contractual liability and board/officer exposures. Private schools and other education operations have different insurance considerations, which should be reviewed based on how they operate.",
     quoteHref: QUOTE_BUSINESS,
     quoteLabel: "Get a School Quote",
     coverageIntro:
@@ -1350,7 +1350,7 @@ export const commercialProductSpecialtyPages: ProductPageContent[] = [
       {
         title: "Licensing status affects your insurance obligations directly",
         description:
-          "Ontario Regulation 137/15 s. 71 applies specifically to licensed operators; unlicensed arrangements are structured differently under provincial rules, which affects what coverage applies and what's expected.",
+          "Ontario's child care licensing rules apply specifically to licensed operators; unlicensed arrangements are structured differently under provincial rules, which affects what coverage applies and what's expected.",
       },
       {
         title: "Abuse liability coverage typically comes with real conditions",
@@ -1388,7 +1388,7 @@ export const commercialProductSpecialtyPages: ProductPageContent[] = [
       {
         question: "What if we transport children in a van or bus?",
         answer:
-          "If your operation transports children, tell your broker exactly how transportation is provided, who owns the vehicle and how it's used. Ontario's child-care licensing guidance specifically identifies transportation as something licensees should disclose to their insurance broker, and s. 71 requires motor vehicle coverage for vehicles owned by the licensee.",
+          "If your operation transports children, tell your broker exactly how transportation is provided, who owns the vehicle and how it's used. Ontario's child-care licensing guidance specifically identifies transportation as something licensees should disclose to their insurance broker, and Ontario's child care licensing rules require motor vehicle coverage for vehicles owned by the licensee.",
       },
       {
         question: "Do I need special insurance if I provide child care from my home?",
@@ -1410,7 +1410,9 @@ export const commercialProductSpecialtyPages: ProductPageContent[] = [
       "Event liability insurance in Windsor-Essex — short-term third-party liability for festivals, meetings, and private events through a broker.",
     headline: "Event Liability Insurance",
     subhead:
-      "Event liability insurance addresses third-party injury and property-damage claims arising from a specific event you host — weddings, festivals, fundraisers, corporate functions, or vendor markets — on defined dates and at stated locations. It is not a substitute for a venue owner's policy, your own property coverage for equipment, or cancellation insurance for weather or low attendance. Venues, municipalities, and rental contracts often require proof of liability insurance with minimum limits or additional-insured wording — those are contractual requirements, not a single provincial event-insurance mandate. Where alcohol is served under a Special Occasion Permit or host-liquor arrangement, liquor-related liability may need separate review. Premium Insurance Brokers can help structure coverage to match your event type, attendance, activities, and certificate requirements.",
+      "Event liability insurance addresses third-party injury and property-damage claims arising from a specific event you host — weddings, festivals, fundraisers, corporate functions, or vendor markets — on defined dates and at stated locations. It is not a substitute for a venue owner's policy, your own property coverage for equipment, or cancellation insurance for weather or low attendance.",
+    introBelowHero:
+      "Venues, municipalities, and rental contracts often require proof of liability insurance with minimum limits or additional-insured wording — those are contractual requirements, not a single provincial event-insurance mandate. Where alcohol is served under a Special Occasion Permit or host-liquor arrangement, liquor-related liability may need separate review. Premium Insurance Brokers can help structure coverage to match your event type, attendance, activities, and certificate requirements.",
     quoteHref: QUOTE_BUSINESS,
     quoteLabel: "Get an Event Quote",
     coverageIntro:

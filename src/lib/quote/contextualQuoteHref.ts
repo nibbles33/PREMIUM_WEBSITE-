@@ -17,7 +17,7 @@ const QUOTE_COMMERCIAL_VEHICLES = "/get-a-quote?type=commercial-vehicles";
  *
  * Excludes:
  * - commercial-insurance (hub — keep generic)
- * - agriculture hub / crop-insurance (Agricorp referral — keep generic)
+ * - agriculture hub (keep generic)
  */
 const PATH_QUOTE_ALLOWLIST: Readonly<Record<string, string>> = {
   // Agriculture product pages (supported quote params only)
@@ -83,6 +83,10 @@ const PATH_QUOTE_ALLOWLIST: Readonly<Record<string, string>> = {
   "tow-truck-insurance": QUOTE_COMMERCIAL_VEHICLES,
   "commercial-umbrella-insurance": QUOTE_BUSINESS,
   "equipment-breakdown-insurance": QUOTE_BUSINESS,
+
+  // Seasonal home: cottage type plus secondary occupancy.
+  "cottage-insurance":
+    "/get-a-quote?type=home&homeType=cottage&occupancy=secondary",
 };
 
 export type DiscoveryQuoteCta = {

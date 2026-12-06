@@ -4,14 +4,15 @@ export type NavLink = {
 };
 
 export const lifeInsuranceNavHub = {
-  label: "Life Insurance",
+  label: "Life & Benefits",
   href: "/life-insurance/",
 };
 
 export const lifeInsuranceNavLinks: NavLink[] = [
-  { label: "Term Life Insurance", href: "/term-life-insurance/" },
-  { label: "Whole Life Insurance", href: "/whole-life-insurance/" },
-  { label: "Universal Life Insurance", href: "/universal-life-insurance/" },
-  { label: "Disability Insurance", href: "/disability-insurance/" },
+  { label: "Term Life", href: "/term-life-insurance/" },
+  { label: "Whole Life", href: "/whole-life-insurance/" },
+  { label: "Universal Life", href: "/universal-life-insurance/" },
+  { label: "Disability", href: "/disability-insurance/" },
   { label: "Group Benefits", href: "/group-benefits/" },
+  { label: "Travel Insurance", href: "/travel-insurance/" },
 ];

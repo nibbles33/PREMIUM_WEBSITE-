@@ -52,7 +52,12 @@ const PRODUCT_IMAGE_ALT: Record<string, string> = {
  * NO autoplay conveyor. All 14 products remain discoverable.
  * Rev 3: denser desktop cards; single Explore CTA.
  */
-export default function PilotPersonalFilmstrip() {
+export default function PilotPersonalFilmstrip({
+  autoCarouselSrc = null,
+}: {
+  /** Owner slot AU2. When omitted, the auto card keeps its placeholder. */
+  autoCarouselSrc?: string | null;
+}) {
   const scrollerRef = useRef<HTMLDivElement>(null);
   const dragSession = useRef<PointerDragSession & { scrollLeft: number }>({
     ...idlePointerDragSession(),
@@ -233,29 +238,29 @@ export default function PilotPersonalFilmstrip() {
   return (
     <section
       id="pilot-personal-filmstrip"
-      className="pilot-section-personal relative overflow-hidden border-t border-border bg-[#F3EBD4] py-12 sm:py-14 lg:py-[4.25rem]"
+      className="pilot-section-personal wow-charcoal relative overflow-hidden border-t border-white/10 py-12 sm:py-14 lg:py-[4.25rem]"
       aria-labelledby="pilot-personal-filmstrip-heading"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 xl:max-w-7xl">
         <RevealOnScroll>
           <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between lg:gap-8">
             <div className="max-w-2xl">
-              <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-gold-dark">
+              <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-gold">
                 Personal coverage
               </p>
               <h2
                 id="pilot-personal-filmstrip-heading"
-                className="mt-3 text-[2.15rem] font-medium tracking-[-0.035em] text-charcoal sm:text-[2.55rem] lg:text-[3.05rem]"
+                className="mt-3 text-[2.15rem] font-medium tracking-[-0.035em] text-white sm:text-[2.55rem] lg:text-[3.05rem]"
               >
                 Coverage for the life you actually live.
               </h2>
-              <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-secondary sm:text-[17px]">
+              <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-white/70 sm:text-[17px]">
                 Home, auto, condo, tenant, travel and specialty personal lines —
                 presented clearly, with a broker who can explain what matters.
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-3">
-              <p className="text-[13px] font-medium tabular-nums text-secondary">
+              <p className="text-[13px] font-medium tabular-nums text-white/70">
                 {activeIndex + 1} / {ITEM_COUNT}
               </p>
               <button
@@ -301,6 +306,11 @@ export default function PilotPersonalFilmstrip() {
           <ul className="pilot-personal-editorial-track">
             {ITEMS.map((item, index) => {
               const photo = getFilmstripPhoto(item.slug);
+              const autoSlot =
+                item.slug === "auto-insurance" && autoCarouselSrc
+                  ? autoCarouselSrc
+                  : null;
+              const photoSrc = autoSlot ?? photo?.src ?? null;
               const isActive = index === activeIndex;
               return (
                 <li
@@ -315,14 +325,14 @@ export default function PilotPersonalFilmstrip() {
                     data-track="personal_product_select"
                     data-track-product-slug={item.slug}
                     data-track-surface="filmstrip"
-                    className="pilot-filmstrip-frame group relative block h-full overflow-hidden rounded-[16px] border border-border/70 bg-charcoal shadow-[0_12px_36px_rgba(32,39,40,0.12)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+                    className="pilot-filmstrip-frame wow-card group relative block h-full overflow-hidden rounded-[16px] border border-white/15 bg-charcoal shadow-[0_12px_36px_rgba(32,39,40,0.12)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
                     aria-label={`${item.label} insurance`}
                     aria-current={isActive ? "true" : undefined}
                   >
                     <div className="relative aspect-[4/5] w-full sm:aspect-[5/6] lg:aspect-[4/5]">
-                      {photo ? (
+                      {photoSrc ? (
                         <Image
-                          src={photo.src}
+                          src={photoSrc}
                           alt={PRODUCT_IMAGE_ALT[item.slug] || `${item.label} insurance coverage`}
                           fill
                           sizes={PILOT_FILMSTRIP_IMAGE.sizes}
@@ -365,13 +375,17 @@ export default function PilotPersonalFilmstrip() {
                 role="tab"
                 aria-selected={index === activeIndex}
                 aria-label={`Show ${item.label}`}
-                className={`min-h-[11px] min-w-[11px] rounded-full transition-all duration-300 ${
-                  index === activeIndex
-                    ? "h-[11px] w-7 bg-charcoal"
-                    : "h-[11px] w-[11px] bg-charcoal/25 hover:bg-charcoal/45"
-                }`}
+                className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full"
                 onClick={() => scrollToIndex(index)}
-              />
+              >
+                <span
+                  className={`rounded-full transition-all duration-300 ${
+                    index === activeIndex
+                      ? "h-[11px] w-7 bg-charcoal"
+                      : "h-[11px] w-[11px] bg-charcoal/25"
+                  }`}
+                />
+              </button>
             ))}
           </div>
         </div>

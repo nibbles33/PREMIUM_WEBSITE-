@@ -76,6 +76,7 @@ const homeSteps: QuoteStepDef[] = [
       { id: "condo", label: "Condo" },
       { id: "tenant", label: "Tenant" },
       { id: "landlord", label: "Landlord" },
+      { id: "cottage", label: "Cottage / seasonal" },
     ],
     skipIf: { paramPresent: "homeType" },
   },
@@ -90,6 +91,7 @@ const homeSteps: QuoteStepDef[] = [
     id: "occupancy",
     question: "Occupancy",
     type: "select",
+    paramKey: "occupancy",
     mandatory: true,
     options: [
       { id: "primary", label: "Primary residence" },

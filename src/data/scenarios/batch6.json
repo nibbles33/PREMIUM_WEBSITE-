@@ -1,0 +1,444 @@
+{
+  "professional-liability-insurance": {
+    "title": "Real professional situations, and what may respond",
+    "scenarios": [
+      {
+        "icon": "calculator",
+        "situation": "A client blames you for a tax penalty",
+        "whatHappens": "A client says an error in your work led to a CRA penalty and audit costs.",
+        "coverage": [
+          "Professional liability (E&O)"
+        ],
+        "answer": "Professional liability may help respond to certain claims alleging errors in tax, audit, financial statement or advisory work caused a client financial loss, subject to policy terms.",
+        "watchOut": "Most E&O is claims-made. The claim must be made and reported during the policy period.",
+        "source": "Callout; Accountants & Bookkeepers card; Claims-made reporting"
+      },
+      {
+        "icon": "presentation",
+        "situation": "Your recommendation costs a client money",
+        "whatHappens": "A client says your consulting advice led to a measurable financial loss.",
+        "coverage": [
+          "Professional liability (E&O)"
+        ],
+        "answer": "E&O may help respond to certain claims alleging management, strategy or business recommendations caused client financial harm, subject to exclusions and limits.",
+        "watchOut": null,
+        "source": "Consultants & Advisors card"
+      },
+      {
+        "icon": "ruler",
+        "situation": "A design error delays a project",
+        "whatHappens": "An owner says your design or specification error caused delays and extra costs.",
+        "coverage": [
+          "Professional liability (E&O)"
+        ],
+        "answer": "E&O may help respond to certain claims alleging design, specification or inspection errors, including some tied to project delays, subject to policy terms.",
+        "watchOut": "Defence costs may be paid inside your limit, reducing what's left for a settlement.",
+        "source": "Engineers & Architects card; Defence costs and limit erosion"
+      },
+      {
+        "icon": "history",
+        "situation": "A claim arrives about work from years ago",
+        "whatHappens": "A former client makes a claim about work you did before your current policy started.",
+        "coverage": [
+          "Professional liability (retroactive date)"
+        ],
+        "answer": "Coverage reaches back only to your policy's retroactive date. Known circumstances before the policy started are often excluded.",
+        "watchOut": "Keep your retroactive date when you switch insurers. Losing it can leave past work uncovered.",
+        "source": "Retroactive date and prior acts; Prior knowledge and circumstances"
+      }
+    ]
+  },
+  "professional-offices-insurance": {
+    "title": "Real office situations, and what may respond",
+    "scenarios": [
+      {
+        "icon": "droplet",
+        "situation": "A client slips in your reception area",
+        "whatHappens": "A client falls on a wet floor while visiting your office.",
+        "coverage": [
+          "General liability"
+        ],
+        "answer": "General liability may help respond to certain injury claims from your office premises, subject to policy terms.",
+        "watchOut": null,
+        "source": "Callout; General Liability card"
+      },
+      {
+        "icon": "file-alert",
+        "situation": "A client says your advice caused a loss",
+        "whatHappens": "A client claims your professional advice cost them money.",
+        "coverage": [
+          "Professional liability (E&O)"
+        ],
+        "answer": "Where purchased, professional liability may help respond to certain claims alleging financial loss from your advice, design or services.",
+        "watchOut": "General liability doesn't cover advice errors. Most professional offices need both.",
+        "source": "Callout; Professional Liability card"
+      },
+      {
+        "icon": "lock-open",
+        "situation": "Laptops are stolen from the office",
+        "whatHappens": "Thieves break in and take computers and equipment.",
+        "coverage": [
+          "Commercial property"
+        ],
+        "answer": "Property may help cover office contents, computers, furniture and tenant improvements against covered causes of loss such as theft, subject to limits.",
+        "watchOut": null,
+        "source": "Commercial Property card"
+      },
+      {
+        "icon": "shield-lock",
+        "situation": "Ransomware locks your client files",
+        "whatHappens": "Your systems are encrypted and client records are held for ransom.",
+        "coverage": [
+          "Cyber liability (where purchased)"
+        ],
+        "answer": "Where purchased, cyber coverage may help address certain costs from data breaches, ransomware or network security incidents affecting client records.",
+        "watchOut": null,
+        "source": "Cyber Liability card"
+      }
+    ]
+  },
+  "cyber-insurance": {
+    "title": "Real cyber situations, and what may respond",
+    "scenarios": [
+      {
+        "icon": "lock",
+        "situation": "Ransomware encrypts your systems",
+        "whatHappens": "You come in to a ransom note and can't access anything.",
+        "coverage": [
+          "Ransomware & extortion"
+        ],
+        "answer": "Cyber coverage may address ransom payments and recovery costs when systems are encrypted, subject to policy terms and your prior security controls.",
+        "watchOut": "Insurers ask about MFA, backups, patching and training. Weak controls can affect coverage and terms.",
+        "source": "Ransomware & Extortion card; Security controls matter"
+      },
+      {
+        "icon": "mail-exclamation",
+        "situation": "Client data is exposed",
+        "whatHappens": "Someone gains access to customer records and you must notify them.",
+        "coverage": [
+          "Data breach response"
+        ],
+        "answer": "Cyber coverage can help with notification costs, credit monitoring and forensic investigation after unauthorized access to personal or client data.",
+        "watchOut": null,
+        "source": "Data Breach Response card"
+      },
+      {
+        "icon": "building-store",
+        "situation": "An attack shuts down your operations",
+        "whatHappens": "A cyber event takes your systems offline for days.",
+        "coverage": [
+          "Business interruption (cyber)"
+        ],
+        "answer": "Cyber business interruption can help replace income lost when a cyber event shuts down the operations you rely on.",
+        "watchOut": null,
+        "source": "Business Interruption (Cyber) card"
+      },
+      {
+        "icon": "alert-triangle",
+        "situation": "You assume your GL covers a hack",
+        "whatHappens": "A breach happens and you discover your general liability doesn't respond.",
+        "coverage": [
+          "Cyber insurance"
+        ],
+        "answer": "Standard GL policies often exclude or severely limit cyber and privacy events. Dedicated cyber coverage addresses those gaps.",
+        "watchOut": "Cyber insurance responds after an incident. Backups and access controls still matter most.",
+        "source": "FAQ; Not a substitute for IT hygiene"
+      }
+    ]
+  },
+  "directors-officers-insurance": {
+    "title": "Real boardroom situations, and what may respond",
+    "scenarios": [
+      {
+        "icon": "users",
+        "situation": "A shareholder sues your directors",
+        "whatHappens": "A shareholder alleges the board made a negligent decision.",
+        "coverage": [
+          "Side B — corporate reimbursement"
+        ],
+        "answer": "When the organization indemnifies its directors, Side B may reimburse it for covered claims, typically subject to a retention.",
+        "watchOut": null,
+        "source": "Side B card"
+      },
+      {
+        "icon": "building-bank",
+        "situation": "The company can't indemnify its directors",
+        "whatHappens": "The organization is insolvent and directors face personal claims.",
+        "coverage": [
+          "Side A — individual coverage"
+        ],
+        "answer": "Side A may help respond to certain loss directors must bear personally when the organization can't indemnify them.",
+        "watchOut": "Conduct and fraud exclusions still apply. Side A doesn't erase every personal exposure.",
+        "source": "Callout; Side A card"
+      },
+      {
+        "icon": "gavel",
+        "situation": "Legal costs start piling up",
+        "whatHappens": "A governance claim drags on and defence costs mount.",
+        "coverage": [
+          "Defence costs"
+        ],
+        "answer": "D&O may help with defence costs for covered claims, often on a claims-made basis.",
+        "watchOut": "Defence costs often reduce your shared policy limit unless the form says otherwise.",
+        "source": "Defence Costs card; Defence costs inside vs outside limits"
+      },
+      {
+        "icon": "arrows-exchange",
+        "situation": "Your company is being sold",
+        "whatHappens": "A merger or change of control is coming.",
+        "coverage": [
+          "Change in control & runoff"
+        ],
+        "answer": "Ownership changes can trigger change-in-control provisions and the need for runoff or tail coverage.",
+        "watchOut": "Talk to your broker before closing, not after.",
+        "source": "M&A, change in control, insolvency, and runoff"
+      }
+    ]
+  },
+  "employment-practices-liability-insurance": {
+    "title": "Real employment situations, and what may respond",
+    "scenarios": [
+      {
+        "icon": "door-exit",
+        "situation": "A former employee claims wrongful dismissal",
+        "whatHappens": "A terminated employee sues, alleging wrongful or constructive dismissal.",
+        "coverage": [
+          "Wrongful termination"
+        ],
+        "answer": "EPL may help respond to certain claims alleging wrongful dismissal or constructive dismissal, subject to policy definitions and exclusions.",
+        "watchOut": "EPL isn't severance pay. ESA termination and severance pay remain your obligation regardless of insurance.",
+        "source": "Wrongful Termination card; callout; FAQ"
+      },
+      {
+        "icon": "user-exclamation",
+        "situation": "An employee alleges harassment",
+        "whatHappens": "A staff member files a harassment complaint against a manager.",
+        "coverage": [
+          "Harassment & discrimination"
+        ],
+        "answer": "EPL may help respond to certain harassment or discrimination allegations in employment, subject to policy wording.",
+        "watchOut": "Written policies, training and investigation procedures matter for both risk and underwriting.",
+        "source": "Harassment & Discrimination card; Written HR procedures"
+      },
+      {
+        "icon": "message-report",
+        "situation": "An employee says you retaliated",
+        "whatHappens": "After reporting a concern, an employee says they were punished for it.",
+        "coverage": [
+          "Retaliation claims"
+        ],
+        "answer": "EPL may help respond to certain allegations that an employer retaliated after a protected complaint, subject to policy wording.",
+        "watchOut": null,
+        "source": "Retaliation Claims card"
+      },
+      {
+        "icon": "coin",
+        "situation": "A wage dispute arises",
+        "whatHappens": "Employees claim unpaid overtime and vacation pay.",
+        "coverage": [
+          "Usually excluded"
+        ],
+        "answer": "Unpaid wages, vacation pay, overtime disputes and certain contractual obligations are frequently limited or excluded under EPL.",
+        "watchOut": null,
+        "source": "Wage, hour, and contractual exclusions; FAQ"
+      }
+    ]
+  },
+  "crime-fidelity-insurance": {
+    "title": "Real crime situations, and what may respond",
+    "scenarios": [
+      {
+        "icon": "user-x",
+        "situation": "A bookkeeper steals from you",
+        "whatHappens": "You discover an employee has been taking money for months.",
+        "coverage": [
+          "Employee dishonesty"
+        ],
+        "answer": "Where purchased, coverage may address certain direct loss of money or property caused by employee theft, subject to the employee definition and proof requirements.",
+        "watchOut": "Many property policies exclude insider theft. And owners, partners and some contractors may not count as \"employees\".",
+        "source": "Callout; Employee Dishonesty card; FAQ"
+      },
+      {
+        "icon": "mail-exclamation",
+        "situation": "A fake email gets you to wire funds",
+        "whatHappens": "Someone impersonating a vendor tricks staff into sending a payment.",
+        "coverage": [
+          "Social engineering (endorsement)"
+        ],
+        "answer": "Social engineering and fraudulent-instruction losses are often treated separately from computer fraud and may need a specific endorsement or sublimit.",
+        "watchOut": "Dual authorization and vendor-change verification are things insurers expect to see.",
+        "source": "Computer Fraud card; Computer fraud vs social engineering; Internal controls"
+      },
+      {
+        "icon": "file-pencil",
+        "situation": "A cheque is forged",
+        "whatHappens": "A forged cheque clears your account.",
+        "coverage": [
+          "Forgery & alteration"
+        ],
+        "answer": "Coverage may help address certain losses from forgery or alteration of cheques or specified financial instruments, subject to policy wording.",
+        "watchOut": null,
+        "source": "Forgery & Alteration card"
+      },
+      {
+        "icon": "cash",
+        "situation": "Cash is stolen on the way to the bank",
+        "whatHappens": "A deposit bag is stolen in transit.",
+        "coverage": [
+          "Theft of money & securities"
+        ],
+        "answer": "Where the form provides it, coverage may address certain robbery or theft of money on premises or in transit, subject to limits.",
+        "watchOut": "Cash on premises, in a safe and in transit often have separate limits.",
+        "source": "Theft of Money & Securities card; Money and securities limits"
+      }
+    ]
+  },
+  "commercial-umbrella-insurance": {
+    "title": "Real high-limit situations, and what may respond",
+    "scenarios": [
+      {
+        "icon": "car-crash",
+        "situation": "A serious claim exceeds your liability limit",
+        "whatHappens": "A major injury claim from your operations goes beyond your CGL limit.",
+        "coverage": [
+          "Excess over CGL"
+        ],
+        "answer": "Where placed, an umbrella or excess layer may provide additional limits above your scheduled CGL for certain covered claims.",
+        "watchOut": "An umbrella sits on top. It doesn't fix an inadequate or missing primary program.",
+        "source": "Callout; Excess over Commercial General Liability card"
+      },
+      {
+        "icon": "truck",
+        "situation": "A fleet accident goes beyond your auto limit",
+        "whatHappens": "A company vehicle causes a multi-vehicle crash with large claims.",
+        "coverage": [
+          "Excess over commercial auto"
+        ],
+        "answer": "Where scheduled, the umbrella may provide additional limits above your commercial auto liability, subject to umbrella terms.",
+        "watchOut": null,
+        "source": "Excess over Commercial Automobile card"
+      },
+      {
+        "icon": "file-certificate",
+        "situation": "A contract demands $5 million in liability",
+        "whatHappens": "A GC or landlord requires limits your primary policies can't reach.",
+        "coverage": [
+          "Umbrella or excess layer"
+        ],
+        "answer": "Contracts often require combined limits that only an umbrella or excess layer can practically meet.",
+        "watchOut": "Umbrella carriers require minimum underlying limits first.",
+        "source": "Contractual High-Limit Demands card; Underlying requirements"
+      },
+      {
+        "icon": "alert-triangle",
+        "situation": "You expect the umbrella to cover a professional error",
+        "whatHappens": "A claim for an advice error arrives and you assume the umbrella will pick it up.",
+        "coverage": [
+          "Usually not covered"
+        ],
+        "answer": "Umbrellas usually won't replace professional liability, pollution or cyber when those are excluded or never written underneath.",
+        "watchOut": null,
+        "source": "Not a substitute for missing specialty lines; FAQ"
+      }
+    ]
+  },
+  "medical-dental-insurance": {
+    "title": "Real clinic situations, and what may respond",
+    "scenarios": [
+      {
+        "icon": "droplet",
+        "situation": "A patient slips in your waiting room",
+        "whatHappens": "A patient falls on a wet floor near reception.",
+        "coverage": [
+          "Commercial general liability"
+        ],
+        "answer": "General liability may help respond to certain premises injury claims, such as a slip in waiting or reception areas, subject to policy terms.",
+        "watchOut": "A waiting-room fall isn't a treatment-error claim. Those are handled under practitioners' own professional coverage.",
+        "source": "Callout; Commercial General Liability card"
+      },
+      {
+        "icon": "flame",
+        "situation": "A fire damages your operatory",
+        "whatHappens": "A fire damages chairs, imaging and sterilization equipment.",
+        "coverage": [
+          "Commercial property"
+        ],
+        "answer": "Property may help cover medical and dental equipment, furniture and leasehold improvements against covered causes of loss, subject to limits.",
+        "watchOut": "Schedule equipment at replacement cost. Imaging and chairs are expensive to replace.",
+        "source": "Commercial Property card; Medical and dental equipment values"
+      },
+      {
+        "icon": "shield-lock",
+        "situation": "Patient records are breached",
+        "whatHappens": "Ransomware locks your electronic records system.",
+        "coverage": [
+          "Cyber & privacy (where purchased)"
+        ],
+        "answer": "Where purchased, cyber coverage may help address certain costs from privacy breaches or ransomware affecting electronic records and billing systems.",
+        "watchOut": "Cyber insurance doesn't replace your PHIPA compliance obligations.",
+        "source": "Cyber & Privacy card"
+      },
+      {
+        "icon": "stethoscope",
+        "situation": "A patient alleges a treatment error",
+        "whatHappens": "A patient claims a procedure was done negligently.",
+        "coverage": [
+          "Practitioner's own professional protection"
+        ],
+        "answer": "Treatment-error claims are handled through each practitioner's own professional liability arrangements, not the clinic's commercial policies.",
+        "watchOut": "Premium doesn't sell professional liability or malpractice coverage to dentists or physicians.",
+        "source": "Malpractice Coordination card; FAQ"
+      }
+    ]
+  },
+  "pharmacy-insurance": {
+    "title": "Real pharmacy situations, and what may respond",
+    "scenarios": [
+      {
+        "icon": "pill",
+        "situation": "A dispensing error harms a patient",
+        "whatHappens": "A patient receives the wrong strength and is harmed.",
+        "coverage": [
+          "Professional liability"
+        ],
+        "answer": "Professional liability may help respond to certain claims alleging dispensing errors, such as wrong drug or strength, at the pharmacy business level, subject to policy terms.",
+        "watchOut": "Your business coverage and each pharmacist's own OCP-required professional insurance serve different roles.",
+        "source": "Professional Liability card; FAQ"
+      },
+      {
+        "icon": "snowflake",
+        "situation": "The vaccine fridge fails overnight",
+        "whatHappens": "A refrigeration failure spoils high-value cold-chain stock.",
+        "coverage": [
+          "Equipment breakdown or spoilage (if added)"
+        ],
+        "answer": "Temperature-related stock loss is often treated differently from fire or theft. Equipment breakdown, spoilage or deterioration endorsements may be needed.",
+        "watchOut": "Don't assume refrigerated inventory is fully covered. Review triggers and backup power.",
+        "source": "Callout; Refrigerated inventory"
+      },
+      {
+        "icon": "mask",
+        "situation": "Your pharmacy is robbed",
+        "whatHappens": "Thieves target prescription inventory and cash.",
+        "coverage": [
+          "Commercial property",
+          "Crime review"
+        ],
+        "answer": "Property may help with covered theft of inventory. Narcotics and cash create theft exposure that standard property forms may treat differently.",
+        "watchOut": null,
+        "source": "Commercial Property card; Theft, robbery, and controlled substances"
+      },
+      {
+        "icon": "droplet",
+        "situation": "A customer slips in the aisle",
+        "whatHappens": "A customer falls near the dispensary waiting area.",
+        "coverage": [
+          "General liability"
+        ],
+        "answer": "General liability may help respond to certain premises injury claims, such as a slip in aisles or the waiting area, subject to policy terms.",
+        "watchOut": null,
+        "source": "General Liability card"
+      }
+    ]
+  }
+}

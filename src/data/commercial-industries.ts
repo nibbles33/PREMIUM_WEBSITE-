@@ -193,7 +193,7 @@ export const commercialHubFaqs: FaqItem[] = [
   {
     question: "How is this page different from small business insurance?",
     answer:
-      "This hub helps you find industry and coverage routes across the commercial site. Small business insurance explains how to assemble a program for owner-operators in more detail. Start here for navigation; follow the links that match your operations.",
+      "This page helps you find industry and coverage routes across the commercial site. Small business insurance explains how to assemble a program for owner-operators in more detail. Start here for navigation; follow the links that match your operations.",
   },
   {
     question: "How is commercial insurance priced?",
@@ -216,6 +216,8 @@ export type IndustryPageContent = {
   metaDescription: string;
   headline: string;
   subhead: string;
+  /** Sentences moved below the hero so the intro above the photo stays short. */
+  introBelowHero?: string;
   /** Optional trust-band copy — when set, used instead of subhead for the trust statement. */
   whoItIsFor?: string;
   quoteHref: string;
@@ -239,7 +241,7 @@ export const industryPages: IndustryPageContent[] = [
       "Commercial auto insurance for Windsor-Essex fleets and business vehicles — Ontario liability, physical damage, and accident benefits via a broker.",
     headline: "Commercial Auto & Fleet Insurance",
     subhead:
-      "Commercial auto insurance addresses Ontario-regulated automobile coverage for vehicles your business owns, leases, or puts on the road for work — service vans, contractor pickups, delivery units, sales fleets, and other ordinary commercial automobile risks. That is different from for-hire motor carrier programs on our trucking page or cargo-only coverage for freight in transit. Ontario automobile policies must include third-party liability of at least $200,000 per accident, uninsured automobile coverage, and — unless the named insured opts out using OPCF 49 — Direct Compensation Property Damage (DCPD). As of July 1, 2026, standard medical, rehabilitation, and attendant care accident benefits remain mandatory; other statutory accident benefits may be optional where your policy form allows. Collision, comprehensive, and hired/non-owned auto are not automatic on every commercial policy — each must be confirmed with your broker. Premium Insurance Brokers can help Windsor–Essex businesses compare automobile programs for how your team actually uses vehicles.",
+      "Commercial auto insurance addresses Ontario-regulated automobile coverage for vehicles your business owns, leases, or puts on the road for work — service vans, contractor pickups, delivery units, sales fleets, and other ordinary commercial automobile risks. That is different from for-hire motor carrier programs on our trucking page or cargo-only coverage for freight in transit. Ontario automobile policies include third-party liability, uninsured automobile coverage, Direct Compensation Property Damage (DCPD), and statutory accident benefits. Which accident benefits are mandatory, and which can be optional, depends on the policy form. Collision, comprehensive, and hired/non-owned auto are not automatic on every commercial policy — each must be confirmed with your broker. Premium Insurance Brokers can help Windsor–Essex businesses compare automobile programs for how your team actually uses vehicles.",
     quoteHref: QUOTE_COMMERCIAL_VEHICLES,
     quoteLabel: "Get a Commercial Auto Quote",
     coverageIntro:
@@ -253,7 +255,7 @@ export const industryPages: IndustryPageContent[] = [
           "Ontario commercial automobile third-party liability — regulated under FSRA — may help respond to certain bodily injury or property-damage claims arising from the use of insured business vehicles on public roads, subject to policy terms, limits, and exclusions.",
         detailTitle: "Statutory minimums exist — adequate limits are a business decision",
         detailDescription:
-          "Every Ontario motor vehicle liability policy must insure at least $200,000 per accident for third-party bodily injury and property damage — but serious highway claims can exceed that quickly. Many Windsor–Essex businesses purchase $1 million or $2 million limits, and contracts with landlords, municipalities, or general contractors may require higher certificates. As of July 1, 2026, optional accident benefits apply only to named insureds, spouses, dependants, and listed drivers — pedestrians, cyclists, and some passengers may rely more on third-party liability when optional benefits do not apply to them. Review limits at renewal, especially after the 2026 accident-benefit changes.",
+          "Serious highway claims can exceed a statutory minimum quickly. Many Windsor–Essex businesses purchase $1 million or $2 million limits, and contracts with landlords, municipalities, or general contractors may require higher certificates. Optional accident benefits may apply only to certain people named on the policy, so pedestrians, cyclists, and some passengers may rely more on third-party liability. Review limits at renewal.",
         icon: Briefcase,
       },
       {
@@ -264,7 +266,7 @@ export const industryPages: IndustryPageContent[] = [
           "Optional collision, comprehensive, and specified perils coverage — where purchased — may help repair or replace owned or leased business vehicles after covered losses, subject to deductibles, stated values, and policy wording.",
         detailTitle: "Physical damage is optional — lenders and lessors may require it",
         detailDescription:
-          "Ontario does not require collision or comprehensive coverage by law. Many businesses still purchase physical damage to protect company trucks and vans against collision, theft, vandalism, and other insured perils — but triggers, deductibles, and valuation methods vary. DCPD covers not-at-fault damage to your vehicle through your insurer when you retain DCPD; collision covers at-fault or unidentified losses where purchased. Signing OPCF 49 to opt out of DCPD also affects how not-at-fault damage can be recovered — an uncommon choice for most business fleets. Accurate vehicle values support proper limits at renewal.",
+          "Ontario does not require collision or comprehensive coverage by law. Many businesses still purchase physical damage to protect company trucks and vans against collision, theft, vandalism, and other insured perils — but triggers, deductibles, and valuation methods vary. DCPD covers not-at-fault damage to your vehicle through your insurer when you keep it; collision covers at-fault or unidentified losses where purchased. Opting out of DCPD changes how not-at-fault damage can be recovered, and that choice is uncommon for most business fleets. Accurate vehicle values support proper limits at renewal.",
         icon: Truck,
       },
       {
@@ -272,7 +274,7 @@ export const industryPages: IndustryPageContent[] = [
         title: "Hired & Non-Owned Auto",
         shortLabel: "HNOA",
         description:
-          "Hired and non-owned automobile coverage — where purchased by endorsement such as OPCF 27 or through a commercial general liability extension — may address certain liability when employees or representatives drive rented, borrowed, or personal vehicles for business, subject to policy terms.",
+          "Hired and non-owned automobile coverage — where purchased by endorsement or through a commercial general liability extension — may address certain liability when employees or representatives drive rented, borrowed, or personal vehicles for business, subject to policy terms.",
         detailTitle: "Employee errands create liability your base auto policy may not cover",
         detailDescription:
           "When staff pick up parts, visit clients, or run errands in personal vehicles or rentals, your company's owned-vehicle automobile policy may not respond to third-party claims from that trip. Hired and non-owned auto — where added — is designed for that gap in business liability, not for physical damage to the employee's car. Personal auto policies often exclude or restrict business use; relying on an employee's personal coverage without review creates exposure. Disclose every regular non-owned vehicle use pattern when quoting.",
@@ -286,7 +288,7 @@ export const industryPages: IndustryPageContent[] = [
           "Multiple company vehicles may be scheduled on one commercial automobile program — with certificates, driver eligibility rules, and experience-rated pricing on some fleet arrangements — subject to insurer underwriting and policy structure.",
         detailTitle: "More vehicles means more data — and more certificate requests",
         detailDescription:
-          "Whether you operate three service vans or thirty mixed units, insurers review vehicle lists, driver abstracts, radius, use class, and loss history together. Some markets experience-rate larger fleets; others rate each unit individually. Fleet reporting endorsements such as OPCF 21A may apply where purchased. This is broad commercial auto for business-owned fleets — not the same as for-hire trucking insurance, which adds motor truck cargo, CVOR context, and shipper contract requirements on a separate route.",
+          "Whether you operate three service vans or thirty mixed units, insurers review vehicle lists, driver abstracts, radius, use class, and loss history together. Some markets experience-rate larger fleets; others rate each unit individually. Fleet reporting endorsements may apply where purchased. This is broad commercial auto for business-owned fleets — not the same as for-hire trucking insurance, which adds motor truck cargo, CVOR context, and shipper contract requirements on a separate route.",
         icon: Container,
       },
     ],
@@ -316,17 +318,17 @@ export const industryPages: IndustryPageContent[] = [
       {
         title: "Fleet size and experience rating",
         description:
-          "Some insurers treat ten or more power units as fleet business with experience-rated premiums and consolidated reporting — thresholds and formulas vary by market and are not universal rules. Smaller businesses may still schedule multiple vans on one policy with individual unit rating. Either way, current vehicle and driver lists support renewals.",
+          "Some insurers treat larger fleets as fleet business with experience-rated premiums and consolidated reporting — thresholds and formulas vary by market and are not universal rules. Smaller businesses may still schedule multiple vans on one policy with individual unit rating. Either way, current vehicle and driver lists support renewals.",
       },
       {
         title: "Vehicle values and physical damage choices",
         description:
-          "Optional collision and comprehensive coverage depends on accurate stated values or actual cash value methods, chosen deductibles, and whether leased units require lender-compliant physical damage. OPCF 49 DCPD opt-out is optional and uncommon for business fleets — understand the trade-off before signing.",
+          "Optional collision and comprehensive coverage depends on accurate stated values or actual cash value methods, chosen deductibles, and whether leased units require lender-compliant physical damage. Opting out of DCPD is uncommon for business fleets — understand the trade-off before signing.",
       },
       {
         title: "Hired and non-owned auto exposure",
         description:
-          "Employees using personal vehicles for deliveries, client visits, or errands may create liability gaps. Hired/non-owned coverage is not automatic — confirm whether OPCF 27 or a CGL auto extension is included. Personal auto business-use exclusions can leave the company exposed without it.",
+          "Employees using personal vehicles for deliveries, client visits, or errands may create liability gaps. Hired/non-owned coverage is not automatic — confirm whether a hired and non-owned endorsement or a CGL auto extension is included. Personal auto business-use exclusions can leave the company exposed without it.",
       },
       {
         title: "Cargo and equipment — not the automobile policy",
@@ -344,7 +346,7 @@ export const industryPages: IndustryPageContent[] = [
       {
         question: "What automobile coverage is mandatory in Ontario?",
         answer:
-          "Ontario requires third-party liability of at least $200,000 per accident, uninsured automobile coverage, and Direct Compensation Property Damage (DCPD) unless the named insured opts out using OPCF 49. As of July 1, 2026, standard medical, rehabilitation, and attendant care accident benefits remain mandatory on Ontario automobile policies; other statutory accident benefits may be optional where your policy form allows. Collision and comprehensive physical damage are not compulsory by law — though lenders may require them contractually.",
+          "Ontario automobile policies include third-party liability, uninsured automobile coverage, and Direct Compensation Property Damage (DCPD), along with statutory accident benefits. Which accident benefits are mandatory, and which can be optional, depends on the policy form. Collision and comprehensive physical damage are not compulsory by law — though lenders may require them contractually.",
       },
       {
         question: "Are collision and comprehensive mandatory?",
@@ -354,7 +356,7 @@ export const industryPages: IndustryPageContent[] = [
       {
         question: "What about employees using personal vehicles for work?",
         answer:
-          "Company-owned vehicle policies cover scheduled business autos — not every trip an employee takes in their personal car. Hired and non-owned automobile coverage, where purchased by endorsement such as OPCF 27, may address certain business liability from those trips. Personal auto policies frequently exclude or restrict business use, so assuming an employee's personal coverage protects the company creates gap risk. Tell your broker how often staff drive personal or rented vehicles for work.",
+          "Company-owned vehicle policies cover scheduled business autos — not every trip an employee takes in their personal car. Hired and non-owned automobile coverage, where purchased by endorsement, may address certain business liability from those trips. Personal auto policies frequently exclude or restrict business use, so assuming an employee's personal coverage protects the company creates gap risk. Tell your broker how often staff drive personal or rented vehicles for work.",
       },
       {
         question: "What information do I need for a commercial auto quote?",
@@ -383,7 +385,9 @@ export const industryPages: IndustryPageContent[] = [
       "Ontario trucking insurance for motor carriers, owner-operators, and fleets. Vehicle and cargo coverage are separate, arranged with a Windsor-Essex broker.",
     headline: "Trucking Insurance for Ontario Motor Carriers",
     subhead:
-      "Ontario motor carriers and for-hire trucking operations face a layered insurance picture — Ontario-regulated commercial automobile liability and physical damage for tractors and trailers on the highway, and additional underwriting when lanes cross into the United States. Motor truck cargo for freight hauled for others is a separate coverage: it requires its own underwriting, limits, and terms, and it is not included automatically with the automobile policy. That is different from light commercial auto, cargo-only transit cover, or dump-truck jobsite hauling. Ontario operators of qualifying commercial motor vehicles must also hold a valid Commercial Vehicle Operator's Registration (CVOR) certificate from the Ministry of Transportation — a regulatory safety-registration program separate from purchasing insurance. From our Windsor-Essex office, Premium Insurance Brokers helps carriers across Ontario align automobile, cargo, and contract requirements to how the fleet actually runs.",
+      "Ontario motor carriers and for-hire trucking operations face a layered insurance picture — Ontario-regulated commercial automobile liability and physical damage for tractors and trailers on the highway, and additional underwriting when lanes cross into the United States. Motor truck cargo for freight hauled for others is a separate coverage: it requires its own underwriting, limits, and terms, and it is not included automatically with the automobile policy.",
+    introBelowHero:
+      "That is different from light commercial auto, cargo-only transit cover, or dump-truck jobsite hauling. Ontario operators of qualifying commercial motor vehicles must also hold a valid Commercial Vehicle Operator's Registration (CVOR) certificate from the Ministry of Transportation — a regulatory safety-registration program separate from purchasing insurance. From our Windsor-Essex office, Premium Insurance Brokers helps carriers across Ontario align automobile, cargo, and contract requirements to how the fleet actually runs.",
     quoteHref: QUOTE_COMMERCIAL_VEHICLES,
     quoteLabel: "Get a Trucking Quote",
     coverageIntro:
@@ -522,7 +526,9 @@ export const industryPages: IndustryPageContent[] = [
       "Contractors insurance for Windsor-Essex trades — CGL, tools, certificates, and project participation through a licensed Ontario brokerage.",
     headline: "Contractors Insurance for Windsor-Essex Trades",
     subhead:
-      "Contractors insurance is about the operating contracting business — the trade or general contractor that bids work, manages crews and subcontractors, and moves between job sites in Windsor-Essex and across Ontario. Commercial general liability addresses certain third-party injury and property-damage claims arising from your operations. Tools and contractors equipment coverage, where purchased, addresses owned tools and mobile equipment. Project property (builder's risk) and wrap-up or OCIP programs are usually project-specific overlays — not substitutes for ongoing business coverage. Owners and general contractors often require certificates of insurance, additional-insured status, and related wording before mobilization — those contractual asks must match what your policy can actually support. Needs differ across general contractors, electricians, plumbers and HVAC, roofers, excavation and concrete trades, renovators, and landscapers. Premium Insurance Brokers can help align certificates, additional-insured requests, and trade exposures with how you actually work.",
+      "Contractors insurance is about the operating contracting business — the trade or general contractor that bids work, manages crews and subcontractors, and moves between job sites in Windsor-Essex and across Ontario. Commercial general liability addresses certain third-party injury and property-damage claims arising from your operations.",
+    introBelowHero:
+      "Tools and contractors equipment coverage, where purchased, addresses owned tools and mobile equipment. Project property (builder's risk) and wrap-up or OCIP programs are usually project-specific overlays — not substitutes for ongoing business coverage. Owners and general contractors often require certificates of insurance, additional-insured status, and related wording before mobilization — those contractual asks must match what your policy can actually support. Needs differ across general contractors, electricians, plumbers and HVAC, roofers, excavation and concrete trades, renovators, and landscapers. Premium Insurance Brokers can help align certificates, additional-insured requests, and trade exposures with how you actually work.",
     quoteHref: `${QUOTE_BUSINESS}&businessType=contractor`,
     quoteLabel: "Get a Contractors Quote",
     coverageIntro:
@@ -530,7 +536,7 @@ export const industryPages: IndustryPageContent[] = [
     coverageTypes: [
       {
         title: "General Liability",
-        shortLabel: "GL",
+        shortLabel: "Liability",
         description:
           "May help respond to certain third-party bodily injury or property-damage claims arising from your contracting operations — subject to policy terms, exclusions, and limits.",
         detailTitle: "Job-site injury claims follow your operations — not the owner's property policy",
@@ -946,7 +952,7 @@ export const industryPages: IndustryPageContent[] = [
       "Restaurant insurance through an independent Windsor-Essex broker — general liability, property, liquor liability, and equipment breakdown & spoilage.",
     headline: "Restaurant Insurance",
     subhead:
-      "Restaurants in Windsor–Essex combine busy dining rooms, commercial kitchens, and — for many operators — AGCO-licensed alcohol service. Insurance needs to reflect those overlapping exposures: guest injury on your premises, property loss affecting kitchen equipment and inventory, food-related illness claims, and (where you serve alcohol) liability that standard general liability often excludes or limits. Ontario food service premises must also meet public health rules under O. Reg. 493/17, including having a certified food handler on site during operating hours — a regulatory requirement separate from what your insurance policy covers. A broker can help align property, liability, and optional endorsements to how your restaurant actually operates.",
+      "Restaurants in Windsor–Essex combine busy dining rooms, commercial kitchens, and — for many operators — AGCO-licensed alcohol service. Insurance needs to reflect those overlapping exposures: guest injury on your premises, property loss affecting kitchen equipment and inventory, food-related illness claims, and (where you serve alcohol) liability that standard general liability often excludes or limits. Ontario food service premises must also meet Ontario's food premises rules, including having a certified food handler on site during operating hours — a regulatory requirement separate from what your insurance policy covers. A broker can help align property, liability, and optional endorsements to how your restaurant actually operates.",
     quoteHref: `${QUOTE_BUSINESS}&businessType=restaurant`,
     quoteLabel: "Get a Restaurant Quote",
     coverageIntro:
@@ -998,12 +1004,12 @@ export const industryPages: IndustryPageContent[] = [
       {
         title: "Food safety is regulatory — not an insurance substitute",
         description:
-          "O. Reg. 493/17 requires at least one certified food handler on site during all operating hours at food service premises. Compliance reduces illness risk but does not replace liability coverage.",
+          "Ontario's food premises rules require at least one certified food handler on site during all operating hours at food service premises. Compliance reduces illness risk but does not replace liability coverage.",
       },
       {
         title: "Product Liability / Food Illness",
         description:
-          "May respond to certain claims alleging illness or injury from food you prepared or served, often as part of products-completed operations coverage within a CGL policy or by endorsement — scope and exclusions vary by carrier and wording. Foodborne illness allegations, undeclared allergen incidents, and contamination events can generate third-party claims distinct from a slip-and-fall or other premises injury. Product liability / products-completed operations is a separate coverage topic from general liability — which addresses certain premises and operations claims in the Explorer above — and should be confirmed with your broker, not assumed from a standard CGL label alone. Food handler compliance under O. Reg. 493/17 is a public health obligation, not a substitute for this coverage.",
+          "May respond to certain claims alleging illness or injury from food you prepared or served, often as part of products-completed operations coverage within a CGL policy or by endorsement — scope and exclusions vary by carrier and wording. Foodborne illness allegations, undeclared allergen incidents, and contamination events can generate third-party claims distinct from a slip-and-fall or other premises injury. Product liability / products-completed operations is a separate coverage topic from general liability — which addresses certain premises and operations claims in the Explorer above — and should be confirmed with your broker, not assumed from a standard CGL label alone. Food handler compliance under Ontario's food premises rules is a public health obligation, not a substitute for this coverage.",
       },
       {
         title: "Liquor licensing, civil liability, and insurance are three different things",
@@ -1066,7 +1072,7 @@ export const industryPages: IndustryPageContent[] = [
       {
         question: "What food safety rules apply in Ontario?",
         answer:
-          "Food service premises must comply with O. Reg. 493/17, including food handler certification on site during operating hours. Public health units inspect and enforce these rules — separate from your insurance policy.",
+          "Food service premises must comply with Ontario's food premises rules, including food handler certification on site during operating hours. Public health units inspect and enforce these rules — separate from your insurance policy.",
       },
       {
         question: "What information do I need for a restaurant quote?",
@@ -1095,7 +1101,7 @@ export const industryPages: IndustryPageContent[] = [
     coverageTypes: [
       {
         title: "General Liability",
-        shortLabel: "GL",
+        shortLabel: "Liability",
         description:
           "May help respond to certain third-party bodily injury or property-damage claims arising from your office premises or business operations — such as a client injury in reception or a property-damage allegation tied to your operations — subject to policy terms, exclusions, and limits.",
         detailTitle: "A client visit creates premises exposure separate from your advice",
@@ -1230,7 +1236,7 @@ export const industryPages: IndustryPageContent[] = [
           "Ontario registrants must participate in RECO's mandatory professional liability insurance program, which includes errors and omissions coverage for certain professional real estate services allegations — subject to the program's terms, limits, and deductibles. Premium Insurance Brokers does not replace or sell this program.",
         detailTitle: "Transaction errors and deposit disputes follow RECO's program rules",
         detailDescription:
-          "RECO's program includes errors and omissions coverage with a $2,000,000 limit per claim and $4,000,000 annual aggregate for the E&O component, plus separate commission protection and consumer deposit coverage on defined terms for the 2026–2027 policy period — each subject to program wording. Allegations such as missed APS clauses, form errors, or commission disputes are evaluated under that program, not a generic commercial E&O policy placed for the brokerage office. Registrants renew through RECO's process; commercial brokers help with the brokerage entity's separate GL, property, and cyber needs.",
+          "Registrants must carry insurance under RECO's mandatory insurance program, subject to program wording. The program includes errors and omissions, commission protection, and consumer deposit coverage on defined terms. Allegations such as missed APS clauses, form errors, or commission disputes are evaluated under that program, not a generic commercial E&O policy placed for the brokerage office. Registrants renew through RECO's process; commercial brokers help with the brokerage entity's separate GL, property, and cyber needs.",
         icon: Shield,
       },
       {
@@ -1245,7 +1251,7 @@ export const industryPages: IndustryPageContent[] = [
       },
       {
         title: "General Liability",
-        shortLabel: "GL",
+        shortLabel: "Liability",
         description:
           "May help respond to certain third-party bodily injury or property-damage claims arising from brokerage premises or operations — such as open-house visitors, office walk-ins, or parking-lot incidents — subject to policy terms, exclusions, and limits.",
         detailTitle: "An open-house visitor injury is a premises claim — not a transaction E&O claim",
@@ -1366,7 +1372,7 @@ export const industryPages: IndustryPageContent[] = [
       },
       {
         title: "General Liability",
-        shortLabel: "GL",
+        shortLabel: "Liability",
         description:
           "May help respond to certain third-party injury or property-damage claims arising from development operations — subject to policy terms.",
         detailTitle: "Sales centres and site supervision create liability",

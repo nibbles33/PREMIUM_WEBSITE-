@@ -13,11 +13,16 @@ import {
 } from "@/data/commercial-industries";
 import { getPageHeroPhotography } from "@/data/photography";
 import { serviceStructuredData } from "@/lib/seo/structured-data";
+import { APPROVED_HERO_LEADS, splitHeroLead } from "@/lib/wow/hero-lead";
 
 const BROKER_HREF = "/contact/?intent=broker";
 const TRUCKING_ACCENT = "#5A8A73";
 
 const content = industryPages.find((page) => page.slug === "trucking-insurance")!;
+const approvedTrucking = APPROVED_HERO_LEADS["trucking-insurance"];
+const truckingHero = approvedTrucking
+  ? { hero: approvedTrucking.sentence, rest: content.subhead }
+  : splitHeroLead(content.subhead);
 
 const jsonLd = serviceStructuredData({
   serviceName: content.serviceName,
@@ -83,7 +88,7 @@ export default function PilotTruckingPage() {
                     {content.headline}
                   </h1>
                   <p className="mt-4 text-[15px] leading-relaxed text-white/75 sm:text-base lg:text-lg">
-                    {content.subhead}
+                    {truckingHero.hero}
                   </p>
                   <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                     <PremiumPilotButton href={content.quoteHref}>
@@ -113,10 +118,14 @@ export default function PilotTruckingPage() {
 
         <section className="border-b border-border bg-[#2a3132] py-8 sm:py-10">
           <div className="mx-auto max-w-3xl px-4 text-center sm:px-6">
-            <p className="text-[15px] leading-relaxed text-white/70 sm:text-base">
-              These people understand your operation — cargo, liability, physical
-              damage, and cross-border coverage for Windsor-Essex haulers.
-            </p>
+            <div className="space-y-4 text-left text-[15px] leading-relaxed text-white/70 sm:text-base">
+              {truckingHero.rest ? <p>{truckingHero.rest}</p> : null}
+              {content.introBelowHero ? <p>{content.introBelowHero}</p> : null}
+              <p>
+                These people understand your operation — cargo, liability, physical
+                damage, and cross-border coverage for Windsor-Essex haulers.
+              </p>
+            </div>
           </div>
         </section>
 

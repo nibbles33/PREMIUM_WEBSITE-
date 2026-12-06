@@ -23,11 +23,6 @@ export const personalNavGroups: NavGroup[] = [
       { label: "Auto Insurance", href: "/auto-insurance/" },
       { label: "Motorcycle Insurance", href: "/motorcycle-insurance/" },
       { label: "Boat Insurance", href: "/boat-insurance/" },
-      {
-        label: "Travel Insurance",
-        href: "/travel-insurance/",
-        description: "Emergency medical and trip protection for travellers.",
-      },
     ],
   },
   {

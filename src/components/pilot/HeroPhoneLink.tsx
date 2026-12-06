@@ -26,7 +26,7 @@ export default function HeroPhoneLink({
       href={PHONE_HREF}
       data-track-location="hero"
       className={`inline-flex min-h-[44px] items-center text-[15px] font-medium underline-offset-4 transition-colors hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 ${toneClass} ${className}`.trim()}
-      aria-label={`Call Premium Insurance Brokers at ${BROKERAGE_PHONE_DISPLAY}`}
+      aria-label={`Call ${BROKERAGE_PHONE_DISPLAY}`}
     >
       Call {BROKERAGE_PHONE_DISPLAY}
     </a>

@@ -21,6 +21,7 @@ function parseParams(searchParams: URLSearchParams): {
     businessType: searchParams.get("businessType"),
     vehicleType: searchParams.get("vehicleType"),
     homeType: searchParams.get("homeType"),
+    occupancy: searchParams.get("occupancy"),
     size: searchParams.get("size"),
     vehicleBodyType: searchParams.get("vehicleBodyType"),
   };

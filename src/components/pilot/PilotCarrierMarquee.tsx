@@ -1,36 +1,35 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
-import PartnerLogoCard from "@/components/PartnerLogoCard";
-import PilotInfiniteRail from "@/components/pilot/PilotInfiniteRail";
-import { homepageCarriers } from "@/data/partners";
-import { PILOT_RAIL_DURATIONS } from "@/data/pilot-rail-durations";
+import {
+  carrierNetworkSentence,
+  homepageCarriers,
+  publicPartnerCountRounded,
+} from "@/data/partners";
 
-/** Enough identical sequences so (N-1)×sequenceWidth covers ultrawide viewports (≤3840). */
-const SEQUENCE_COPIES = 4;
-
-function MarqueeSegment({
-  focusable,
-  ariaHidden,
-  copyIndex,
-}: {
-  focusable: boolean;
-  ariaHidden?: boolean;
-  copyIndex: number;
-}) {
+function LogoSet({ clone }: { clone?: boolean }) {
   return (
     <ul
-      className="flex shrink-0 list-none items-center gap-5 sm:gap-6"
-      aria-hidden={ariaHidden || undefined}
+      className={`carrier-marquee-segment flex shrink-0 list-none flex-nowrap items-center gap-9 lg:gap-14${clone ? " carrier-marquee-segment--clone" : ""}`}
+      aria-hidden={clone || undefined}
     >
       {homepageCarriers.map((carrier) => (
-        <li key={`c${copyIndex}-${carrier.name}`}>
-          <PartnerLogoCard
-            partner={carrier}
-            size="marquee"
+        <li key={`${clone ? "b" : "a"}-${carrier.name}`} className="shrink-0">
+          <Link
             href="/partners/"
-            tabIndex={focusable ? 0 : -1}
-          />
+            tabIndex={clone ? -1 : 0}
+            className="inline-flex shrink-0 items-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
+          >
+            <Image
+              src={carrier.src}
+              alt={clone ? "" : carrier.alt}
+              width={220}
+              height={44}
+              quality={90}
+              className="h-8 w-auto max-w-[140px] object-contain lg:h-11 lg:max-w-[168px]"
+            />
+          </Link>
         </li>
       ))}
     </ul>
@@ -38,57 +37,57 @@ function MarqueeSegment({
 }
 
 export default function PilotCarrierMarquee() {
-  const { normal, reduced } = PILOT_RAIL_DURATIONS.carrier;
+  const count = publicPartnerCountRounded();
+  const sentence = carrierNetworkSentence(count);
+  const countLabel = `${count}+`;
+  const linkedCount = sentence.indexOf(countLabel);
 
   return (
     <section
-      className="border-y border-border bg-[#F0EBE0] py-7 sm:py-9"
+      className="border-y border-border bg-[#FAFAF8] py-8 sm:py-10"
       aria-labelledby="pilot-carriers-heading"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 xl:max-w-7xl">
         <div className="mx-auto max-w-3xl text-center">
+          <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-gold-dark">
+            Our network
+          </p>
           <h2
             id="pilot-carriers-heading"
-            className="text-[1.55rem] font-medium tracking-[-0.03em] text-charcoal sm:text-[1.85rem] lg:text-[2.1rem]"
+            className="mt-2 text-[1.55rem] font-medium tracking-[-0.03em] text-charcoal sm:text-[1.85rem] lg:text-[2.1rem]"
           >
-            More markets. More choice.
+            Trusted carriers
           </h2>
-          <p className="mt-2.5 text-[14px] leading-relaxed text-secondary sm:text-[16px]">
-            We work with leading Canadian insurers to compare coverage options for
-            your home, vehicles and business.
-          </p>
-          <Link
-            href="/partners/"
-            className="group mt-3 inline-flex items-center gap-1.5 text-[14px] font-medium text-gold-dark underline-offset-4 hover:text-charcoal hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
-          >
-            See all partners
-            <span
-              aria-hidden
-              className="inline-block transition-transform duration-200 ease-out group-hover:translate-x-[3px]"
-            >
-              →
-            </span>
-          </Link>
         </div>
       </div>
 
-      <div className="pilot-carrier-rail mt-7 sm:mt-8">
-        <PilotInfiniteRail
-          durationSeconds={normal}
-          reducedDurationSeconds={reduced}
-          ariaLabel="Insurance carrier partners"
-          trackClassName="gap-5 sm:gap-6"
-          measureFirstChildShift
-        >
-          {Array.from({ length: SEQUENCE_COPIES }, (_, i) => (
-            <MarqueeSegment
-              key={`seq-${i}`}
-              copyIndex={i}
-              focusable={i === 0}
-              ariaHidden={i > 0}
-            />
-          ))}
-        </PilotInfiniteRail>
+      <div
+        className="carrier-marquee mt-7 sm:mt-8"
+        aria-label="Insurance carrier partners"
+      >
+        <div className="carrier-marquee-track">
+          <LogoSet />
+          <LogoSet clone />
+        </div>
+      </div>
+
+      <div className="mx-auto mt-7 max-w-3xl px-4 text-center sm:px-6 lg:px-8">
+        <p className="text-[15px] leading-relaxed text-secondary sm:text-base">
+          {linkedCount >= 0 ? (
+            <>
+              {sentence.slice(0, linkedCount)}
+              <Link
+                href="/partners/"
+                className="font-medium text-gold-dark underline decoration-gold/40 underline-offset-2 hover:text-charcoal hover:decoration-charcoal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+              >
+                {countLabel}
+              </Link>
+              {sentence.slice(linkedCount + countLabel.length)}
+            </>
+          ) : (
+            sentence
+          )}
+        </p>
       </div>
     </section>
   );

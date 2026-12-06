@@ -8,6 +8,7 @@ import PageHeroPhoto from "@/components/PageHeroPhoto";
 import RevealOnScroll from "@/components/RevealOnScroll";
 import JsonLd from "@/components/seo/JsonLd";
 import { getPageHeroPhotography } from "@/data/photography";
+import { resolveImageSlot } from "@/lib/photography/resolve-image-slot";
 import { teamMembers } from "@/data/team";
 import { webPageStructuredData } from "@/lib/seo/structured-data";
 
@@ -35,7 +36,16 @@ const teamJsonLd = webPageStructuredData({
 });
 
 export default function TeamPage() {
-  const heroPhoto = getPageHeroPhotography("team");
+  const registered = getPageHeroPhotography("team");
+  const teamSlot = resolveImageSlot("TM1");
+  const heroPhoto =
+    registered && teamSlot
+      ? {
+          ...registered,
+          src: teamSlot,
+          alt: "Premium Insurance Brokers team office in Windsor",
+        }
+      : registered;
 
   return (
     <>

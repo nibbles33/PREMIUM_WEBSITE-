@@ -382,17 +382,17 @@ export const personalSpecialtyPages: ProductPageContent[] = [
     metaTitle:
       "Life Insurance Guidance in Windsor-Essex | Premium Insurance Brokers",
     metaDescription:
-      "Life insurance inquiry coordination for Windsor-Essex — Premium connects you with licensed life-insurance professionals through Oracle/head office.",
+      "Life insurance inquiry coordination for Windsor-Essex — Premium connects you with licensed life-insurance professionals through Oracle RMS.",
     eyebrow: "Life Insurance Inquiry",
     headline: "Life Insurance",
     subhead:
-      "Premium coordinates your life-insurance inquiry and connects you with a licensed life-insurance professional through our Oracle/head office — separate from our property and casualty quote process.",
+      "Premium coordinates your life-insurance inquiry and connects you with a licensed life-insurance professional through our Oracle RMS — separate from our property and casualty quote process.",
     photographySlug: "life-insurance",
     quoteHref: `${CONTACT}?inquiry=life`,
     quoteLabel: "Start a Life Inquiry",
     secondaryCta: { label: "Talk to a Broker", href: "/contact/?intent=broker" },
     coverageIntro:
-      "Life insurance is informational and inquiry-focused here — Premium coordinates your connection with licensed life professionals through Oracle/head office. This is not individualized financial advice, and Premium does not underwrite life coverage itself.",
+      "Life insurance is informational and inquiry-focused here — Premium coordinates your connection with licensed life professionals through Oracle RMS. This is not individualized financial advice, and Premium does not underwrite life coverage itself.",
     coverageTypes: [
       {
         id: "term-life",
@@ -431,12 +431,12 @@ export const personalSpecialtyPages: ProductPageContent[] = [
         description:
           "Coverage aligned with outstanding loans so beneficiaries are not left carrying major debts alone.",
         detail:
-          "Mortgage and debt-related life discussions often focus on whether survivors would want resources available to pay down loans. Business or estate considerations may also arise for some households. Premium coordinates the inquiry; licensed life specialists through Oracle/head office provide product guidance.",
+          "Mortgage and debt-related life discussions often focus on whether survivors would want resources available to pay down loans. Business or estate considerations may also arise for some households. Premium coordinates the inquiry; licensed life specialists through Oracle RMS provide product guidance.",
         icon: Home,
       },
     ],
     whoItIsFor:
-      "Life insurance inquiries are for Windsor-Essex individuals and families who want to discuss income protection, mortgage coverage, estate planning, or business continuity. Premium Insurance Brokers coordinates the relationship; licensed life-insurance advice is provided through Oracle/head office specialists — not through our online P&C quote funnel.",
+      "Life insurance inquiries are for Windsor-Essex individuals and families who want to discuss income protection, mortgage coverage, estate planning, or business continuity. Premium Insurance Brokers coordinates the relationship; licensed life-insurance advice is provided through Oracle RMS specialists — not through our online P&C quote funnel.",
     considerations: [
       {
         title: "Not part of the P&C quote flow",
@@ -466,14 +466,14 @@ export const personalSpecialtyPages: ProductPageContent[] = [
     ],
     brokerHeading: "How Premium helps with life insurance",
     brokerCopy:
-      "Premium Insurance Brokers coordinates your inquiry and client relationship. Life-insurance advice and product recommendations come from licensed life-insurance professionals through our Oracle/head office — keeping life planning separate from our RIBO property and casualty services.",
+      "Premium Insurance Brokers coordinates your inquiry and client relationship. Life-insurance advice and product recommendations come from licensed life-insurance professionals through our Oracle RMS — keeping life planning separate from our RIBO property and casualty services.",
     faqTitle: "Life insurance inquiry FAQ",
     faqIntro: "Understanding how life insurance fits with Premium's services.",
     faqItems: [
       {
         question: "Does Premium provide life-insurance advice under RIBO?",
         answer:
-          "No. Our RIBO-licensed team focuses on property and casualty insurance — home, auto, and commercial lines. Life-insurance advice is provided by licensed life-insurance professionals through Oracle/head office, and Premium coordinates that connection for you.",
+          "No. Our RIBO-licensed team focuses on property and casualty insurance — home, auto, and commercial lines. Life-insurance advice is provided by licensed life-insurance professionals through Oracle RMS, and Premium coordinates that connection for you.",
       },
       {
         question: "Why is life insurance separate from the online quote tool?",
@@ -493,7 +493,7 @@ export const personalSpecialtyPages: ProductPageContent[] = [
     ],
     ctaHeading: "Ready to explore life insurance?",
     ctaSubhead:
-      "Start a life inquiry — Premium will coordinate your connection with a licensed life-insurance professional through Oracle/head office.",
+      "Start a life inquiry — Premium will coordinate your connection with a licensed life-insurance professional through Oracle RMS.",
     ctaButtonLabel: "Start a Life Inquiry",
     serviceName: "Life Insurance Inquiry",
   },
@@ -507,13 +507,13 @@ export const personalSpecialtyPages: ProductPageContent[] = [
     eyebrow: "Group Programs",
     headline: "Group Home & Auto Insurance",
     subhead:
-      "Premium coordinates group program inquiries and specialist access through Oracle/head office — for employers, associations, and member organizations exploring group home and auto options.",
+      "Premium coordinates group program inquiries and specialist access through Oracle RMS — for employers, associations, and member organizations exploring group home and auto options.",
     photographySlug: "group-home-auto-insurance",
     quoteHref: `${CONTACT}?inquiry=group`,
     quoteLabel: "Start a Group Inquiry",
     secondaryCta: { label: "Talk to a Broker", href: "/contact/?intent=broker" },
     coverageIntro:
-      "Group home and auto programs are organizational arrangements — not a guarantee of savings, and not every employer or association qualifies. Premium coordinates inquiries and specialist access through Oracle/head office.",
+      "Group home and auto programs are organizational arrangements — not a guarantee of savings, and not every employer or association qualifies. Premium coordinates inquiries and specialist access through Oracle RMS.",
     coverageTypes: [
       {
         id: "employer-sponsored-programs",
@@ -552,12 +552,12 @@ export const personalSpecialtyPages: ProductPageContent[] = [
         description:
           "Premium helps coordinate the inquiry — whether you represent an organization or a member seeking to join.",
         detail:
-          "Start a group inquiry with your role (employer, association leader, or member), organization name, and what you are exploring. Premium coordinates the relationship and connects you with specialist resources through Oracle/head office without promising discounts or guaranteed acceptance.",
+          "Start a group inquiry with your role (employer, association leader, or member), organization name, and what you are exploring. Premium coordinates the relationship and connects you with specialist resources through Oracle RMS without promising discounts or guaranteed acceptance.",
         icon: Car,
       },
     ],
     whoItIsFor:
-      "Group home and auto inquiries are for Windsor-Essex employers, HR teams, association leaders, and members who want to explore whether a group program fits their organization. Premium coordinates the relationship and connects you with specialist resources through Oracle/head office.",
+      "Group home and auto inquiries are for Windsor-Essex employers, HR teams, association leaders, and members who want to explore whether a group program fits their organization. Premium coordinates the relationship and connects you with specialist resources through Oracle RMS.",
     considerations: [
       {
         title: "No guaranteed discounts",
@@ -577,7 +577,7 @@ export const personalSpecialtyPages: ProductPageContent[] = [
       {
         title: "Specialist access through Premium",
         description:
-          "Premium coordinates the inquiry and ongoing relationship while specialist program details are handled through Oracle/head office resources.",
+          "Premium coordinates the inquiry and ongoing relationship while specialist program details are handled through Oracle RMS resources.",
       },
     ],
     relatedLinks: [
@@ -588,7 +588,7 @@ export const personalSpecialtyPages: ProductPageContent[] = [
     ],
     brokerHeading: "How Premium coordinates group programs",
     brokerCopy:
-      "Premium Insurance Brokers manages the client relationship and inquiry coordination. Program structure, carrier participation, and member eligibility are reviewed with specialist resources through Oracle/head office — without promising specific discounts or guaranteed acceptance.",
+      "Premium Insurance Brokers manages the client relationship and inquiry coordination. Program structure, carrier participation, and member eligibility are reviewed with specialist resources through Oracle RMS — without promising specific discounts or guaranteed acceptance.",
     faqTitle: "Group home & auto FAQ",
     faqIntro: "What to expect when exploring a group program.",
     faqItems: [
@@ -605,7 +605,7 @@ export const personalSpecialtyPages: ProductPageContent[] = [
       {
         question: "Can my company set up a new group program?",
         answer:
-          "Employers and associations can explore sponsorship through a group inquiry. Premium coordinates the conversation with Oracle/head office specialists who review feasibility and structure.",
+          "Employers and associations can explore sponsorship through a group inquiry. Premium coordinates the conversation with Oracle RMS specialists who review feasibility and structure.",
       },
       {
         question: "Is this the same as the online home or auto quote?",

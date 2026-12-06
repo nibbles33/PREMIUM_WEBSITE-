@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import type { ReactNode } from "react";
 import Header from "@/components/Header";
 import AutoBrokerStory from "@/components/pilot/auto/AutoBrokerStory";
 import AutoCoverageExplorer from "@/components/pilot/auto/AutoCoverageExplorer";
@@ -23,7 +24,15 @@ const jsonLd = serviceStructuredData({
   faqItems: autoFaqItems,
 });
 
-export default function PilotAutoPage() {
+export default function PilotAutoPage({
+  heroSrc = null,
+  heroAlt,
+  afterHero = null,
+}: {
+  heroSrc?: string | null;
+  heroAlt?: string;
+  afterHero?: ReactNode;
+}) {
   return (
     <>
       <script
@@ -32,12 +41,18 @@ export default function PilotAutoPage() {
       />
       <Header />
       <main>
-        <AutoProductHero />
+        <AutoProductHero heroSrc={heroSrc} heroAlt={heroAlt} />
+        {afterHero}
 
         <section className="border-b border-border bg-white py-8 sm:py-10">
           <div className="mx-auto max-w-3xl px-4 text-center sm:px-6">
             <RevealOnScroll>
               <div className="space-y-4 text-left text-[15px] leading-relaxed text-secondary sm:text-base">
+                <p>
+                  As a car insurance broker in Windsor-Essex, Premium helps you
+                  compare Ontario auto options across markets and explains what
+                  you&apos;re actually buying.
+                </p>
                 <p>
                   Car insurance and auto insurance are the same Ontario
                   automobile policy. From our Windsor office at 3063 Dougall
@@ -45,15 +60,13 @@ export default function PilotAutoPage() {
                   markets for drivers in Windsor and Essex County.
                 </p>
                 <p>
-                  A standard Ontario automobile insurance policy includes
-                  third-party liability, uninsured automobile coverage, Direct
-                  Compensation – Property Damage (DCPD), unless you elect to
-                  opt out using OPCF 49, and statutory accident benefits. For
-                  policies entered into on or after July 1, 2026, medical,
-                  rehabilitation, and attendant care benefits are mandatory,
-                  while other accident benefits are optional. Collision and
-                  comprehensive coverage are also optional, although lenders
-                  may require them.
+                  A standard Ontario auto policy includes third-party
+                  liability, uninsured automobile coverage, Direct Compensation
+                  – Property Damage and accident benefits. Some accident
+                  benefits are mandatory and others are optional. Your broker
+                  will explain your choices. Collision and comprehensive
+                  coverage are also optional, although lenders may require
+                  them.
                 </p>
                 <p>
                   At Premium Insurance Brokers, we help Windsor–Essex drivers

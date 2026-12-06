@@ -1,4 +1,3 @@
-import type { LucideIcon } from "lucide-react";
 import type { ConsiderationItem } from "@/components/LineInsurancePage";
 import type { FaqItem } from "@/components/FaqAccordion";
 import type { CoverageExplorerVisualConfig } from "@/types/coverage-explorer";
@@ -15,7 +14,8 @@ export type ProductCoverageItem = {
   detailDescription?: string;
   /** Hub orientation cards — link target when set (commercial hub only). */
   href?: string;
-  icon: LucideIcon;
+  /** Lucide display name. Resolved on the client so page data can stay on the server. */
+  icon: string;
   visualEyebrow: string;
   visualCaption: string;
   visualSubcaption: string;
@@ -59,6 +59,18 @@ export type PilotProductPageConfig = {
     phrase: string;
     href: string;
   };
+  /** Remainder of a long intro, rendered under the hero. */
+  introBelowHero?: string;
+  /** Set by the server image-slot resolver when the owner file exists. */
+  heroPhotoSrc?: string;
+  /** Set when `public/images/heroes/<slug>.webp` exists. Turns on the full-bleed hero. */
+  fullbleedHeroSrc?: string;
+  /** Alt text stored with that hero file. */
+  fullbleedHeroAlt?: string;
+  /** Replaces the isometric coverage render when the owner file exists. */
+  coveragePhotoSrc?: string;
+  /** Owner auto photograph for related cards that used the repeated car photo. */
+  relatedAutoPhotoSrc?: string;
   /**
    * When true, quote / broker / phone CTAs render directly under the H1
    * with heroLead preserved below. Used for commercial product heroes only.

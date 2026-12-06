@@ -265,6 +265,7 @@ export function parseQuoteSearchParams(
     businessType: firstParam(sp.businessType),
     vehicleType: firstParam(sp.vehicleType),
     homeType: firstParam(sp.homeType),
+    occupancy: firstParam(sp.occupancy),
     size: firstParam(sp.size),
     vehicleBodyType: firstParam(sp.vehicleBodyType),
   };

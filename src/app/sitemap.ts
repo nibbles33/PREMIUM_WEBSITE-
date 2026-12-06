@@ -30,7 +30,6 @@ const staticRoutes = [
   "/group-home-auto-insurance/",
   "/agriculture/",
   "/farm-insurance/",
-  "/crop-insurance/",
   "/livestock-insurance/",
   "/greenhouse-agribusiness-insurance/",
   "/farm-equipment-insurance/",

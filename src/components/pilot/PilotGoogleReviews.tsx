@@ -1,7 +1,15 @@
+"use client";
+
+import Image from "next/image";
 import Link from "next/link";
+import PilotInfiniteRail from "@/components/pilot/PilotInfiniteRail";
 import RevealOnScroll from "@/components/RevealOnScroll";
+import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import { HOMEPAGE_AUTHORITY } from "@/data/homepage-authority";
-import type { GooglePlaceRatingResult } from "@/lib/google/places";
+import type {
+  GooglePlaceRatingResult,
+  GooglePlaceReview,
+} from "@/lib/google/places";
 
 function Stars({ rating, size = "md" }: { rating: number; size?: "md" | "lg" }) {
   const full = Math.floor(rating);
@@ -15,7 +23,7 @@ function Stars({ rating, size = "md" }: { rating: number; size?: "md" | "lg" }) 
           <svg
             key={i}
             viewBox="0 0 20 20"
-            className={`${dim} ${filled ? "text-[#E2A800]" : "text-white/25"}`}
+            className={`${dim} ${filled ? "text-gold" : "text-white/25"}`}
             fill="currentColor"
           >
             <path d="M10 1.5l2.35 5.1 5.55.7-4.1 3.85 1.1 5.45L10 14.7l-4.9 2.9 1.1-5.45-4.1-3.85 5.55-.7L10 1.5z" />
@@ -26,8 +34,64 @@ function Stars({ rating, size = "md" }: { rating: number; size?: "md" | "lg" }) 
   );
 }
 
+function ReviewCard({ review }: { review: GooglePlaceReview }) {
+  return (
+    <article className="wow-card wow-glow w-[300px] shrink-0 rounded-[16px] border border-white/10 bg-white/[0.05] px-5 py-5 sm:w-[340px] sm:px-6">
+      <div className="flex items-center justify-between gap-3">
+        <p className="text-[14px] font-medium text-white">{review.authorName}</p>
+        <Stars rating={review.rating} />
+      </div>
+      {review.relativeTime ? (
+        <p className="mt-1 text-[12px] text-white/60">{review.relativeTime}</p>
+      ) : null}
+      <p className="mt-3 text-[14px] leading-relaxed text-white/75 sm:text-[15px]">
+        “{review.text}”
+      </p>
+    </article>
+  );
+}
+
+function ReviewRail({ reviews }: { reviews: GooglePlaceReview[] }) {
+  const reduceMotion = usePrefersReducedMotion();
+  const cards = reviews.map((review, index) => (
+    <ReviewCard key={`${review.authorName}-${index}`} review={review} />
+  ));
+  if (reduceMotion || reviews.length < 2) {
+    return <div className="flex flex-col gap-4">{cards}</div>;
+  }
+  const sequence = (
+    <div className="flex w-max gap-4 pr-4">{cards}</div>
+  );
+  return (
+    <PilotInfiniteRail
+      durationSeconds={36}
+      measureFirstChildShift
+      ariaLabel="Google reviews"
+    >
+      {sequence}
+      <div className="flex w-max gap-4 pr-4" aria-hidden>
+        {reviews.map((review, index) => (
+          <ReviewCard key={`b-${review.authorName}-${index}`} review={review} />
+        ))}
+      </div>
+      <div className="flex w-max gap-4 pr-4" aria-hidden>
+        {reviews.map((review, index) => (
+          <ReviewCard key={`c-${review.authorName}-${index}`} review={review} />
+        ))}
+      </div>
+      <div className="flex w-max gap-4 pr-4" aria-hidden>
+        {reviews.map((review, index) => (
+          <ReviewCard key={`d-${review.authorName}-${index}`} review={review} />
+        ))}
+      </div>
+    </PilotInfiniteRail>
+  );
+}
+
 type Props = {
   ratingResult: GooglePlaceRatingResult;
+  /** Owner reviews photograph. Omitted when the file is not in public/images. */
+  photoSrc?: string | null;
 };
 
 /**
@@ -35,14 +99,14 @@ type Props = {
  * Live rating/reviews when Places succeeds; polished customer fallback otherwise.
  * Never fabricates rating, count, or review text. Never exposes API/dev messaging.
  */
-export default function PilotGoogleReviews({ ratingResult }: Props) {
+export default function PilotGoogleReviews({ ratingResult, photoSrc }: Props) {
   const { google } = HOMEPAGE_AUTHORITY;
   const isLive = ratingResult.status === "live";
   const reviews = isLive ? ratingResult.reviews : [];
 
   return (
     <section
-      className="border-t border-border bg-charcoal py-14 sm:py-[4.5rem] lg:py-[5.25rem]"
+      className="wow-charcoal border-t border-white/10 py-14 sm:py-[4.5rem] lg:py-[5.25rem]"
       aria-labelledby="pilot-google-reviews-heading"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 xl:max-w-7xl">
@@ -58,6 +122,25 @@ export default function PilotGoogleReviews({ ratingResult }: Props) {
               >
                 What our clients say about Premium.
               </h2>
+              <h3 className="mt-6 text-[13px] font-medium uppercase tracking-[0.14em] text-gold">
+                How reviews are shown
+              </h3>
+              <ul className="mt-3 max-w-md list-disc space-y-1.5 pl-5 text-[14px] leading-relaxed text-white/90">
+                <li>The rating and review count come from Google when the profile is available.</li>
+                <li>Review excerpts are the text Google returns.</li>
+                <li>The full set of reviews stays on the Google profile.</li>
+              </ul>
+              {photoSrc ? (
+                <div className="relative mt-6 aspect-[16/9] max-h-52 overflow-hidden rounded-2xl">
+                  <Image
+                    src={photoSrc}
+                    alt="Bright office interior with a desk and windows"
+                    fill
+                    sizes="(min-width: 1024px) 480px, 100vw"
+                    className="object-cover"
+                  />
+                </div>
+              ) : null}
 
               {isLive ? (
                 <div className="mt-8">
@@ -103,27 +186,7 @@ export default function PilotGoogleReviews({ ratingResult }: Props) {
 
             <div className="flex flex-col justify-center gap-4">
               {reviews.length > 0 ? (
-                reviews.map((review, index) => (
-                  <article
-                    key={`${review.authorName}-${index}`}
-                    className="rounded-[16px] border border-white/10 bg-white/[0.05] px-5 py-5 backdrop-blur-sm sm:px-6"
-                  >
-                    <div className="flex items-center justify-between gap-3">
-                      <p className="text-[14px] font-medium text-white">
-                        {review.authorName}
-                      </p>
-                      <Stars rating={review.rating} />
-                    </div>
-                    {review.relativeTime ? (
-                      <p className="mt-1 text-[12px] text-white/60">
-                        {review.relativeTime}
-                      </p>
-                    ) : null}
-                    <p className="mt-3 text-[14px] leading-relaxed text-white/75 sm:text-[15px]">
-                      “{review.text}”
-                    </p>
-                  </article>
-                ))
+                <ReviewRail reviews={reviews} />
               ) : (
                 <div className="rounded-[18px] border border-white/10 bg-white/[0.04] px-6 py-8 sm:px-8 sm:py-10">
                   <p className="text-[12px] font-medium uppercase tracking-[0.14em] text-gold">

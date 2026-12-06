@@ -11,12 +11,15 @@ type RevealOnScrollProps = {
    * Use for above-the-fold hero headings/photos so LCP is measurable.
    */
   eager?: boolean;
+  /** Stagger once the element has entered, in milliseconds. */
+  delayMs?: number;
 };
 
 export default function RevealOnScroll({
   children,
   className = "",
   eager = false,
+  delayMs = 0,
 }: RevealOnScrollProps) {
   const ref = useRef<HTMLDivElement>(null);
   const reduceMotion = usePrefersReducedMotion();
@@ -46,6 +49,7 @@ export default function RevealOnScroll({
     <div
       ref={ref}
       className={`reveal-on-scroll ${visible ? "is-revealed" : ""} ${className}`}
+      style={delayMs > 0 ? { transitionDelay: `${delayMs}ms` } : undefined}
     >
       {children}
     </div>

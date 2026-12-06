@@ -33,7 +33,7 @@ function resolveContactHero(intent?: string, inquiry: ContactInquiry = "general"
     return {
       title: "Start a Life Inquiry",
       lead:
-        "Tell us a bit about what you are exploring — Premium will coordinate your connection with a licensed life-insurance professional through Oracle/head office.",
+        "Tell us a bit about what you are exploring — Premium will coordinate your connection with a licensed life-insurance professional through Oracle RMS.",
       formHeading: "Life insurance inquiry",
       hideQuoteCta: true,
     };
@@ -42,7 +42,7 @@ function resolveContactHero(intent?: string, inquiry: ContactInquiry = "general"
     return {
       title: "Start a Group Inquiry",
       lead:
-        "Tell us whether you represent an employer, association, or member — Premium will coordinate specialist access through Oracle/head office.",
+        "Tell us whether you represent an employer, association, or member — Premium will coordinate specialist access through Oracle RMS.",
       formHeading: "Group home & auto inquiry",
       hideQuoteCta: true,
     };

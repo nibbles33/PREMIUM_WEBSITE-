@@ -13,6 +13,8 @@ export type ProductPageContent = {
   eyebrow?: string;
   headline: string;
   subhead: string;
+  /** Sentences moved below the hero so the intro above the photo stays short. */
+  introBelowHero?: string;
   photographySlug?: string;
   quoteHref: string;
   quoteLabel: string;

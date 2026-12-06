@@ -7,14 +7,15 @@ type CountUpStatProps = {
   value: number;
   /** Suffix shown after the formatted number (e.g. "+"). */
   suffix?: string;
-  /** Optional accessible label describing the metric. */
-  ariaLabel?: string;
+  /** Decimal places. 0 renders a rounded integer. */
+  decimals?: number;
   className?: string;
   /** Duration in ms. Default 3000 for a deliberate, watchable count. */
   durationMs?: number;
 };
 
-function formatNumber(n: number): string {
+function formatNumber(n: number, decimals = 0): string {
+  if (decimals > 0) return n.toFixed(decimals);
   return Math.round(n).toLocaleString("en-CA");
 }
 
@@ -31,9 +32,10 @@ function easeInOutSine(t: number): number {
  * Small targets step through every integer (0→1→…→9 / 0→…→31).
  * Large targets use rounded continuous progress for a smooth climb.
  */
-function displayAtProgress(progress: number, target: number): number {
+function displayAtProgress(progress: number, target: number, decimals: number): number {
   if (progress <= 0) return 0;
   if (progress >= 1) return target;
+  if (decimals > 0) return progress * target;
 
   if (target <= 40) {
     // Step through every integer; +1 spread keeps the final digit on-screen
@@ -56,7 +58,7 @@ function displayAtProgress(progress: number, target: number): number {
 export default function CountUpStat({
   value,
   suffix = "",
-  ariaLabel,
+  decimals = 0,
   className,
   durationMs = 3000,
 }: CountUpStatProps) {
@@ -64,7 +66,7 @@ export default function CountUpStat({
   const completedRef = useRef(false);
   const startedRef = useRef(false);
   // Always start at 0 so the section does not show finished totals before trigger.
-  const [display, setDisplay] = useState(0);
+  const [display, setDisplay] = useState(value);
 
   useEffect(() => {
     const node = ref.current;
@@ -89,7 +91,7 @@ export default function CountUpStat({
       const tick = (now: number) => {
         const raw = Math.min(1, (now - start) / durationMs);
         const eased = easeInOutSine(raw);
-        setDisplay(displayAtProgress(eased, value));
+        setDisplay(displayAtProgress(eased, value, decimals));
         if (raw < 1) {
           frame = requestAnimationFrame(tick);
         } else {
@@ -123,28 +125,19 @@ export default function CountUpStat({
       observer.disconnect();
       cancelAnimationFrame(frame);
     };
-  }, [value, durationMs]);
+  }, [value, durationMs, decimals]);
 
-  const finalText = `${formatNumber(value)}${suffix}`;
-  const text = `${formatNumber(display)}${suffix}`;
+  const finalText = `${formatNumber(value, decimals)}${suffix}`;
+  const text = `${formatNumber(display, decimals)}${suffix}`;
 
   return (
-    <div
-      ref={ref}
-      className={className}
-      aria-label={ariaLabel ?? finalText}
-    >
+    <div ref={ref} className={className}>
       {/* Invisible final-width spacer prevents layout shift as digits grow. */}
       <span className="relative inline-block tabular-nums">
         <span className="invisible" aria-hidden="true">
           {finalText}
         </span>
-        <span
-          className="absolute inset-0 inline-flex items-baseline"
-          aria-hidden="true"
-        >
-          {text}
-        </span>
+        <span className="absolute inset-0 inline-flex items-baseline">{text}</span>
       </span>
     </div>
   );

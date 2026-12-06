@@ -1,0 +1,449 @@
+{
+  "manufacturing-insurance": {
+    "title": "Real manufacturing situations, and what may respond",
+    "scenarios": [
+      {
+        "icon": "settings",
+        "situation": "A part you made is blamed for an injury",
+        "whatHappens": "A customer's end user is injured, and the claim says a component you machined failed.",
+        "coverage": [
+          "Product liability"
+        ],
+        "answer": "Product liability may help respond to certain injury or property-damage claims alleging a product you manufacture or assemble caused harm, subject to products-completed operations wording.",
+        "watchOut": "Product liability doesn't pay recall or withdrawal costs. That's a separate coverage.",
+        "source": "Callout; Product Liability card"
+      },
+      {
+        "icon": "engine",
+        "situation": "Your CNC machine's motor seizes",
+        "whatHappens": "A key production machine suffers an internal electrical failure and stops.",
+        "coverage": [
+          "Equipment breakdown (where purchased)"
+        ],
+        "answer": "Where purchased, equipment breakdown may help address certain sudden internal mechanical or electrical failures of production equipment.",
+        "watchOut": "It isn't automatic on standard property forms. Fire and theft are property; motor seizure and arcing usually aren't.",
+        "source": "Equipment Breakdown card; Equipment breakdown vs commercial property"
+      },
+      {
+        "icon": "flame",
+        "situation": "A fire stops production for weeks",
+        "whatHappens": "A fire damages machinery and stock, and the plant can't run.",
+        "coverage": [
+          "Commercial property",
+          "Business interruption"
+        ],
+        "answer": "Property may help with machinery, raw materials, work-in-progress and finished goods. Where purchased, business interruption may help with lost income during a necessary production suspension.",
+        "watchOut": null,
+        "source": "Commercial Property and Business Interruption cards"
+      },
+      {
+        "icon": "truck-delivery",
+        "situation": "Your only coating supplier shuts down",
+        "whatHappens": "Your outsourced heat-treat or coating shop has a fire, and you can't finish orders.",
+        "coverage": [
+          "Contingent business interruption review"
+        ],
+        "answer": "Single-source suppliers create bottlenecks. Business interruption commonly requires covered physical loss to your own property, so supplier losses need a separate contingent BI discussion.",
+        "watchOut": "Supply shortages, labour disputes and closures without physical loss usually don't trigger BI.",
+        "source": "Key suppliers, customers, and contingent BI; Production interruption"
+      }
+    ]
+  },
+  "warehousing-insurance": {
+    "title": "Real warehouse situations, and what may respond",
+    "scenarios": [
+      {
+        "icon": "package",
+        "situation": "A customer's goods are damaged in your care",
+        "whatHappens": "A sprinkler leak ruins pallets you're storing for a client.",
+        "coverage": [
+          "Warehouse legal liability (where purchased)"
+        ],
+        "answer": "Where purchased, warehouse legal liability may address certain loss or damage to customers' goods in your care, custody or control, subject to policy terms and contract limits.",
+        "watchOut": "Your building policy doesn't automatically cover goods you store for others.",
+        "source": "Callout; Warehouse Legal Liability card; FAQ"
+      },
+      {
+        "icon": "forklift",
+        "situation": "A rack collapses during loading",
+        "whatHappens": "A forklift strikes racking and it collapses.",
+        "coverage": [
+          "Commercial property",
+          "General liability"
+        ],
+        "answer": "Property may help cover racking, forklifts and handling equipment. General liability may respond to certain injury claims from dock or warehouse incidents.",
+        "watchOut": null,
+        "source": "Commercial Property and General Liability cards; Forklifts, racking"
+      },
+      {
+        "icon": "truck",
+        "situation": "A driver is hurt at your loading dock",
+        "whatHappens": "A visiting truck driver is injured at your dock.",
+        "coverage": [
+          "General liability"
+        ],
+        "answer": "General liability may help respond to certain third-party injury claims arising from warehouse operations, such as loading-dock incidents, subject to policy terms.",
+        "watchOut": null,
+        "source": "General Liability card"
+      },
+      {
+        "icon": "flame",
+        "situation": "A fire stops operations",
+        "whatHappens": "A fire closes the warehouse and contracts can't be fulfilled.",
+        "coverage": [
+          "Commercial property",
+          "Business interruption"
+        ],
+        "answer": "Property may help with the structure and equipment. Business interruption, where purchased, may help with lost income after a covered loss.",
+        "watchOut": "Your 3PL contracts may set liability limits and excluded commodities. Make sure your coverage matches them.",
+        "source": "Business Interruption card; Warehouse legal liability and storage contracts"
+      }
+    ]
+  },
+  "cargo-freight-insurance": {
+    "title": "Real cargo situations, and what may respond",
+    "scenarios": [
+      {
+        "icon": "truck",
+        "situation": "A loaded trailer is stolen",
+        "whatHappens": "A trailer full of a shipper's goods is stolen from a truck stop.",
+        "coverage": [
+          "Motor truck cargo"
+        ],
+        "answer": "Where purchased, motor truck cargo may address certain physical loss to freight you carry for hire, including theft, subject to causes of loss and security conditions.",
+        "watchOut": "Theft coverage often depends on security conditions: locked units, approved parking, GPS.",
+        "source": "Motor Truck Cargo card; Theft, security, and unattended vehicles"
+      },
+      {
+        "icon": "car-crash",
+        "situation": "A collision damages the freight",
+        "whatHappens": "Your truck is in an accident and the load is destroyed.",
+        "coverage": [
+          "Motor truck cargo",
+          "Commercial auto (separate)"
+        ],
+        "answer": "Cargo coverage may address damage to the freight. Commercial auto handles third-party injury and damage from the truck, but it doesn't insure the freight.",
+        "watchOut": null,
+        "source": "Callout; Automobile liability does not insure the freight"
+      },
+      {
+        "icon": "snowflake",
+        "situation": "The reefer fails and the load spoils",
+        "whatHappens": "Refrigeration breaks down on the road and a temperature-sensitive load spoils.",
+        "coverage": [
+          "Refrigerated cargo"
+        ],
+        "answer": "Refrigerated cargo may address certain loss from refrigeration breakdown or temperature excursion where endorsements apply, subject to maintenance requirements and sublimits.",
+        "watchOut": null,
+        "source": "Refrigerated Cargo card"
+      },
+      {
+        "icon": "route",
+        "situation": "A brokered load goes missing",
+        "whatHappens": "You arranged the haul as a freight broker, and the carrier's truck disappears with the load.",
+        "coverage": [
+          "Contingent cargo (where purchased)"
+        ],
+        "answer": "For freight brokers, contingent cargo may address certain loss on a brokered load, subject to policy wording and limits.",
+        "watchOut": "Carriers and brokers need different cargo forms. Don't assume one covers the other.",
+        "source": "Contingent Cargo card; FAQ"
+      }
+    ]
+  },
+  "trucking-insurance": {
+    "title": "Real trucking situations, and what may respond",
+    "scenarios": [
+      {
+        "icon": "car-crash",
+        "situation": "Your tractor-trailer is in a highway crash",
+        "whatHappens": "Your unit is involved in a multi-vehicle collision.",
+        "coverage": [
+          "Auto liability",
+          "Physical damage"
+        ],
+        "answer": "Commercial auto liability may help respond to certain injury and property-damage claims from use on public roads. Physical damage, where purchased, may help repair or replace your tractor and trailer.",
+        "watchOut": null,
+        "source": "Liability Coverage and Physical Damage cards"
+      },
+      {
+        "icon": "package",
+        "situation": "A shipper's freight is damaged",
+        "whatHappens": "A load you're hauling for a customer is damaged in transit.",
+        "coverage": [
+          "Cargo insurance"
+        ],
+        "answer": "Where purchased, cargo coverage may address certain loss or damage to freight you carry for hire, subject to commodity exclusions and limits.",
+        "watchOut": "Cargo isn't automatically included with your auto policy. It needs its own underwriting.",
+        "source": "Callout; Cargo Insurance card; FAQ"
+      },
+      {
+        "icon": "flag",
+        "situation": "You start running loads into Michigan",
+        "whatHappens": "You add regular U.S. lanes to your operation.",
+        "coverage": [
+          "Cross-border coverage"
+        ],
+        "answer": "Operating in the U.S. may require territory extensions, higher limits and endorsements beyond a Canada-only policy, subject to underwriting.",
+        "watchOut": "Disclose lanes and frequency. Undisclosed cross-border exposure creates gaps.",
+        "source": "Cross-Border Coverage card; Cross-border disclosure"
+      },
+      {
+        "icon": "file-certificate",
+        "situation": "A shipper demands higher cargo limits",
+        "whatHappens": "A new customer requires a certificate with higher cargo limits before tendering freight.",
+        "coverage": [
+          "Cargo insurance (contract limits)"
+        ],
+        "answer": "Shippers, brokers and 3PL contracts often set minimum cargo limits and deductibles. Those are contract requirements separate from your base auto policy.",
+        "watchOut": "CVOR is MTO registration, not insurance.",
+        "source": "Callout; CVOR is MTO registration"
+      }
+    ]
+  },
+  "commercial-auto-insurance": {
+    "title": "Real business vehicle situations, and what may respond",
+    "scenarios": [
+      {
+        "icon": "car-crash",
+        "situation": "Your service van causes a serious accident",
+        "whatHappens": "An employee in your van causes a collision with injuries.",
+        "coverage": [
+          "Third-party auto liability"
+        ],
+        "answer": "Commercial auto liability may help respond to certain injury and property-damage claims from the use of business vehicles on public roads, subject to limits.",
+        "watchOut": "Statutory minimums are low compared with serious claims. Many businesses carry much higher limits.",
+        "source": "Callout; Third-Party Auto Liability card"
+      },
+      {
+        "icon": "car",
+        "situation": "An employee crashes their own car on an errand",
+        "whatHappens": "A staff member has an accident driving their personal car to a client.",
+        "coverage": [
+          "Hired & non-owned auto"
+        ],
+        "answer": "Where purchased, hired and non-owned auto may address certain liability when employees drive rented, borrowed or personal vehicles for business.",
+        "watchOut": null,
+        "source": "Hired & Non-Owned Auto card; Hired and non-owned auto exposure"
+      },
+      {
+        "icon": "tools",
+        "situation": "Tools are stolen from your van",
+        "whatHappens": "Someone breaks into the van overnight and takes your tools.",
+        "coverage": [
+          "Separate tools or inland marine coverage"
+        ],
+        "answer": "Tools and stock in a service van aren't covered by the auto policy. They need inland marine, cargo or separate property coverage.",
+        "watchOut": null,
+        "source": "Cargo and equipment — not the automobile policy"
+      },
+      {
+        "icon": "hail",
+        "situation": "Hail damages your fleet",
+        "whatHappens": "A hailstorm damages several company vehicles in your lot.",
+        "coverage": [
+          "Collision & comprehensive (optional)"
+        ],
+        "answer": "Where purchased, comprehensive and collision coverage may help repair or replace owned or leased business vehicles, subject to deductibles.",
+        "watchOut": "Collision and comprehensive aren't automatic on every commercial policy.",
+        "source": "Collision & Comprehensive card"
+      }
+    ]
+  },
+  "garage-dealership-insurance": {
+    "title": "Real garage and dealership situations, and what may respond",
+    "scenarios": [
+      {
+        "icon": "car-garage",
+        "situation": "A customer's car is damaged in your bay",
+        "whatHappens": "A vehicle falls from a hoist during service.",
+        "coverage": [
+          "Customer vehicles (legal liability)"
+        ],
+        "answer": "Legal liability under your garage automobile policy may respond to certain damage involving customer vehicles in your care during service, subject to limits and deductibles.",
+        "watchOut": "The customer's own insurer may pay first. Your policy responds to your legal liability, not every scratch.",
+        "source": "Callout; Customer Vehicles card"
+      },
+      {
+        "icon": "cloud-storm",
+        "situation": "Hail hits your open lot",
+        "whatHappens": "A hailstorm damages dozens of units on your lot.",
+        "coverage": [
+          "Dealer inventory & open lot"
+        ],
+        "answer": "Physical damage coverage on dealer-owned inventory may respond to covered perils such as hail, fire, theft or vandalism, subject to stated values.",
+        "watchOut": null,
+        "source": "Dealer Inventory & Open Lot card"
+      },
+      {
+        "icon": "wrench",
+        "situation": "A customer blames a repair for an accident",
+        "whatHappens": "After a brake job, a customer says your work caused a crash.",
+        "coverage": [
+          "Garage operations liability"
+        ],
+        "answer": "Garage liability may address certain completed-operations claims such as alleged faulty repairs, distinct from your garage automobile sections.",
+        "watchOut": null,
+        "source": "Garage Operations Liability card"
+      },
+      {
+        "icon": "steering-wheel",
+        "situation": "A test drive ends in a collision",
+        "whatHappens": "A prospective buyer crashes during a test drive.",
+        "coverage": [
+          "Garage automobile liability"
+        ],
+        "answer": "Test drives involve garage automobile liability and driver eligibility rules. Disclose your sales process and who drives.",
+        "watchOut": null,
+        "source": "Test drives and dealer plates"
+      }
+    ]
+  },
+  "tow-truck-insurance": {
+    "title": "Real towing situations, and what may respond",
+    "scenarios": [
+      {
+        "icon": "truck",
+        "situation": "A customer's car is damaged while on the hook",
+        "whatHappens": "A vehicle you're towing is damaged in transit.",
+        "coverage": [
+          "On-hook & customer vehicle care"
+        ],
+        "answer": "Where available, on-hook or bailee-type coverage may address certain loss to customer vehicles while being towed or in your care.",
+        "watchOut": "On-hook isn't automatic. Your auto liability doesn't cover the car you're towing.",
+        "source": "Callout; On-Hook card; FAQ"
+      },
+      {
+        "icon": "car-crash",
+        "situation": "Your wrecker causes a collision",
+        "whatHappens": "Your tow truck is involved in an accident on the highway.",
+        "coverage": [
+          "Commercial auto liability",
+          "Physical damage"
+        ],
+        "answer": "Auto liability may help respond to certain third-party claims from use of your tow vehicles. Physical damage, where purchased, may address damage to your truck.",
+        "watchOut": null,
+        "source": "Commercial Auto Liability and Physical Damage cards"
+      },
+      {
+        "icon": "lock-open",
+        "situation": "A vehicle is stolen from your storage lot",
+        "whatHappens": "An impounded car disappears from your yard overnight.",
+        "coverage": [
+          "Storage lot exposure"
+        ],
+        "answer": "Impound and storage yards create premises and bailee exposures that differ from highway auto. Ask whether vehicles in storage are covered and at what limits.",
+        "watchOut": null,
+        "source": "Storage Lots card; FAQ"
+      },
+      {
+        "icon": "file-certificate",
+        "situation": "A police or motor-club contract sets requirements",
+        "whatHappens": "A municipal towing contract requires specific coverage and limits.",
+        "coverage": [
+          "Contract requirements"
+        ],
+        "answer": "Contractual insurance requirements from municipalities, police boards or motor clubs must match what your program can support.",
+        "watchOut": null,
+        "source": "Police and motor-club contracts"
+      }
+    ]
+  },
+  "product-recall-insurance": {
+    "title": "Real recall situations, and what may respond",
+    "scenarios": [
+      {
+        "icon": "alert-octagon",
+        "situation": "You have to pull a batch from shelves",
+        "whatHappens": "Contamination is found and you must retrieve a product batch.",
+        "coverage": [
+          "Recall expenses"
+        ],
+        "answer": "Recall coverage may help with certain costs to notify, retrieve, store and dispose of affected products after a covered recall event, subject to the policy trigger.",
+        "watchOut": "A recall, even one a regulator is involved in, doesn't automatically trigger coverage. It depends on how the policy defines the event.",
+        "source": "Recall Expenses card; callout"
+      },
+      {
+        "icon": "replace",
+        "situation": "You need to replace recalled product",
+        "whatHappens": "Customers expect replacement product after the recall.",
+        "coverage": [
+          "Replacement costs (where included)"
+        ],
+        "answer": "Replacement costs may be covered only where the form or endorsement includes replacement expense.",
+        "watchOut": null,
+        "source": "Replacement Costs card"
+      },
+      {
+        "icon": "flask",
+        "situation": "You need lab testing and crisis help",
+        "whatHappens": "You need lab tests and a consultant to manage the recall.",
+        "coverage": [
+          "Consultant & lab fees (where included)"
+        ],
+        "answer": "Where included, coverage may help with certain consultant, crisis-management or lab testing costs tied to a covered recall.",
+        "watchOut": null,
+        "source": "Consultant & Lab Fees card"
+      },
+      {
+        "icon": "users",
+        "situation": "Someone is injured by the product too",
+        "whatHappens": "Alongside the recall, a consumer claims injury from the product.",
+        "coverage": [
+          "Product liability (separate)"
+        ],
+        "answer": "Product liability addresses third-party injury claims. Recall insurance addresses your first-party recall costs. One doesn't pay the other's losses.",
+        "watchOut": "You likely need both, coordinated.",
+        "source": "FAQ; Coordination with product liability limits"
+      }
+    ]
+  },
+  "equipment-breakdown-insurance": {
+    "title": "Real breakdown situations, and what may respond",
+    "scenarios": [
+      {
+        "icon": "engine",
+        "situation": "A motor burns out",
+        "whatHappens": "A key motor burns out suddenly and production stops.",
+        "coverage": [
+          "Mechanical & electrical breakdown"
+        ],
+        "answer": "Where purchased, coverage may help address certain sudden and accidental breakdown of covered equipment, subject to definitions and exclusions.",
+        "watchOut": "Breakdown is a different trigger from fire or wind. Not every equipment failure counts as a covered breakdown.",
+        "source": "Callout; Mechanical & Electrical Breakdown card"
+      },
+      {
+        "icon": "snowflake",
+        "situation": "A breakdown spoils your stock",
+        "whatHappens": "A refrigeration compressor fails and your inventory is lost.",
+        "coverage": [
+          "Spoilage (when arranged)"
+        ],
+        "answer": "Where endorsed, spoilage of stock from a covered breakdown may be available, subject to separate limits and conditions.",
+        "watchOut": null,
+        "source": "Spoilage & Interruption card"
+      },
+      {
+        "icon": "elevator",
+        "situation": "Your building's elevator or HVAC fails",
+        "whatHappens": "The elevator or HVAC plant in your commercial building breaks down.",
+        "coverage": [
+          "Building systems"
+        ],
+        "answer": "HVAC plants, elevators, electrical distribution and boilers serving commercial buildings are frequent breakdown subjects for landlords and owner-occupants.",
+        "watchOut": null,
+        "source": "Building Systems card"
+      },
+      {
+        "icon": "clock",
+        "situation": "Replacement parts take months",
+        "whatHappens": "A critical machine fails and the replacement has a long lead time.",
+        "coverage": [
+          "Breakdown limits & interruption planning"
+        ],
+        "answer": "Long lead-time equipment may need intentional limits and interruption planning beyond a basic breakdown limit.",
+        "watchOut": "Breakdown is often a separate endorsement, not automatic. Confirm it's on your policy.",
+        "source": "Valuation and replacement lead times; FAQ"
+      }
+    ]
+  }
+}

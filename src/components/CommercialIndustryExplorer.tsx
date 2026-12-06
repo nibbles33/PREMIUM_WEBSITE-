@@ -284,6 +284,25 @@ export default function CommercialIndustryExplorer({
 
   const active =
     INDUSTRIES.find((industry) => industry.id === activeId) ?? INDUSTRIES[0];
+  const home = surface === "homepage";
+  const listRef = useRef<HTMLDivElement>(null);
+  const [indicator, setIndicator] = useState({ left: 0, top: 0, width: 0 });
+  const [fadingPhoto, setFadingPhoto] = useState<typeof active | null>(null);
+
+  useEffect(() => {
+    if (!home) return;
+    const list = listRef.current;
+    const index = INDUSTRIES.findIndex((item) => item.id === active.id);
+    const button = tabRefs.current[index];
+    if (!list || !button) return;
+    const listRect = list.getBoundingClientRect();
+    const buttonRect = button.getBoundingClientRect();
+    setIndicator({
+      left: buttonRect.left - listRect.left + list.scrollLeft,
+      top: buttonRect.bottom - listRect.top - 3,
+      width: buttonRect.width,
+    });
+  }, [active.id, home]);
 
   useEffect(() => {
     return () => {
@@ -294,6 +313,13 @@ export default function CommercialIndustryExplorer({
   const selectIndustry = useCallback(
     (id: string) => {
       if (id === activeIdRef.current) return;
+      const previous =
+        INDUSTRIES.find((industry) => industry.id === activeIdRef.current) ??
+        null;
+      if (surface === "homepage" && !reduceMotion && previous) {
+        setFadingPhoto(previous);
+        window.setTimeout(() => setFadingPhoto(null), 320);
+      }
       activeIdRef.current = id;
       track("commercial_category_select", {
         category_id: id,
@@ -364,22 +390,27 @@ export default function CommercialIndustryExplorer({
 
   return (
     <section
-      className="bg-[#0E1C2E] py-12 sm:py-14 lg:py-16"
+      id={surface === "homepage" ? "pilot-commercial-industries" : undefined}
+      className={
+        home
+          ? "bg-[#FAFAF8] py-12 sm:py-14 lg:py-16"
+          : "bg-[#0E1C2E] py-12 sm:py-14 lg:py-16"
+      }
       aria-labelledby="industries-heading"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 xl:max-w-7xl">
         <RevealOnScroll>
           <div className="max-w-3xl">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-gold">
+            <p className={`text-[11px] font-semibold uppercase tracking-[0.16em] ${home ? "text-gold-dark" : "text-gold"}`}>
               Commercial industries
             </p>
             <h2
               id="industries-heading"
-              className="mt-3 text-[2rem] font-medium tracking-[-0.03em] text-white sm:text-[2.5rem] lg:text-[2.85rem]"
+              className={`mt-3 text-[2rem] font-medium tracking-[-0.03em] sm:text-[2.5rem] lg:text-[2.85rem] ${home ? "text-charcoal" : "text-white"}`}
             >
               Industries we cover
             </h2>
-            <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-white/80 sm:text-base">
+            <p className={`mt-3 max-w-2xl text-[15px] leading-relaxed sm:text-base ${home ? "text-secondary" : "text-white/80"}`}>
               Dedicated coverage pages for the industries that power
               Windsor-Essex — from construction and manufacturing to
               hospitality, transportation, healthcare, and community
@@ -389,10 +420,18 @@ export default function CommercialIndustryExplorer({
         </RevealOnScroll>
 
         <div
-          className="pilot-scroll-hide mt-8 flex gap-2 overflow-x-auto pb-1 max-md:snap-x max-md:snap-mandatory md:flex-wrap md:justify-center md:overflow-visible xl:grid xl:w-full xl:grid-cols-9"
+          ref={listRef}
+          className="pilot-scroll-hide relative mt-8 flex gap-2 overflow-x-auto pb-2 max-md:snap-x max-md:snap-mandatory md:flex-wrap md:justify-center md:overflow-visible xl:grid xl:w-full xl:grid-cols-9"
           role="tablist"
           aria-label="Commercial insurance industries"
         >
+          {home && !reduceMotion ? (
+            <span
+              className="pointer-events-none absolute z-10 h-[3px] rounded-full bg-gold transition-[left,width,top] duration-300 ease-out"
+              style={{ left: indicator.left, width: indicator.width, top: indicator.top }}
+              aria-hidden
+            />
+          ) : null}
           {INDUSTRIES.map((industry, index) => {
             const isActive = industry.id === active.id;
             const Icon = TAB_ICONS[industry.id] ?? Shield;
@@ -406,16 +445,17 @@ export default function CommercialIndustryExplorer({
                 type="button"
                 role="tab"
                 id={`${baseId}-tab-${industry.id}`}
-                aria-label={industry.label}
                 aria-selected={isActive}
                 aria-controls={`${baseId}-panel`}
                 tabIndex={isActive ? 0 : -1}
                 onClick={() => selectIndustry(industry.id)}
                 onKeyDown={(event) => onTabKeyDown(event, index)}
-                className={`flex min-h-[4.75rem] snap-start shrink-0 flex-col items-center justify-center gap-1 rounded-xl border px-2 py-2 text-center transition-colors max-md:min-w-[7.5rem] md:w-[calc(20%-0.45rem)] md:max-w-[11.5rem] xl:w-auto xl:max-w-none xl:min-w-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
+                className={`flex min-h-[4.75rem] snap-start shrink-0 flex-col items-center justify-center gap-1 rounded-xl border px-2 py-2 text-center transition-colors max-md:min-w-[7.5rem] md:w-[calc(20%-0.45rem)] md:max-w-[11.5rem] xl:w-auto xl:max-w-none xl:min-w-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold ${
                   isActive
                     ? "border-gold bg-gold text-charcoal shadow-[0_8px_22px_rgba(208,173,38,0.32)]"
-                    : "border-white/15 bg-white/5 text-white/85 hover:border-gold/70 hover:bg-white/10 hover:text-white"
+                    : home
+                      ? "border-charcoal/15 bg-white text-charcoal hover:border-gold/70"
+                      : "border-white/15 bg-white/5 text-white/85 hover:border-gold/70 hover:bg-white/10 hover:text-white"
                 }`}
               >
                 <Icon
@@ -430,7 +470,9 @@ export default function CommercialIndustryExplorer({
                       line2
                         ? isActive
                           ? "text-charcoal/80"
-                          : "text-white/70"
+                          : home
+                            ? "text-charcoal/70"
+                            : "text-white/70"
                         : "invisible"
                     }`}
                   >
@@ -460,7 +502,11 @@ export default function CommercialIndustryExplorer({
                   fill
                   sizes="(max-width: 1023px) 100vw, 560px"
                   quality={92}
-                  className="object-cover"
+                  className={`object-cover ${
+                    home && !reduceMotion
+                      ? "transition-opacity duration-300 ease-out"
+                      : ""
+                  }`}
                   style={
                     active.imagePosition
                       ? { objectPosition: active.imagePosition }
@@ -470,6 +516,22 @@ export default function CommercialIndustryExplorer({
               ) : (
                 <div className="absolute inset-0 bg-[#15283A]" />
               )}
+              {fadingPhoto?.imageSrc ? (
+                <Image
+                  src={fadingPhoto.imageSrc}
+                  alt=""
+                  fill
+                  sizes="(max-width: 1023px) 100vw, 560px"
+                  quality={92}
+                  className="object-cover"
+                  style={{
+                    animation: reduceMotion
+                      ? undefined
+                      : "wow-fade-out 300ms ease-out forwards",
+                    objectPosition: fadingPhoto.imagePosition,
+                  }}
+                />
+              ) : null}
             </div>
 
             <div className="flex min-w-0 flex-col bg-[linear-gradient(165deg,#425468_0%,#3a4b5d_100%)] p-5 sm:p-7 lg:p-8">

@@ -202,8 +202,6 @@ export const BATCH_A_EXPLORER_SCENES: Record<string, BatchAExplorerScene> = {
       "follow-form-vs-broader": [],
       "contractual-limit-demands": [],
     },
-    sceneNote:
-      "The scene shows premises and vehicles. It does not show policy wording, follow-form terms, or an extra limit.",
   },
   "equipment-breakdown-insurance": {
     src: explorerSrc("equipment-breakdown-insurance-explorer.png"),

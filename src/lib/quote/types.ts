@@ -55,6 +55,8 @@ export type QuoteUrlParams = {
   businessType?: string | null;
   vehicleType?: string | null;
   homeType?: string | null;
+  /** primary, secondary (cottage / seasonal), or rental. */
+  occupancy?: string | null;
   size?: string | null;
   vehicleBodyType?: string | null;
 };

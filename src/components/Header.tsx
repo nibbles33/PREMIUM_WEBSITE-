@@ -3,21 +3,20 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, Phone, X } from "lucide-react";
-import { useEffect, useState } from "react";
+import { Menu, Phone, Search, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import ProductFinder from "@/components/nav/ProductFinder";
 import {
   BusinessNavDropdown,
-  CascadingNavDropdown,
   MobileCascadingNavSection,
   MobileNavSection,
   PersonalNavDropdown,
   SimpleNavDropdown,
 } from "@/components/nav/NavDropdowns";
-import { businessNavCategories } from "@/data/nav-business";
-import { lifeInsuranceNavLinks } from "@/data/nav-life";
+import { aboutNavLinks, navItems } from "@/data/nav";
+import { businessCoverageLinks, businessNavCategories } from "@/data/nav-business";
+import { lifeInsuranceNavHub, lifeInsuranceNavLinks } from "@/data/nav-life";
 import { personalNavGroups } from "@/data/nav-personal";
-import { resourcesNavGroups } from "@/data/nav-resources";
-import { navItems } from "@/data/nav";
 import { contextualQuoteHrefFromPathname } from "@/lib/quote/contextualQuoteHref";
 import { BROKERAGE_PHONE_DISPLAY } from "@/lib/seo/structured-data";
 
@@ -63,24 +62,19 @@ function DesktopNavItem({
       return (
         <SimpleNavDropdown
           label={label}
-          hubHref={href}
-          hubLabel="View life insurance hub →"
+          hubHref={lifeInsuranceNavHub.href}
+          hubLabel="View life & benefits →"
           links={lifeInsuranceNavLinks}
           onNavigate={onNavigate}
         />
       );
-    case "resources":
+    case "about":
       return (
-        <CascadingNavDropdown
+        <SimpleNavDropdown
           label={label}
-          menu="resources"
-          categories={resourcesNavGroups.map((g) => ({
-            id: g.id,
-            title: g.title,
-            links: g.links,
-          }))}
-          hubHref={href}
-          hubLabel="View all resources →"
+          links={aboutNavLinks}
+          showQuoteCta={false}
+          showHubLink={false}
           onNavigate={onNavigate}
         />
       );
@@ -101,6 +95,9 @@ export default function Header() {
   const pathname = usePathname();
   const quoteHref = contextualQuoteHrefFromPathname(pathname);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const searchButtonRef = useRef<HTMLButtonElement>(null);
   const closeMenu = () => setMenuOpen(false);
 
   useEffect(() => {
@@ -121,6 +118,35 @@ export default function Header() {
     return () => window.removeEventListener("keydown", onKey);
   }, [menuOpen]);
 
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 80);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      const target = event.target as HTMLElement | null;
+      const typing =
+        target instanceof HTMLInputElement ||
+        target instanceof HTMLTextAreaElement ||
+        target?.isContentEditable;
+      const shortcut =
+        ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") ||
+        (event.key === "/" && !event.metaKey && !event.ctrlKey && !event.altKey && !typing);
+      if (!shortcut) return;
+      event.preventDefault();
+      if (window.matchMedia("(max-width: 1023px)").matches) {
+        setMenuOpen(true);
+        return;
+      }
+      setSearchOpen(true);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
   return (
     <>
       <header className="sticky top-0 z-50">
@@ -132,18 +158,36 @@ export default function Header() {
             <p className="shrink-0 text-[10px] font-normal tracking-wide text-[#8a8f8e] sm:text-[11px]">
               A Division of Oracle RMS
             </p>
-            <div className="flex flex-wrap items-center justify-end gap-x-3 gap-y-0.5 text-[10px] font-medium text-[#D0AD26] sm:gap-x-4 sm:text-[11px]">
+            <div className="flex flex-wrap items-center justify-end gap-x-2.5 gap-y-0.5 text-[10px] font-medium text-[#D0AD26] sm:gap-x-3 sm:text-[11px]">
+              <Link href="/claims/" className="inline-flex min-h-6 items-center px-1 transition-colors hover:text-[#E4C558]">
+                Claims
+              </Link>
+              <span className="text-[#D0AD26]/40" aria-hidden>
+                ·
+              </span>
+              <Link href="/payment/" className="inline-flex min-h-6 items-center px-1 transition-colors hover:text-[#E4C558]">
+                Make a Payment
+              </Link>
+              <span className="text-[#D0AD26]/40" aria-hidden>
+                ·
+              </span>
+              <Link href="/contact/" className="inline-flex min-h-6 items-center px-1 transition-colors hover:text-[#E4C558]">
+                Contact
+              </Link>
+              <span className="text-[#D0AD26]/40" aria-hidden>
+                ·
+              </span>
               <a
                 href={PHONE_HREF}
                 data-track-location="header"
-                className="transition-colors hover:text-[#E4C558]"
+                className="inline-flex min-h-6 items-center px-1 transition-colors hover:text-[#E4C558]"
               >
                 {BROKERAGE_PHONE_DISPLAY}
               </a>
-              <span className="text-[#D0AD26]/40" aria-hidden>
-                |
+              <span className="hidden text-[#D0AD26]/40 xl:inline" aria-hidden>
+                ·
               </span>
-              <span className="text-right">
+              <span className="hidden text-right xl:inline">
                 3063 Dougall Ave, Windsor, ON N9E 1S3
               </span>
             </div>
@@ -151,10 +195,16 @@ export default function Header() {
         </div>
 
         <div
-          className="border-b border-border"
-          style={{ backgroundColor: "#FAFAF8", borderBottomColor: "#E5E3DC" }}
+          className={`relative border-b border-border transition-[background-color,backdrop-filter] duration-300 ${
+            scrolled ? "bg-[#FAFAF8]/80 backdrop-blur-md" : "bg-[#FAFAF8]"
+          }`}
+          style={{ borderBottomColor: "#E5E3DC" }}
         >
-          <div className="mx-auto flex h-16 max-w-6xl items-center gap-2 px-3 min-[380px]:gap-3 min-[380px]:px-4 sm:gap-4 sm:px-6 lg:h-[4.5rem] lg:gap-5 lg:px-8 xl:max-w-7xl xl:gap-8">
+          <div
+            className={`mx-auto flex max-w-6xl items-center gap-2 px-3 transition-[height] duration-300 min-[380px]:gap-3 min-[380px]:px-4 sm:gap-4 sm:px-6 lg:gap-5 lg:px-8 xl:max-w-7xl xl:gap-8 ${
+              scrolled ? "h-14 lg:h-16" : "h-16 lg:h-[4.5rem]"
+            }`}
+          >
             <LogoMark className="relative z-10 min-w-0 shrink" />
 
             <nav
@@ -172,6 +222,17 @@ export default function Header() {
             </nav>
 
             <div className="ml-auto hidden shrink-0 items-center gap-4 lg:flex xl:gap-5">
+              <button
+                ref={searchButtonRef}
+                type="button"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-md text-charcoal hover:text-gold-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+                aria-expanded={searchOpen}
+                aria-controls="product-finder"
+                aria-label="Search insurance pages"
+                onClick={() => setSearchOpen((open) => !open)}
+              >
+                <Search className="h-5 w-5" aria-hidden />
+              </button>
               <Link
                 href={BROKER_HREF}
                 className="nav-link-animated whitespace-nowrap text-[13px] font-medium text-charcoal hover:text-gold-dark xl:text-sm"
@@ -226,6 +287,16 @@ export default function Header() {
               </button>
             </div>
           </div>
+          <div id="product-finder">
+            <ProductFinder
+              mode="desktop"
+              open={searchOpen}
+              onOpenChange={(open) => {
+                setSearchOpen(open);
+                if (!open) searchButtonRef.current?.focus();
+              }}
+            />
+          </div>
         </div>
       </header>
 
@@ -238,7 +309,30 @@ export default function Header() {
           aria-label="Navigation menu"
         >
           <div className="flex min-h-full flex-col px-4 pb-8 pt-20 sm:px-6">
-            <nav className="flex flex-1 flex-col" aria-label="Mobile">
+            <ProductFinder mode="mobile" />
+            <nav className="mt-4 flex flex-1 flex-col" aria-label="Mobile">
+              <MobileCascadingNavSection
+                title="Business"
+                categories={[
+                  ...businessNavCategories.map((c) => ({
+                    id: c.id,
+                    title: c.title,
+                    links: c.links,
+                    role: c.role,
+                  })),
+                  {
+                    id: "by-coverage",
+                    title: "By coverage",
+                    links: businessCoverageLinks,
+                  },
+                ]}
+                onNavigate={closeMenu}
+                showQuoteCta
+                quoteHref={quoteHref}
+                hubHref="/commercial-insurance/"
+                hubLabel="View commercial insurance hub →"
+                leftRailLabel="Industries"
+              />
               <MobileCascadingNavSection
                 title="Personal"
                 categories={personalNavGroups.map((g) => ({
@@ -252,48 +346,20 @@ export default function Header() {
                 hubHref="/personal/"
                 hubLabel="View personal insurance hub →"
               />
-              <MobileCascadingNavSection
-                title="Business"
-                categories={businessNavCategories.map((c) => ({
-                  id: c.id,
-                  title: c.title,
-                  links: c.links,
-                  role: c.role,
-                }))}
-                onNavigate={closeMenu}
-                showQuoteCta
-                quoteHref={quoteHref}
-                hubHref="/commercial-insurance/"
-                hubLabel="View commercial insurance hub →"
-                leftRailLabel="Industries"
-              />
               <MobileNavSection
-                title="Life Insurance"
+                title="Life & Benefits"
                 links={lifeInsuranceNavLinks}
                 onNavigate={closeMenu}
                 showQuoteCta
                 quoteHref={quoteHref}
                 hubHref="/life-insurance/"
-                hubLabel="View life insurance hub →"
+                hubLabel="View life & benefits →"
               />
-              <MobileCascadingNavSection
-                title="Resources"
-                categories={resourcesNavGroups.map((g) => ({
-                  id: g.id,
-                  title: g.title,
-                  links: g.links,
-                }))}
+              <MobileNavSection
+                title="About"
+                links={aboutNavLinks}
                 onNavigate={closeMenu}
-                hubHref="/resources/"
-                hubLabel="View all resources →"
               />
-              <Link
-                href="/about/"
-                className="flex min-h-14 items-center border-b border-border py-4 text-lg font-medium text-charcoal"
-                onClick={closeMenu}
-              >
-                About
-              </Link>
             </nav>
             <div className="mt-6 flex flex-col gap-3">
               <a

@@ -14,13 +14,12 @@ type PartnerLogoCardProps = {
 const sizeClasses = {
   marquee: {
     shell:
-      "h-[72px] min-w-[148px] px-5 sm:h-[84px] sm:min-w-[172px] sm:px-6",
-    img: "max-h-11 sm:max-h-[52px] max-w-[132px] sm:max-w-[152px]",
+      "h-[88px] min-w-[160px] px-5 sm:h-[104px] sm:min-w-[188px] sm:px-6 lg:h-[120px] lg:min-w-[210px]",
+    img: "max-h-12 max-w-[140px] sm:max-h-16 sm:max-w-[168px] lg:max-h-[72px] lg:max-w-[188px]",
   },
   directory: {
-    // Keep white cards compact; enlarge the logo within existing box height.
-    shell: "h-[92px] px-3 sm:h-[100px] sm:px-4",
-    img: "max-h-[68px] sm:max-h-[76px] max-w-[175px] sm:max-w-[200px]",
+    shell: "h-auto min-h-[168px] flex-col gap-3 px-3 py-4 sm:min-h-[176px] sm:px-4",
+    img: "h-16 w-auto max-w-[168px] object-contain sm:h-[72px] sm:max-w-[188px]",
   },
 } as const;
 
@@ -32,16 +31,22 @@ export default function PartnerLogoCard({
   className = "",
 }: PartnerLogoCardProps) {
   const dims = sizeClasses[size];
+  const showName = size === "directory";
   const inner = (
     <>
       <Image
         src={partner.src}
-        alt={partner.alt}
+        alt={showName ? "" : partner.alt}
         width={240}
         height={96}
         quality={90}
         className={`h-auto w-auto object-contain ${dims.img}`}
       />
+      {showName ? (
+        <span className="line-clamp-2 text-center text-[13px] font-medium leading-snug text-charcoal">
+          {partner.name}
+        </span>
+      ) : null}
     </>
   );
 

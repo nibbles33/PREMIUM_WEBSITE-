@@ -48,10 +48,12 @@ function lifeRelatedExcept(slug: string) {
   return relatedLinksToProducts(
     [
       { label: "Life Insurance Overview", href: "/life-insurance/" },
-      ...lifeInsuranceNavLinks.map((link) => ({
-        label: link.label,
-        href: link.href,
-      })),
+      ...lifeInsuranceNavLinks
+        .filter((link) => link.href !== "/travel-insurance/")
+        .map((link) => ({
+          label: link.label,
+          href: link.href,
+        })),
     ].filter((link) => link.href !== `/${slug}/`),
   );
 }
@@ -74,7 +76,7 @@ function buildLifePage(input: LifePageInput): PilotProductPageConfig {
     brokerHref: PILOT_BROKER_HREF,
     secondaryCta: { label: "Talk to a Broker", href: PILOT_BROKER_HREF },
     trustStatement:
-      "Premium coordinates life, disability, and group-benefits inquiries and connects you with licensed specialists through Oracle/head office — separate from our property and casualty quote process. Product recommendations come from licensed life professionals, not from our RIBO P&C team.",
+      "Premium coordinates life, disability, and group-benefits inquiries and connects you with licensed specialists through Oracle RMS — separate from our property and casualty quote process. Product recommendations come from licensed life professionals, not from our RIBO P&C team.",
     coverageHeading: "Explore Coverage Options",
     coverageIntro: input.coverageIntro,
     coverageExplorerLabel: "Coverage options",
@@ -87,7 +89,7 @@ function buildLifePage(input: LifePageInput): PilotProductPageConfig {
       {
         title: "Licensed specialists advise",
         description:
-          "Recommendations and applications are handled by licensed life-insurance professionals through Oracle/head office.",
+          "Recommendations and applications are handled by licensed life-insurance professionals through Oracle RMS.",
       },
       {
         title: "Underwriting still applies",
@@ -100,7 +102,7 @@ function buildLifePage(input: LifePageInput): PilotProductPageConfig {
     relatedProducts: lifeRelatedExcept(input.slug),
     relatedHeading: "More Life Insurance paths",
     relatedIntro:
-      "Explore other life, disability, and benefits inquiry paths — or return to the Life Insurance hub.",
+      "Explore other life, disability, and benefits inquiry paths — or return to Life Insurance.",
     faqTitle: `${input.headline} FAQ`,
     faqIntro: "Straight answers about how this coverage path works with Premium.",
     faqItems: [
@@ -112,7 +114,7 @@ function buildLifePage(input: LifePageInput): PilotProductPageConfig {
       {
         question: "Does Premium provide life-insurance advice under RIBO?",
         answer:
-          "No. Our RIBO-licensed team focuses on property and casualty. Life-insurance advice is provided by licensed life professionals through Oracle/head office.",
+          "No. Our RIBO-licensed team focuses on property and casualty. Life-insurance advice is provided by licensed life professionals through Oracle RMS.",
       },
       {
         question: "What information should I have ready?",

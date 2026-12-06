@@ -1,5 +1,3 @@
-// Privacy policy content ported from premiumib.com — recommend legal review before this is treated as final for the new domain/site.
-
 import type { Metadata } from "next";
 import { renewalDocumentsPrivacyVisible } from "@/lib/quote/fastLane";
 import { buildPageMetadata } from "@/lib/seo";
@@ -55,9 +53,7 @@ export default function PrivacyPolicyPage() {
                 <p>
                   We use Your Personal data to provide and improve the Service.
                   By using the Service, You agree to the collection and use of
-                  information in accordance with this Privacy Policy. This
-                  Privacy Policy has been created with the help of the Privacy
-                  Policy Generator.
+                  information in accordance with this Privacy Policy.
                 </p>
 
                 <section aria-labelledby="privacy-interp-heading">
@@ -251,12 +247,6 @@ export default function PrivacyPolicyPage() {
                     from the website footer at any time. Rejecting non-essential
                     technologies does not prevent You from browsing the site or
                     using Contact, Quote, or Careers forms.
-                  </p>
-                  <p className="mt-3">
-                    This section describes the current website implementation and
-                    is provided for transparency. It is not legal advice. Owner /
-                    legal review is recommended before treating this as final
-                    regulatory disclosure.
                   </p>
                   <ul className="mt-3 list-disc space-y-3 pl-5">
                     <li>
@@ -757,10 +747,10 @@ export default function PrivacyPolicyPage() {
                     <li>
                       By email:{" "}
                       <a
-                        href="mailto:contact@premiumib.com"
+                        href="mailto:info@premiumib.com"
                         className="font-medium text-gold-dark underline-offset-4 hover:underline"
                       >
-                        contact@premiumib.com
+                        info@premiumib.com
                       </a>
                     </li>
                   </ul>

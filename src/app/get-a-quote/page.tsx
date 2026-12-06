@@ -33,6 +33,7 @@ export default async function GetAQuotePage({
     businessType: firstParam(params.businessType),
     vehicleType: firstParam(params.vehicleType),
     homeType: firstParam(params.homeType),
+    occupancy: firstParam(params.occupancy),
     size: firstParam(params.size),
     vehicleBodyType: firstParam(params.vehicleBodyType),
   });

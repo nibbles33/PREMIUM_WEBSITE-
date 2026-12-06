@@ -25,7 +25,9 @@ export const commercialProductPages: ProductPageContent[] = [
       "Small business insurance for Windsor-Essex owners — liability, property, commercial auto, and interruption options from an independent Ontario brokerage.",
     headline: "Small Business Insurance in Windsor-Essex",
     subhead:
-      "There is no single universal small-business insurance policy. Windsor–Essex owner-operators, storefronts, home-based businesses, and growing teams typically assemble coverage through a business owners policy, commercial package policy, or separate policies and endorsements — depending on industry, revenue, premises, vehicles, and contract requirements. General liability may address certain third-party injury and property-damage claims; commercial property may cover contents, inventory, and tenant improvements; commercial auto applies when you own, lease, or regularly use vehicles for operations; business interruption — where purchased with property — may help with income after a covered physical loss. Cyber, crime, professional liability, and product liability are often added when operations warrant them — not every small business needs every coverage on day one. From our Windsor office, Premium Insurance Brokers also helps Ontario-based small businesses map a practical program to how they actually operate rather than selling a one-size-fits-all bundle. Trade contractors and advice-driven professions often need dedicated contractors or professional liability programs beyond a general small-business package.",
+      "There is no single universal small-business insurance policy. Windsor–Essex owner-operators, storefronts, home-based businesses, and growing teams typically assemble coverage through a business owners policy, commercial package policy, or separate policies and endorsements — depending on industry, revenue, premises, vehicles, and contract requirements.",
+    introBelowHero:
+      "General liability may address certain third-party injury and property-damage claims; commercial property may cover contents, inventory, and tenant improvements; commercial auto applies when you own, lease, or regularly use vehicles for operations; business interruption — where purchased with property — may help with income after a covered physical loss. Cyber, crime, professional liability, and product liability are often added when operations warrant them — not every small business needs every coverage on day one. From our Windsor office, Premium Insurance Brokers also helps Ontario-based small businesses map a practical program to how they actually operate rather than selling a one-size-fits-all bundle. Trade contractors and advice-driven professions often need dedicated contractors or professional liability programs beyond a general small-business package.",
     quoteHref: QUOTE_BUSINESS,
     quoteLabel: "Get a Business Quote",
     coverageIntro:
@@ -34,7 +36,7 @@ export const commercialProductPages: ProductPageContent[] = [
       {
         id: "general-liability",
         title: "General Liability",
-        shortLabel: "GL",
+        shortLabel: "Liability",
         description:
           "May help respond to certain third-party bodily injury and property-damage claims arising from your operations, premises, or products — subject to policy terms, exclusions, and limits.",
         detailTitle: "A customer slip-and-fall is often a GL claim",
@@ -646,7 +648,7 @@ export const commercialProductPages: ProductPageContent[] = [
           "May help respond to certain claims alleging errors in tax preparation, audits, compilations, financial statements, or advisory work that caused a client financial loss — subject to policy terms, limits, and whether the services are within the policy's professional-services definition.",
         detailTitle: "A reporting mistake can become a client loss claim",
         detailDescription:
-          "Clients may allege missed deadlines, calculation errors, or flawed advice caused tax penalties, audit costs, or lost financing. For CPA Ontario firms engaged in public accounting or providing accounting services to the public, Regulation 14-1 sets minimum professional liability limits by firm size — separate from what any single client contract requires. Bookkeepers and non-public accounting firms may still face contractual E&O requirements even when CPA firm rules do not apply. Confirm which services you perform are disclosed and covered under your policy wording.",
+          "Clients may allege missed deadlines, calculation errors, or flawed advice caused tax penalties, audit costs, or lost financing. Bookkeepers and non-public accounting firms may still face contractual E&O requirements even when CPA firm rules do not apply. Confirm which services you perform are disclosed and covered under your policy wording.",
         icon: FileCheck,
       },
       {

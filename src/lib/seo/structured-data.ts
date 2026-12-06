@@ -1,3 +1,8 @@
+import {
+  CARRIER_FAQ_QUESTION,
+  carrierFaqAnswer,
+  publicPartnerCountRounded,
+} from "@/data/partners";
 import { SITE_ORIGIN } from "@/lib/seo";
 import { businessNavCategories } from "@/data/nav-business";
 import { agricultureNavLinks } from "@/data/nav-agriculture";
@@ -99,9 +104,19 @@ export function websiteSchema() {
 }
 
 export function homepageStructuredData() {
+  const faq = faqPageSchema([
+    {
+      question: CARRIER_FAQ_QUESTION,
+      answer: carrierFaqAnswer(publicPartnerCountRounded()),
+    },
+  ]);
   return {
     "@context": "https://schema.org",
-    "@graph": [brokerageLocalBusiness(), websiteSchema()],
+    "@graph": [
+      brokerageLocalBusiness(),
+      websiteSchema(),
+      ...(faq ? [faq] : []),
+    ],
   };
 }
 

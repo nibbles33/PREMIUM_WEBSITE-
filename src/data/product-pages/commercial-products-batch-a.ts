@@ -37,12 +37,14 @@ export const commercialProductBatchAPages: ProductPageContent[] = [
       "Roofing contractors insurance for Windsor-Essex and Ontario trades — height, hot-work, and completed-operations exposures reviewed through an independent broker. Coverage is not guaranteed.",
     headline: "Roofing Contractors Insurance in Windsor-Essex",
     subhead:
-      "Roofing contractors insurance is for the operating roofing trade — tear-offs, re-roofs, flat and steep work, and commercial or residential contracts across Windsor-Essex and Ontario — not a substitute for the Contractors hub overview or for project builder's risk. Height, hot work, falling materials, and completed-operations allegations after membrane or shingle work are among the exposures underwriters and contract certificates commonly review. Needs and available terms vary by operation, safety controls, and insurer appetite; nothing here guarantees coverage or placement with every market.",
+      "Roofing contractors insurance is for the operating roofing trade — tear-offs, re-roofs, flat and steep work, and commercial or residential contracts across Windsor-Essex and Ontario — not project builder's risk. Height, hot work, falling materials, and completed-operations allegations after membrane or shingle work are among the exposures underwriters and contract certificates commonly review.",
+    introBelowHero:
+      "Needs and available terms vary by operation, safety controls, and insurer appetite; nothing here guarantees coverage or placement with every market.",
     quoteHref: QUOTE_CONTRACTOR,
     quoteLabel: "Get a Roofing Contractors Quote",
     photographySlug: "roofing-contractors-insurance",
     coverageIntro:
-      "Trade-focused coverages commonly reviewed for roofing operations — distinct from the Contractors hub overview of CGL and tools in general. Availability and wording depend on the insurer and how you actually work.",
+      "Trade-focused coverages commonly reviewed for roofing operations. Availability and wording depend on the insurer and how you actually work.",
     coverageTypes: [
       {
         id: "roofing-operations-liability",
@@ -90,7 +92,7 @@ export const commercialProductBatchAPages: ProductPageContent[] = [
       },
     ],
     whoItIsFor:
-      "For Windsor–Essex and Ontario roofing contractors — residential and commercial re-roof and new-construction roofing trades — reviewed through an independent broker. This page is trade-specific; the Contractors hub covers the broader contracting program. It is not personal home insurance and not builder's risk for the structure under construction.",
+      "For Windsor–Essex and Ontario roofing contractors — residential and commercial re-roof and new-construction roofing trades — reviewed through an independent broker. It is not personal home insurance and not builder's risk for the structure under construction.",
     considerations: [
       {
         title: "Height and fall exposures",
@@ -110,7 +112,7 @@ export const commercialProductBatchAPages: ProductPageContent[] = [
       {
         title: "Not a substitute for builder's risk",
         description:
-          "Project property for the building under construction is usually a separate builder's risk or wrap-up discussion — see Builder's Risk and the Contractors hub.",
+          "Project property for the building under construction is usually a separate builder's risk or wrap-up discussion — see Builder's Risk and Contractors insurance.",
       },
     ],
     relatedLinks: [
@@ -124,7 +126,7 @@ export const commercialProductBatchAPages: ProductPageContent[] = [
       {
         question: "How is this different from the Contractors insurance page?",
         answer:
-          "The Contractors page is the hub for general contracting programs — liability, tools, certificates, and project participation in overview. This page focuses on roofing-specific exposures such as height, hot work, and post-installation water claims. Start at the hub if you are unsure which trade page fits.",
+          "The Contractors page covers general contracting programs — liability, tools, certificates, and project participation. This page focuses on roofing-specific exposures such as height, hot work, and post-installation water claims.",
       },
       {
         question: "Does general liability cover a leak after we finish a roof?",
@@ -161,12 +163,12 @@ export const commercialProductBatchAPages: ProductPageContent[] = [
       "Electrical contractors insurance for Windsor-Essex and Ontario trades — live work, completed operations, tools, and COIs through an independent broker. Coverage is not guaranteed.",
     headline: "Electrical Contractors Insurance in Windsor-Essex",
     subhead:
-      "Electrical contractors insurance is for the operating electrical trade — service, renovation, and new-construction wiring across Windsor-Essex and Ontario — not a duplicate of the Contractors hub and not professional design liability unless that exposure is separately arranged. Live work, arc-flash and shock exposures, temporary power, and completed-operations allegations after energization are among the items underwriters and GCs commonly review. Terms depend on operations and insurer appetite; coverage is not promised from every market.",
+      "Electrical contractors insurance is for the operating electrical trade — service, renovation, and new-construction wiring across Windsor-Essex and Ontario — not professional design liability unless that exposure is separately arranged. Live work, arc-flash and shock exposures, temporary power, and completed-operations allegations after energization are among the items underwriters and GCs commonly review. Terms depend on operations and insurer appetite; coverage is not promised from every market.",
     quoteHref: QUOTE_CONTRACTOR,
     quoteLabel: "Get an Electrical Contractors Quote",
     photographySlug: "electrical-contractors-insurance",
     coverageIntro:
-      "Coverages commonly reviewed for electrical contracting operations — focused on trade exposures rather than restating the hub's general CGL and tools overview.",
+      "Coverages commonly reviewed for electrical contracting operations — focused on trade exposures rather than restating a general liability and tools overview.",
     coverageTypes: [
       {
         id: "electrical-operations-liability",
@@ -214,7 +216,7 @@ export const commercialProductBatchAPages: ProductPageContent[] = [
       },
     ],
     whoItIsFor:
-      "For Windsor–Essex and Ontario electrical contractors — service, renovation, and project electrical trades — reviewed through an independent broker. Use the Contractors hub for the broader program overview. Not personal insurance; not a substitute for builder's risk on the project property.",
+      "For Windsor–Essex and Ontario electrical contractors — service, renovation, and project electrical trades — reviewed through an independent broker. Not personal insurance; not a substitute for builder's risk on the project property.",
     considerations: [
       {
         title: "Live work and arc-flash controls",
@@ -246,9 +248,9 @@ export const commercialProductBatchAPages: ProductPageContent[] = [
     faqTitle: "Electrical contractors insurance FAQ",
     faqItems: [
       {
-        question: "Is this the same as the Contractors hub?",
+        question: "Is this the same as contractors insurance?",
         answer:
-          "No. The hub covers contracting programs in overview. This page focuses on electrical trade exposures such as live work, completed installations, and design-assist questions.",
+          "No. Contractors insurance covers contracting programs in overview. This page focuses on electrical trade exposures such as live work, completed installations, and design-assist questions.",
       },
       {
         question: "Does CGL cover design errors?",
@@ -285,12 +287,12 @@ export const commercialProductBatchAPages: ProductPageContent[] = [
       "Plumbing and HVAC contractors insurance for Windsor-Essex and Ontario — water damage, refrigerant, and completed-ops exposures through an independent broker. Not guaranteed.",
     headline: "Plumbing & HVAC Contractors Insurance",
     subhead:
-      "Plumbing and HVAC contractors insurance is for operating mechanical trades — plumbing, heating, cooling, and related service and installation across Windsor-Essex and Ontario — as a child of the Contractors hub, not a rewrite of it. Water-damage completed operations, refrigerant handling, temporary heat, and gas-fitting exposures are among the items underwriters and contract insurance exhibits often review. Available coverage depends on operations and markets; nothing here guarantees placement.",
+      "Plumbing and HVAC contractors insurance is for operating mechanical trades — plumbing, heating, cooling, and related service and installation across Windsor-Essex and Ontario. Water-damage completed operations, refrigerant handling, temporary heat, and gas-fitting exposures are among the items underwriters and contract insurance exhibits often review. Available coverage depends on operations and markets; nothing here guarantees placement.",
     quoteHref: QUOTE_CONTRACTOR,
     quoteLabel: "Get a Plumbing & HVAC Quote",
     photographySlug: "plumbing-hvac-insurance",
     coverageIntro:
-      "Coverages commonly reviewed for plumbing and HVAC contracting — emphasizing water, mechanical, and refrigerant exposures rather than repeating hub-level CGL/tools copy.",
+      "Coverages commonly reviewed for plumbing and HVAC contracting — emphasizing water, mechanical, and refrigerant exposures rather than repeating a general liability and tools overview.",
     coverageTypes: [
       {
         id: "plumbing-hvac-liability",
@@ -338,7 +340,7 @@ export const commercialProductBatchAPages: ProductPageContent[] = [
       },
     ],
     whoItIsFor:
-      "For Windsor–Essex and Ontario plumbing and HVAC contractors — service companies and project mechanical trades — reviewed through an independent broker. Child page of Contractors; not personal dwelling coverage; not builder's risk for the building under construction.",
+      "For Windsor–Essex and Ontario plumbing and HVAC contractors — service companies and project mechanical trades — reviewed through an independent broker.",
     considerations: [
       {
         title: "Water-damage claim history",
@@ -372,7 +374,7 @@ export const commercialProductBatchAPages: ProductPageContent[] = [
       {
         question: "How does this relate to the Contractors page?",
         answer:
-          "Contractors is the hub. This page covers plumbing and HVAC-specific exposures such as water-damage completed operations and refrigerant handling without restating the hub's general CGL and tools overview.",
+          "This page covers plumbing and HVAC-specific exposures such as water-damage completed operations and refrigerant handling without restating a general liability and tools overview.",
       },
       {
         question: "Will liability cover a flood from our work?",
@@ -409,12 +411,14 @@ export const commercialProductBatchAPages: ProductPageContent[] = [
       "Excavation, concrete, and sewer/watermain contractors insurance for Windsor-Essex and Ontario — underground utility, cave-in, and heavy-equipment exposures. Not guaranteed.",
     headline: "Excavation, Concrete & Sewer/Watermain Insurance",
     subhead:
-      "Excavation, concrete, and sewer/watermain contractors insurance is for earthwork and underground trades operating in Windsor-Essex and across Ontario — a Contractors hub child page, not a copy of the hub. Cave-ins, underground utility strikes, vibration damage, ready-mix and forming exposures, and heavy equipment on and off road are among the items underwriters commonly review. Dump-truck hauling may need a coordinated commercial auto discussion. Coverage depends on operations and insurer appetite; it is never guaranteed from every market.",
+      "Excavation, concrete, and sewer/watermain contractors insurance is for earthwork and underground trades operating in Windsor-Essex and across Ontario. Cave-ins, underground utility strikes, vibration damage, ready-mix and forming exposures, and heavy equipment on and off road are among the items underwriters commonly review.",
+    introBelowHero:
+      "Dump-truck hauling may need a coordinated commercial auto discussion. Coverage depends on operations and insurer appetite; it is never guaranteed from every market.",
     quoteHref: QUOTE_CONTRACTOR,
     quoteLabel: "Get an Excavation Contractors Quote",
     photographySlug: "excavation-contractors-insurance",
     coverageIntro:
-      "Coverages commonly reviewed for excavation, concrete, and underground utility contracting — focused on earthwork and heavy-equipment exposures rather than repeating hub CGL/tools copy.",
+      "Coverages commonly reviewed for excavation, concrete, and underground utility contracting — focused on earthwork and heavy-equipment exposures rather than repeating a general liability and tools overview.",
     coverageTypes: [
       {
         id: "excavation-operations-liability",
@@ -462,7 +466,7 @@ export const commercialProductBatchAPages: ProductPageContent[] = [
       },
     ],
     whoItIsFor:
-      "For Windsor–Essex and Ontario excavation, concrete, and sewer/watermain contractors — including operators who also run dump trucks — reviewed through an independent broker. Child of the Contractors hub; coordinate Dump Truck and Pollution pages when those exposures apply.",
+      "For Windsor–Essex and Ontario excavation, concrete, and sewer/watermain contractors — including operators who also run dump trucks — reviewed through an independent broker. Coordinate Dump Truck and Pollution pages when those exposures apply.",
     considerations: [
       {
         title: "Utility locate discipline",
@@ -1107,11 +1111,6 @@ export const commercialProductBatchAPages: ProductPageContent[] = [
         description:
           "Umbrellas usually will not replace professional liability, pollution, or cyber when those are excluded or never written underlying.",
       },
-      {
-        title: "Illustration is not the policy form",
-        description:
-          "The scene shows premises and vehicles that can sit under a commercial umbrella. It does not depict wording, follow-form terms, or an additional limit. The issued form still controls.",
-      },
     ],
     relatedLinks: [
       { label: "Small Business", href: "/small-business-insurance/" },
@@ -1163,7 +1162,7 @@ export const commercialProductBatchAPages: ProductPageContent[] = [
       "Equipment breakdown insurance for Windsor-Essex and Ontario businesses — mechanical and electrical breakdown of equipment distinct from named-peril commercial property. Not guaranteed.",
     headline: "Equipment Breakdown Insurance",
     subhead:
-      "Equipment breakdown insurance (often called boiler and machinery coverage) can help address certain sudden and accidental mechanical or electrical breakdown of covered equipment — from boilers and pressure vessels to production machinery and building systems — for Windsor-Essex and Ontario operations. It is not the same as commercial property insurance for fire, wind, or theft, though the two are often coordinated. In-page Coverage Explorer facets named equipment-breakdown on other product pages remain orientation tools on those pages; this route is the dedicated product explanation. Availability and wording vary; coverage is not guaranteed.",
+      "Equipment breakdown insurance (often called boiler and machinery coverage) can help address certain sudden and accidental mechanical or electrical breakdown of covered equipment — from boilers and pressure vessels to production machinery and building systems — for Windsor-Essex and Ontario operations. It is not the same as commercial property insurance for fire, wind, or theft, though the two are often coordinated. Availability and wording vary; coverage is not guaranteed.",
     quoteHref: QUOTE_BUSINESS,
     quoteLabel: "Get an Equipment Breakdown Quote",
     photographySlug: "equipment-breakdown-insurance",
@@ -1229,11 +1228,6 @@ export const commercialProductBatchAPages: ProductPageContent[] = [
           "Jurisdictional boiler inspections and maintenance logs often matter. Risk-management practices support insurability discussions; they do not guarantee coverage.",
       },
       {
-        title: "Explorer facets on other pages",
-        description:
-          "Coverage Explorer tabs labeled equipment-breakdown on property, manufacturing, restaurant, and similar pages remain valid in-page facets. This route is the dedicated landing page for the product explanation.",
-      },
-      {
         title: "Valuation and replacement lead times",
         description:
           "Long lead-time equipment may need intentional limits and interruption planning beyond a basic breakdown limit.",
@@ -1256,11 +1250,6 @@ export const commercialProductBatchAPages: ProductPageContent[] = [
         question: "Does breakdown cover wear and tear?",
         answer:
           "Typically no. Forms usually target sudden and accidental breakdown as defined, not gradual deterioration or ordinary maintenance.",
-      },
-      {
-        question: "Why did the Commercial Hub used to send me to Commercial Property?",
-        answer:
-          "Before this dedicated page existed, equipment breakdown was introduced on the Commercial Property page. The hub now points here for the product explanation while property programs still coordinate breakdown placements.",
       },
       {
         question: "Do restaurants need this?",

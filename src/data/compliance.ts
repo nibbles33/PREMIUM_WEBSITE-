@@ -174,7 +174,7 @@ export const complianceLinks = [
 
 /** Broker Compensation explanatory copy transcribed from premiumib.com/compliance/. */
 export const brokerCompensationParagraphs = [
-  "Premium Insurance Brokers a division of Oracle RMS is an independent broker working on your behalf to secure competitive insurance products with coverage and terms that best protect your property and cover for liabilities you may incur.",
+  "Premium Insurance Brokers, a division of Oracle RMS is an independent broker working on your behalf to secure competitive insurance products with coverage and terms that best protect your property and cover for liabilities you may incur.",
   'The "independent" part of our role means we are not beholden to a single insurance company and your interests are always our priority. Our trained and licensed professionals: provide advice on markets offering the best price, coverage, and service; maintain your policies and manage mid-term changes; advocate for you in the case of policy issues and insurance claims.',
   'The "broker" part of our job means we represent multiple insurance companies and provide services at costs insurers writing business directly would otherwise bear. Examples of assumed services and costs include: prospecting, marketing and business production; administrative and processing services; and travel expenses.',
   "Additionally, Premium provides value in technical expertise, local knowledge, customer relationships, and professional advice for you.",

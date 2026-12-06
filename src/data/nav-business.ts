@@ -148,7 +148,6 @@ export const businessNavCategories: BusinessNavCategory[] = [
     role: "industry",
     links: [
       { label: "Farm Insurance", href: "/farm-insurance/" },
-      { label: "Crop Insurance", href: "/crop-insurance/" },
       { label: "Livestock / Animal Insurance", href: "/livestock-insurance/" },
       { label: "Greenhouse & Nursery", href: "/greenhouse-agribusiness-insurance/" },
       { label: "Farm Equipment Coverage", href: "/farm-equipment-insurance/" },
@@ -173,3 +172,18 @@ export const businessNavIndustries = businessNavCategories.filter(
 export const businessNavSpecialtyGroup = businessNavCategories.find(
   (c) => c.id === "specialty-community",
 )!;
+
+/**
+ * Coverage column in the Business menu.
+ * General Liability is omitted: no standalone page exists.
+ */
+export const businessCoverageLinks: NavLink[] = [
+  { label: "Commercial Property", href: "/commercial-property-insurance/" },
+  { label: "Commercial Auto & Fleet", href: "/commercial-auto-insurance/" },
+  { label: "Professional Liability", href: "/professional-liability-insurance/" },
+  { label: "Cyber", href: "/cyber-insurance/" },
+  { label: "Surety Bonds", href: "/bonding-insurance/" },
+  { label: "Pollution Liability", href: "/pollution-liability-insurance/" },
+  { label: "Business Interruption", href: "/business-interruption-insurance/" },
+  { label: "Commercial Umbrella", href: "/commercial-umbrella-insurance/" },
+];

@@ -73,6 +73,12 @@ export function seedAnswersFromParams(
       step.paramKey
     ];
     if (value) {
+      if (
+        step.options &&
+        !step.options.some((option) => option.id === value)
+      ) {
+        continue;
+      }
       seeded[step.id] = value;
       if (step.paramKey !== step.id) {
         seeded[step.paramKey] = value;

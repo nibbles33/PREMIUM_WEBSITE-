@@ -1,5 +1,6 @@
 "use client";
 
+import { Check } from "lucide-react";
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import HeroPhoneLink from "@/components/pilot/HeroPhoneLink";
@@ -17,6 +18,7 @@ import {
   PILOT_AUTO_HERO_IMAGE,
 } from "@/data/photography";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
+import { heroEyebrow, heroImageAlt } from "@/lib/wow/hero-eyebrow";
 
 function HeroCarSlot() {
   return (
@@ -39,8 +41,22 @@ function HeroCarSlot() {
   );
 }
 
-export default function AutoProductHero() {
-  const heroPhoto = getPageHeroPhotography("auto-insurance");
+export default function AutoProductHero({
+  heroSrc = null,
+  heroAlt,
+}: {
+  /** Owner slot AU1. When omitted, the current auto photograph stays. */
+  heroSrc?: string | null;
+  /** Alt stored with the full-bleed hero file. */
+  heroAlt?: string;
+}) {
+  const registered = getPageHeroPhotography("auto-insurance");
+  const heroPhoto = heroSrc
+    ? {
+        src: heroSrc,
+        alt: registered?.alt ?? "Driving in Windsor",
+      }
+    : registered;
   const reduceMotion = usePrefersReducedMotion();
   const sectionRef = useRef<HTMLElement>(null);
   const [isMobile, setIsMobile] = useState(false);
@@ -74,6 +90,70 @@ export default function AutoProductHero() {
   const photoShiftY = reduceMotion || isMobile ? 0 : pointer.y * 6;
   const copyShiftX = reduceMotion || isMobile ? 0 : pointer.x * -4;
 
+  if (heroSrc?.startsWith("/images/heroes/")) {
+    return (
+      <section
+        className="pilot-product-hero relative min-h-[70vh] overflow-hidden bg-charcoal lg:min-h-[640px]"
+        aria-labelledby="pilot-auto-hero-heading"
+      >
+        <Image
+          src={heroSrc}
+          alt={heroAlt || heroImageAlt("auto-insurance")}
+          fill
+          preload
+          fetchPriority="high"
+          sizes="100vw"
+          quality={75}
+          className="object-cover"
+        />
+        <div
+          className="absolute inset-0"
+          aria-hidden
+          style={{
+            background:
+              "linear-gradient(105deg, rgba(32,39,40,0.94) 0%, rgba(32,39,40,0.84) 36%, rgba(32,39,40,0.45) 68%, rgba(32,39,40,0.28) 100%)",
+          }}
+        />
+        <div className="relative z-10 mx-auto flex min-h-[70vh] max-w-6xl flex-col justify-center px-4 py-16 sm:px-6 lg:min-h-[640px] lg:px-8 lg:py-20 xl:max-w-7xl">
+          <div className="max-w-2xl">
+            <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-gold">
+              {heroEyebrow("auto-insurance")}
+            </p>
+            <h1
+              id="pilot-auto-hero-heading"
+              className="mt-3 text-[2.4rem] font-medium leading-[1.05] tracking-[-0.032em] text-white sm:text-[3rem] lg:text-[3.5rem]"
+            >
+              Car & Auto Insurance in Windsor
+            </h1>
+            <p className="mt-4 max-w-prose text-[15px] leading-relaxed text-white/90 sm:text-base lg:text-[1.125rem]">
+              Whether you call it car insurance or auto insurance, Ontario
+              coverage is mandatory — and the details matter. Your car gets you
+              everywhere; let&apos;s make sure it&apos;s properly protected
+              without the runaround.
+            </p>
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:mt-7">
+              <PremiumGoldCTA href={AUTO_QUOTE_HREF}>Get an Auto Quote</PremiumGoldCTA>
+              <PremiumPilotButton href={AUTO_BROKER_HREF} variant="secondary">
+                Talk to a Broker
+              </PremiumPilotButton>
+            </div>
+            <div className="mt-3">
+              <HeroPhoneLink tone="dark" />
+            </div>
+            <ul className="mt-6 flex flex-col gap-2 text-[14px] text-white sm:flex-row sm:flex-wrap sm:gap-x-6 sm:gap-y-2">
+              {["40+ insurers", "Licensed Ontario brokers", "Local Windsor team"].map((point) => (
+                <li key={point} className="flex items-center gap-2">
+                  <Check className="h-4 w-4 shrink-0 text-gold" strokeWidth={2.25} aria-hidden />
+                  <span>{point}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+    );
+  }
+
   return (
     <section
       ref={sectionRef}
@@ -99,7 +179,7 @@ export default function AutoProductHero() {
               }}
             >
               <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-gold-dark">
-                Personal Insurance · Windsor-Essex
+                {heroEyebrow("auto-insurance")}
               </p>
               <h1
                 id="pilot-auto-hero-heading"
@@ -112,11 +192,6 @@ export default function AutoProductHero() {
                 coverage is mandatory — and the details matter. Your car gets you
                 everywhere; let&apos;s make sure it&apos;s properly protected
                 without the runaround.
-              </p>
-              <p className="mt-3 max-w-prose text-[14px] leading-relaxed text-secondary/90 sm:text-[15px]">
-                As a car insurance broker in Windsor-Essex, Premium helps you
-                compare Ontario auto options across markets and explains what
-                you&apos;re actually buying.
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
                 <PremiumGoldCTA href={AUTO_QUOTE_HREF}>
@@ -149,7 +224,7 @@ export default function AutoProductHero() {
                     src={heroPhoto.src}
                     alt={heroPhoto.alt}
                     fill
-                    priority
+                    preload
                     sizes={PILOT_AUTO_HERO_IMAGE.sizes}
                     quality={PILOT_AUTO_HERO_IMAGE.quality}
                     className="object-cover object-center"

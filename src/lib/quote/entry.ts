@@ -37,6 +37,7 @@ export function resolveQuoteEntry(input: QuoteEntryInput): QuoteEntry {
     businessType: clean(input.businessType),
     vehicleType: clean(input.vehicleType),
     homeType: clean(input.homeType),
+    occupancy: clean(input.occupancy),
     size: clean(input.size),
     vehicleBodyType: clean(input.vehicleBodyType),
   };

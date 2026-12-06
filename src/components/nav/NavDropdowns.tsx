@@ -14,6 +14,7 @@ import {
   type ReactNode,
 } from "react";
 import {
+  businessCoverageLinks,
   businessNavCategories,
   type BusinessNavCategory,
 } from "@/data/nav-business";
@@ -56,21 +57,26 @@ function DropdownShell({
   labelledBy,
   children,
   wide = false,
+  extraWide = false,
 }: {
   id: string;
   labelledBy: string;
   children: ReactNode;
   wide?: boolean;
+  extraWide?: boolean;
 }) {
+  const width = extraWide
+    ? "min(96vw, 1080px)"
+    : wide
+      ? "min(92vw, 820px)"
+      : "min(92vw, 560px)";
   return (
     <div
       id={id}
       role="region"
       aria-labelledby={labelledBy}
       className="absolute left-1/2 top-full z-50 mt-2 flex max-h-[min(calc(100dvh-5.5rem),calc(100vh-5.5rem))] -translate-x-1/2 flex-col overflow-hidden rounded-xl border border-border bg-white p-0 shadow-[0_16px_40px_rgba(32,39,40,0.12)]"
-      style={{
-        width: wide ? "min(92vw, 820px)" : "min(92vw, 560px)",
-      }}
+      style={{ width }}
     >
       {children}
     </div>
@@ -153,6 +159,8 @@ function CascadingDesktopPanel({
   onNavigate,
   panelId,
   leftRailLabel,
+  asideLinks,
+  asideLabel,
 }: {
   categories: CascadingCategory[];
   menu: string;
@@ -163,6 +171,8 @@ function CascadingDesktopPanel({
   panelId: string;
   /** When set, always show this left-rail heading (e.g. Business Industries). */
   leftRailLabel?: string;
+  asideLinks?: SimpleLink[];
+  asideLabel?: string;
 }) {
   const reduceMotion = usePrefersReducedMotion();
   const [activeId, setActiveId] = useState(categories[0]?.id ?? "");
@@ -303,9 +313,17 @@ function CascadingDesktopPanel({
         transition: `opacity ${PANEL_TRANSITION_MS}ms ease-out, transform ${PANEL_TRANSITION_MS}ms cubic-bezier(0.22, 1, 0.36, 1)`,
       };
 
+  const hasAside = Boolean(asideLinks?.length);
+
   return (
     <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
-      <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-stretch overflow-hidden">
+      <div
+        className={`grid min-h-0 flex-1 items-stretch overflow-hidden ${
+          hasAside
+            ? "grid-cols-[minmax(0,1.05fr)_minmax(0,1.35fr)_minmax(168px,0.85fr)]"
+            : "grid-cols-[minmax(0,2fr)_minmax(0,3fr)]"
+        }`}
+      >
         <div className="nav-dropdown-panel-scroll min-h-0 overflow-y-auto overscroll-contain border-r border-border/80 bg-[#FAFAF8] p-3">
           {leftRailLabel || (industries.length && specialty.length) ? (
             <p className="px-3 pb-1.5 pt-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-gold-dark">
@@ -421,6 +439,25 @@ function CascadingDesktopPanel({
             ) : null}
           </div>
         </div>
+        {hasAside ? (
+          <div className="nav-dropdown-panel-scroll min-h-0 overflow-y-auto overscroll-contain border-l border-border/80 bg-white p-3 sm:p-4">
+            <p className="px-3 pb-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-gold-dark">
+              {asideLabel ?? "More"}
+            </p>
+            <ul className="mt-1 flex flex-col gap-1 border-t border-border/70 pt-2">
+              {asideLinks!.map((link) => (
+                <li key={link.href + link.label}>
+                  <NavDropdownLink
+                    link={link}
+                    menu={menu}
+                    categoryId="by-coverage"
+                    onNavigate={onNavigate}
+                  />
+                </li>
+              ))}
+            </ul>
+          </div>
+        ) : null}
       </div>
 
       {(showQuoteCta || hubHref) && (
@@ -508,6 +545,8 @@ export function CascadingNavDropdown({
   showQuoteCta = false,
   wide = false,
   leftRailLabel,
+  asideLinks,
+  asideLabel,
   onNavigate,
 }: {
   label: string;
@@ -518,6 +557,8 @@ export function CascadingNavDropdown({
   showQuoteCta?: boolean;
   wide?: boolean;
   leftRailLabel?: string;
+  asideLinks?: SimpleLink[];
+  asideLabel?: string;
   onNavigate?: () => void;
 }) {
   const buttonId = useId();
@@ -562,7 +603,12 @@ export function CascadingNavDropdown({
         />
       </button>
       {open ? (
-        <DropdownShell id={panelId} labelledBy={buttonId} wide={wide}>
+        <DropdownShell
+          id={panelId}
+          labelledBy={buttonId}
+          wide={wide}
+          extraWide={Boolean(asideLinks?.length)}
+        >
           <CascadingDesktopPanel
             categories={categories}
             menu={menu}
@@ -572,6 +618,8 @@ export function CascadingNavDropdown({
             onNavigate={onNavigate}
             panelId={panelId}
             leftRailLabel={leftRailLabel}
+            asideLinks={asideLinks}
+            asideLabel={asideLabel}
           />
         </DropdownShell>
       ) : null}
@@ -615,6 +663,8 @@ export function BusinessNavDropdown({ onNavigate }: { onNavigate?: () => void })
       showQuoteCta
       wide
       leftRailLabel="Industries"
+      asideLabel="By coverage"
+      asideLinks={businessCoverageLinks}
       onNavigate={onNavigate}
     />
   );
@@ -626,13 +676,15 @@ export function SimpleNavDropdown({
   hubLabel,
   links,
   showQuoteCta = true,
+  showHubLink = true,
   onNavigate,
 }: {
   label: string;
-  hubHref: string;
+  hubHref?: string;
   hubLabel?: string;
   links: SimpleLink[];
   showQuoteCta?: boolean;
+  showHubLink?: boolean;
   onNavigate?: () => void;
 }) {
   const buttonId = useId();
@@ -695,23 +747,25 @@ export function SimpleNavDropdown({
               </li>
             ))}
           </ul>
-          {(showQuoteCta || hubHref) && (
+          {(showQuoteCta || (showHubLink && hubHref)) && (
             <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-3">
               {showQuoteCta ? (
                 <QuoteCtaLink menu={menuId} onNavigate={onNavigate} />
               ) : (
                 <span className="min-h-11" aria-hidden />
               )}
-              <Link
-                href={hubHref}
-                data-track="nav_link_click"
-                data-track-menu={menuId}
-                data-track-link-slug={slugFromHref(hubHref)}
-                className="inline-flex min-h-11 items-center px-1 text-[13px] font-medium text-gold-dark hover:text-charcoal"
-                onClick={onNavigate}
-              >
-                {hubLabel ?? `View all ${label.toLowerCase()} →`}
-              </Link>
+              {showHubLink && hubHref ? (
+                <Link
+                  href={hubHref}
+                  data-track="nav_link_click"
+                  data-track-menu={menuId}
+                  data-track-link-slug={slugFromHref(hubHref)}
+                  className="inline-flex min-h-11 items-center px-1 text-[13px] font-medium text-gold-dark hover:text-charcoal"
+                  onClick={onNavigate}
+                >
+                  {hubLabel ?? `View all ${label.toLowerCase()} →`}
+                </Link>
+              ) : null}
             </div>
           )}
         </div>
