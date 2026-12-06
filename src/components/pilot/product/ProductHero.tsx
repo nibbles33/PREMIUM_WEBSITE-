@@ -13,6 +13,7 @@ import {
   getPageHeroPhotography,
   PILOT_AUTO_HERO_IMAGE,
 } from "@/data/photography";
+import { heroEyebrow, heroImageAlt } from "@/lib/wow/hero-eyebrow";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import type { PilotProductPageConfig } from "@/types/pilot-product";
 
@@ -71,29 +72,6 @@ function HeroLeadText({
   );
 }
 
-function insuranceLine(slug: string, quoteHref: string): string {
-  const href = quoteHref.toLowerCase();
-  if (
-    slug.includes("life") ||
-    slug.includes("disability") ||
-    slug === "group-benefits" ||
-    slug === "travel-insurance" ||
-    href.includes("inquiry=life")
-  ) {
-    return "LIFE & BENEFITS · ONTARIO";
-  }
-  if (
-    href.includes("type=commercial") ||
-    slug.includes("commercial") ||
-    slug.includes("contractor") ||
-    slug.includes("restaurant") ||
-    slug.includes("trucking")
-  ) {
-    return "COMMERCIAL INSURANCE · ONTARIO";
-  }
-  return "PERSONAL INSURANCE · ONTARIO";
-}
-
 function FullbleedProductHero({
   config,
   src,
@@ -108,7 +86,7 @@ function FullbleedProductHero({
     >
       <Image
         src={src}
-        alt=""
+          alt={heroImageAlt(config.slug, config.headline)}
         fill
         preload
         fetchPriority="high"
@@ -127,7 +105,7 @@ function FullbleedProductHero({
       <div className="relative z-10 mx-auto flex min-h-[70vh] max-w-6xl flex-col justify-center px-4 py-16 sm:px-6 lg:min-h-[640px] lg:px-8 lg:py-20 xl:max-w-7xl">
         <div className="max-w-2xl">
           <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-gold">
-            {insuranceLine(config.slug, config.quoteHref)}
+            {heroEyebrow(config.slug)}
           </p>
           <h1
             id={`pilot-product-hero-${config.slug}`}
@@ -253,7 +231,7 @@ function CommercialHubHero({
       <div className="relative z-10 mx-auto flex max-w-6xl flex-col justify-center px-4 py-14 sm:px-6 lg:min-h-[640px] lg:px-8 lg:py-20 xl:max-w-7xl">
         <div className="max-w-2xl">
           <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-gold-dark lg:text-gold">
-            {config.eyebrow} · Windsor-Essex
+            {heroEyebrow(config.slug)}
           </p>
           <h1
             id={`pilot-product-hero-${config.slug}`}
@@ -383,7 +361,7 @@ export default function ProductHero({ config }: ProductHeroProps) {
               style={{ transform: `translate3d(${copyShiftX}px, 0, 0)` }}
             >
               <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-gold-dark">
-                {config.eyebrow} · Windsor-Essex
+                {heroEyebrow(config.slug)}
               </p>
               <h1
                 id={`pilot-product-hero-${config.slug}`}

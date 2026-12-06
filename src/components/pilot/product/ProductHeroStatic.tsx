@@ -7,6 +7,7 @@ import PremiumGoldCTA from "@/components/pilot/PremiumGoldCTA";
 import PremiumPilotButton from "@/components/pilot/PremiumPilotButton";
 import ProtectionArc from "@/components/pilot/ProtectionArc";
 import { getPageHeroPhotography } from "@/data/photography";
+import { heroEyebrow, heroImageAlt } from "@/lib/wow/hero-eyebrow";
 import { presentHeroCopy } from "@/lib/wow/hero-lead";
 import type { PilotProductPageConfig } from "@/types/pilot-product";
 
@@ -59,29 +60,6 @@ function LcpImage({
       style={style}
     />
   );
-}
-
-function insuranceLine(slug: string, quoteHref: string): string {
-  const href = quoteHref.toLowerCase();
-  if (
-    slug.includes("life") ||
-    slug.includes("disability") ||
-    slug === "group-benefits" ||
-    slug === "travel-insurance" ||
-    href.includes("inquiry=life")
-  ) {
-    return "LIFE & BENEFITS · ONTARIO";
-  }
-  if (
-    href.includes("type=commercial") ||
-    slug.includes("commercial") ||
-    slug.includes("contractor") ||
-    slug.includes("restaurant") ||
-    slug.includes("trucking")
-  ) {
-    return "COMMERCIAL INSURANCE · ONTARIO";
-  }
-  return "PERSONAL INSURANCE · ONTARIO";
 }
 
 function HeroLeadText({
@@ -206,7 +184,7 @@ export default function ProductHeroStatic({ config: source }: { config: HeroConf
         <div className="relative z-10 mx-auto flex max-w-6xl flex-col justify-center px-4 py-14 sm:px-6 lg:min-h-[640px] lg:px-8 lg:py-20 xl:max-w-7xl">
           <div className="max-w-2xl">
             <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-gold-dark lg:text-gold">
-              {config.eyebrow} · Windsor-Essex
+              {heroEyebrow(config.slug)}
             </p>
             <h1
               id={`pilot-product-hero-${config.slug}`}
@@ -242,7 +220,7 @@ export default function ProductHeroStatic({ config: source }: { config: HeroConf
       >
         <LcpImage
           src={config.fullbleedHeroSrc}
-          alt=""
+          alt={heroImageAlt(config.slug, config.headline)}
           sizes="100vw"
           className="absolute inset-0 h-full w-full object-cover"
         />
@@ -257,7 +235,7 @@ export default function ProductHeroStatic({ config: source }: { config: HeroConf
         <div className="relative z-10 mx-auto flex min-h-[70vh] max-w-6xl flex-col justify-center px-4 py-16 sm:px-6 lg:min-h-[640px] lg:px-8 lg:py-20 xl:max-w-7xl">
           <div className="max-w-2xl">
             <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-gold">
-              {insuranceLine(config.slug, config.quoteHref)}
+              {heroEyebrow(config.slug)}
             </p>
             <h1
               id={`pilot-product-hero-${config.slug}`}
@@ -314,7 +292,7 @@ export default function ProductHeroStatic({ config: source }: { config: HeroConf
           ) : null}
           <div className="max-w-xl lg:col-start-1 lg:row-start-1 lg:max-w-[34rem]">
             <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-gold-dark">
-              {config.eyebrow} · Windsor-Essex
+              {heroEyebrow(config.slug)}
             </p>
             <h1
               id={`pilot-product-hero-${config.slug}`}

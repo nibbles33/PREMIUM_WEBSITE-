@@ -117,9 +117,6 @@ export default function PilotProductPage({
               accentColor: config.accentColor,
               quoteHref: config.quoteHref,
               quoteLabel: config.quoteLabel,
-              miniature: config.miniature,
-              coverageExplorer: config.coverageExplorer,
-              coveragePhotoSrc: config.coveragePhotoSrc,
             }}
           />
         ) : null}

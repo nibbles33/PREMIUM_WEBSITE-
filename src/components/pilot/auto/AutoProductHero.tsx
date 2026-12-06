@@ -18,6 +18,7 @@ import {
   PILOT_AUTO_HERO_IMAGE,
 } from "@/data/photography";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
+import { heroEyebrow, heroImageAlt } from "@/lib/wow/hero-eyebrow";
 
 function HeroCarSlot() {
   return (
@@ -94,7 +95,7 @@ export default function AutoProductHero({
       >
         <Image
           src={heroSrc}
-          alt=""
+          alt={heroImageAlt("auto-insurance", "Car & Auto Insurance in Windsor")}
           fill
           preload
           fetchPriority="high"
@@ -113,7 +114,7 @@ export default function AutoProductHero({
         <div className="relative z-10 mx-auto flex min-h-[70vh] max-w-6xl flex-col justify-center px-4 py-16 sm:px-6 lg:min-h-[640px] lg:px-8 lg:py-20 xl:max-w-7xl">
           <div className="max-w-2xl">
             <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-gold">
-              Personal Insurance · Windsor-Essex
+              {heroEyebrow("auto-insurance")}
             </p>
             <h1
               id="pilot-auto-hero-heading"
@@ -175,7 +176,7 @@ export default function AutoProductHero({
               }}
             >
               <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-gold-dark">
-                Personal Insurance · Windsor-Essex
+                {heroEyebrow("auto-insurance")}
               </p>
               <h1
                 id="pilot-auto-hero-heading"
