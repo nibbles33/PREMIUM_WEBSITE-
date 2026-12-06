@@ -241,7 +241,7 @@ export const industryPages: IndustryPageContent[] = [
       "Commercial auto insurance for Windsor-Essex fleets and business vehicles — Ontario liability, physical damage, and accident benefits via a broker.",
     headline: "Commercial Auto & Fleet Insurance",
     subhead:
-      "Commercial auto insurance addresses Ontario-regulated automobile coverage for vehicles your business owns, leases, or puts on the road for work — service vans, contractor pickups, delivery units, sales fleets, and other ordinary commercial automobile risks. That is different from for-hire motor carrier programs on our trucking page or cargo-only coverage for freight in transit. Ontario automobile policies must include third-party liability of at least $200,000 per accident, uninsured automobile coverage, and — unless the named insured opts out using OPCF 49 — Direct Compensation Property Damage (DCPD). As of July 1, 2026, standard medical, rehabilitation, and attendant care accident benefits remain mandatory; other statutory accident benefits may be optional where your policy form allows. Collision, comprehensive, and hired/non-owned auto are not automatic on every commercial policy — each must be confirmed with your broker. Premium Insurance Brokers can help Windsor–Essex businesses compare automobile programs for how your team actually uses vehicles.",
+      "Commercial auto insurance addresses Ontario-regulated automobile coverage for vehicles your business owns, leases, or puts on the road for work — service vans, contractor pickups, delivery units, sales fleets, and other ordinary commercial automobile risks. That is different from for-hire motor carrier programs on our trucking page or cargo-only coverage for freight in transit. Ontario automobile policies include third-party liability, uninsured automobile coverage, Direct Compensation Property Damage (DCPD), and statutory accident benefits. Which accident benefits are mandatory, and which can be optional, depends on the policy form. Collision, comprehensive, and hired/non-owned auto are not automatic on every commercial policy — each must be confirmed with your broker. Premium Insurance Brokers can help Windsor–Essex businesses compare automobile programs for how your team actually uses vehicles.",
     quoteHref: QUOTE_COMMERCIAL_VEHICLES,
     quoteLabel: "Get a Commercial Auto Quote",
     coverageIntro:
@@ -255,7 +255,7 @@ export const industryPages: IndustryPageContent[] = [
           "Ontario commercial automobile third-party liability — regulated under FSRA — may help respond to certain bodily injury or property-damage claims arising from the use of insured business vehicles on public roads, subject to policy terms, limits, and exclusions.",
         detailTitle: "Statutory minimums exist — adequate limits are a business decision",
         detailDescription:
-          "Every Ontario motor vehicle liability policy must insure at least $200,000 per accident for third-party bodily injury and property damage — but serious highway claims can exceed that quickly. Many Windsor–Essex businesses purchase $1 million or $2 million limits, and contracts with landlords, municipalities, or general contractors may require higher certificates. As of July 1, 2026, optional accident benefits apply only to named insureds, spouses, dependants, and listed drivers — pedestrians, cyclists, and some passengers may rely more on third-party liability when optional benefits do not apply to them. Review limits at renewal, especially after the 2026 accident-benefit changes.",
+          "Serious highway claims can exceed a statutory minimum quickly. Many Windsor–Essex businesses purchase $1 million or $2 million limits, and contracts with landlords, municipalities, or general contractors may require higher certificates. Optional accident benefits may apply only to certain people named on the policy, so pedestrians, cyclists, and some passengers may rely more on third-party liability. Review limits at renewal.",
         icon: Briefcase,
       },
       {
@@ -266,7 +266,7 @@ export const industryPages: IndustryPageContent[] = [
           "Optional collision, comprehensive, and specified perils coverage — where purchased — may help repair or replace owned or leased business vehicles after covered losses, subject to deductibles, stated values, and policy wording.",
         detailTitle: "Physical damage is optional — lenders and lessors may require it",
         detailDescription:
-          "Ontario does not require collision or comprehensive coverage by law. Many businesses still purchase physical damage to protect company trucks and vans against collision, theft, vandalism, and other insured perils — but triggers, deductibles, and valuation methods vary. DCPD covers not-at-fault damage to your vehicle through your insurer when you retain DCPD; collision covers at-fault or unidentified losses where purchased. Signing OPCF 49 to opt out of DCPD also affects how not-at-fault damage can be recovered — an uncommon choice for most business fleets. Accurate vehicle values support proper limits at renewal.",
+          "Ontario does not require collision or comprehensive coverage by law. Many businesses still purchase physical damage to protect company trucks and vans against collision, theft, vandalism, and other insured perils — but triggers, deductibles, and valuation methods vary. DCPD covers not-at-fault damage to your vehicle through your insurer when you keep it; collision covers at-fault or unidentified losses where purchased. Opting out of DCPD changes how not-at-fault damage can be recovered, and that choice is uncommon for most business fleets. Accurate vehicle values support proper limits at renewal.",
         icon: Truck,
       },
       {
@@ -318,12 +318,12 @@ export const industryPages: IndustryPageContent[] = [
       {
         title: "Fleet size and experience rating",
         description:
-          "Some insurers treat ten or more power units as fleet business with experience-rated premiums and consolidated reporting — thresholds and formulas vary by market and are not universal rules. Smaller businesses may still schedule multiple vans on one policy with individual unit rating. Either way, current vehicle and driver lists support renewals.",
+          "Some insurers treat larger fleets as fleet business with experience-rated premiums and consolidated reporting — thresholds and formulas vary by market and are not universal rules. Smaller businesses may still schedule multiple vans on one policy with individual unit rating. Either way, current vehicle and driver lists support renewals.",
       },
       {
         title: "Vehicle values and physical damage choices",
         description:
-          "Optional collision and comprehensive coverage depends on accurate stated values or actual cash value methods, chosen deductibles, and whether leased units require lender-compliant physical damage. OPCF 49 DCPD opt-out is optional and uncommon for business fleets — understand the trade-off before signing.",
+          "Optional collision and comprehensive coverage depends on accurate stated values or actual cash value methods, chosen deductibles, and whether leased units require lender-compliant physical damage. Opting out of DCPD is uncommon for business fleets — understand the trade-off before signing.",
       },
       {
         title: "Hired and non-owned auto exposure",
@@ -346,7 +346,7 @@ export const industryPages: IndustryPageContent[] = [
       {
         question: "What automobile coverage is mandatory in Ontario?",
         answer:
-          "Ontario requires third-party liability of at least $200,000 per accident, uninsured automobile coverage, and Direct Compensation Property Damage (DCPD) unless the named insured opts out using OPCF 49. As of July 1, 2026, standard medical, rehabilitation, and attendant care accident benefits remain mandatory on Ontario automobile policies; other statutory accident benefits may be optional where your policy form allows. Collision and comprehensive physical damage are not compulsory by law — though lenders may require them contractually.",
+          "Ontario automobile policies include third-party liability, uninsured automobile coverage, and Direct Compensation Property Damage (DCPD), along with statutory accident benefits. Which accident benefits are mandatory, and which can be optional, depends on the policy form. Collision and comprehensive physical damage are not compulsory by law — though lenders may require them contractually.",
       },
       {
         question: "Are collision and comprehensive mandatory?",
