@@ -8,7 +8,7 @@ Life pages, and any page that mentions Oracle RMS, are marked for owner review.
 
 ## Business
 
-### Real apartment Building situations, and what may respond
+### Real Apartment Building situations, and what may respond
 
 `/apartment-building-insurance/`
 
@@ -58,7 +58,7 @@ Watch out: Documented snow removal, lighting, and security practices are risk-ma
 Source: coverage card — Premises Liability
 Watch-out source: coverage detail for “Premises Liability”
 
-### Real builder's Risk situations, and what may respond
+### Real Builder's Risk situations, and what may respond
 
 `/builders-risk-insurance/`
 
@@ -114,7 +114,7 @@ Watch out: Standard homeowner or commercial property policies may not respond on
 Source: coverage card — Existing Structure
 Watch-out source: coverage detail for “Existing Structure”
 
-### Real builders & Developers situations, and what may respond
+### Real Builders & Developers situations, and what may respond
 
 `/builders-developers-insurance/`
 
@@ -170,7 +170,7 @@ Watch out: They do not automatically replace every contractor's own CGL for off-
 Source: coverage card — Wrap-Up Liability
 Watch-out source: coverage detail for “Wrap-Up Liability”
 
-### Real business Interruption situations, and what may respond
+### Real Business Interruption situations, and what may respond
 
 `/business-interruption-insurance/`
 
@@ -226,7 +226,7 @@ Watch out: Contingent business interruption is not general supply-chain disrupti
 Source: coverage card — Contingent Business Interruption
 Watch-out source: coverage detail for “Contingent Business Interruption”
 
-### Real cannabis Producer situations, and what may respond
+### Real Cannabis Producer situations, and what may respond
 
 `/cannabis-producer-insurance/`
 
@@ -282,7 +282,7 @@ Watch out: Those duties exist whether or not insurance responds. Product recall 
 Source: coverage card — Product Recall Expense
 Watch-out source: coverage detail for “Product Recall Expense”
 
-### Real cannabis Retail situations, and what may respond
+### Real Cannabis Retail situations, and what may respond
 
 `/cannabis-retail-insurance/`
 
@@ -338,7 +338,7 @@ Watch out: Products-completed operations coverage on a CGL program may address c
 Source: coverage card — Cannabis Product Liability
 Watch-out source: coverage detail for “Cannabis Product Liability”
 
-### Real cargo & Freight situations, and what may respond
+### Real Cargo & Freight situations, and what may respond
 
 `/cargo-freight-insurance/`
 
@@ -394,7 +394,7 @@ Watch out: A freight broker that arranges transportation and does not haul the f
 Source: coverage card — Contingent Cargo
 Watch-out source: coverage detail for “Contingent Cargo”
 
-### Real commercial Auto & Fleet situations, and what may respond
+### Real Commercial Auto & Fleet situations, and what may respond
 
 `/commercial-auto-insurance/`
 
@@ -450,7 +450,7 @@ Watch out: Fleet reporting endorsements such as OPCF 21A may apply where purchas
 Source: coverage card — Fleet & Multi-Vehicle Programs
 Watch-out source: coverage detail for “Fleet & Multi-Vehicle Programs”
 
-### Real commercial Landlord situations, and what may respond
+### Real Commercial Landlord situations, and what may respond
 
 `/commercial-landlord-insurance/`
 
@@ -500,7 +500,7 @@ Watch out: Do not assume every mechanical failure is covered under building prop
 Source: coverage card — Equipment Breakdown (Building Systems)
 Watch-out source: coverage detail for “Equipment Breakdown (Building Systems)”
 
-### Real commercial Property situations, and what may respond
+### Real Commercial Property situations, and what may respond
 
 `/commercial-property-insurance/`
 
@@ -556,7 +556,7 @@ Watch out: Mechanical and electrical breakdown — a seized boiler, failed chill
 Source: coverage card — Equipment Breakdown
 Watch-out source: coverage detail for “Equipment Breakdown”
 
-### Real commercial Umbrella & Excess Liability situations, and what may respond
+### Real Commercial Umbrella & Excess Liability situations, and what may respond
 
 `/commercial-umbrella-insurance/`
 
@@ -609,7 +609,7 @@ Answer: This page does not have another coverage card that says what may respond
 
 Source: No source on this page supports a coverage answer.
 
-### Real commercial insurance, built for your industry situations, and what may respond
+### Real Commercial insurance, built for your industry situations, and what may respond
 
 `/commercial-insurance/`
 
@@ -656,7 +656,7 @@ Answer: This page does not have another coverage card that says what may respond
 
 Source: No source on this page supports a coverage answer.
 
-### Real condominium Corporation situations, and what may respond
+### Real Condominium Corporation situations, and what may respond
 
 `/condominium-corporation-insurance/`
 
@@ -712,7 +712,7 @@ Watch out: This is optional, policy-dependent coverage — not a statutory requi
 Source: coverage card — Equipment Breakdown
 Watch-out source: coverage detail for “Equipment Breakdown”
 
-### Real convenience Store & Gas Station situations, and what may respond
+### Real Convenience Store & Gas Station situations, and what may respond
 
 `/convenience-store-insurance/`
 
@@ -768,7 +768,7 @@ Watch out: Standard property policies may not fully address gradual pollution or
 Source: coverage card — Pollution Liability
 Watch-out source: coverage detail for “Pollution Liability”
 
-### Real crime & Fidelity situations, and what may respond
+### Real Crime & Fidelity situations, and what may respond
 
 `/crime-fidelity-insurance/`
 
@@ -824,7 +824,7 @@ Watch out: Transit to the bank and on-premises holdup exposures should be schedu
 Source: coverage card — Theft of Money & Securities
 Watch-out source: coverage detail for “Theft of Money & Securities”
 
-### Real cyber situations, and what may respond
+### Real Cyber situations, and what may respond
 
 `/cyber-insurance/`
 
@@ -874,7 +874,7 @@ Watch out: Usually not. Standard GL policies often exclude or severely limit cyb
 Source: coverage card — Privacy Liability
 Watch-out source: FAQ — Does general liability cover cyber attacks?
 
-### Real daycare & Private School situations, and what may respond
+### Real Daycare & Private School situations, and what may respond
 
 `/daycare-private-school-insurance/`
 
@@ -924,7 +924,7 @@ Watch out: Whether a given claim falls within professional liability depends on 
 Source: coverage card — Professional Liability
 Watch-out source: coverage detail for “Professional Liability”
 
-### Real directors & Officers (D&O) situations, and what may respond
+### Real Directors & Officers (D&O) situations, and what may respond
 
 `/directors-officers-insurance/`
 
@@ -980,7 +980,7 @@ Watch out: Do not assume Side C covers every lawsuit naming the company — many
 Source: coverage card — Side C — Entity Coverage
 Watch-out source: coverage detail for “Side C — Entity Coverage”
 
-### Real dump Truck situations, and what may respond
+### Real Dump Truck situations, and what may respond
 
 `/dump-truck-insurance/`
 
@@ -1036,7 +1036,7 @@ Watch out: Do not assume automobile liability automatically covers every inciden
 Source: coverage card — Commercial Auto Liability
 Watch-out source: coverage detail for “Commercial Auto Liability”
 
-### Real electrical Contractors Insurance in Windsor-Essex situations, and what may respond
+### Real Electrical Contractors Insurance in Windsor-Essex situations, and what may respond
 
 `/electrical-contractors-insurance/`
 
@@ -1089,7 +1089,7 @@ Watch out: If contracts require professional liability or you employ licensed de
 Source: coverage card — Design-Assist & E&O Questions
 Watch-out source: coverage detail for “Design-Assist & E&O Questions”
 
-### Real employment Practices Liability (EPL) situations, and what may respond
+### Real Employment Practices Liability (EPL) situations, and what may respond
 
 `/employment-practices-liability-insurance/`
 
@@ -1142,7 +1142,7 @@ Watch out: Defence is not an unlimited benefit irrespective of wording.
 Source: coverage card — Defence Costs
 Watch-out source: coverage detail for “Defence Costs”
 
-### Real equipment Breakdown situations, and what may respond
+### Real Equipment Breakdown situations, and what may respond
 
 `/equipment-breakdown-insurance/`
 
@@ -1192,7 +1192,7 @@ Answer: This page does not have another coverage card that says what may respond
 
 Source: No source on this page supports a coverage answer.
 
-### Real event Liability situations, and what may respond
+### Real Event Liability situations, and what may respond
 
 `/event-liability-insurance/`
 
@@ -1248,7 +1248,7 @@ Watch out: Contractual additional-insured and waiver-of-subrogation wording from
 Source: coverage card — Vendor & Exhibitor Coverage
 Watch-out source: coverage detail for “Vendor & Exhibitor Coverage”
 
-### Real excavation, Concrete & Sewer/Watermain situations, and what may respond
+### Real Excavation, Concrete & Sewer/Watermain situations, and what may respond
 
 `/excavation-contractors-insurance/`
 
@@ -1292,7 +1292,7 @@ Answer: This page does not have another coverage card that says what may respond
 
 Source: No source on this page supports a coverage answer.
 
-### Real fitness & Gym situations, and what may respond
+### Real Fitness & Gym situations, and what may respond
 
 `/fitness-gym-insurance/`
 
@@ -1348,7 +1348,7 @@ Watch out: Coverage may address organizational response to allegations subject t
 Source: coverage card — Abuse & Misconduct (Where Available)
 Watch-out source: coverage detail for “Abuse & Misconduct (Where Available)”
 
-### Real food Truck & Trailer situations, and what may respond
+### Real Food Truck & Trailer situations, and what may respond
 
 `/food-truck-insurance/`
 
@@ -1404,7 +1404,7 @@ Watch out: Allegations that your food caused illness, allergic reaction, or cont
 Source: coverage card — Product Liability
 Watch-out source: coverage detail for “Product Liability”
 
-### Real garage & Dealership situations, and what may respond
+### Real Garage & Dealership situations, and what may respond
 
 `/garage-dealership-insurance/`
 
@@ -1460,7 +1460,7 @@ Watch out: Dealer plate programs, service loaners, tow trucks, and parts runners
 Source: coverage card — Owned-Unit Physical Damage
 Watch-out source: coverage detail for “Owned-Unit Physical Damage”
 
-### Real grocery, Specialty Food & Bakery situations, and what may respond
+### Real Grocery, Specialty Food & Bakery situations, and what may respond
 
 `/grocery-specialty-food-insurance/`
 
@@ -1516,7 +1516,7 @@ Watch out: Food retail premises exposure concentrates in wet produce areas, busy
 Source: coverage card — Customer Premises Liability
 Watch-out source: coverage detail for “Customer Premises Liability”
 
-### Real hotel & Motel situations, and what may respond
+### Real Hotel & Motel situations, and what may respond
 
 `/hotel-motel-insurance/`
 
@@ -1572,7 +1572,7 @@ Watch out: Holding a Liquor Sales Licence authorizes legal sale and service; it 
 Source: coverage card — Liquor Liability
 Watch-out source: coverage detail for “Liquor Liability”
 
-### Real landscaping & Snow Removal situations, and what may respond
+### Real Landscaping & Snow Removal situations, and what may respond
 
 `/landscaping-snow-removal-insurance/`
 
@@ -1628,7 +1628,7 @@ Watch out: Vehicles used for business — including plow trucks — typically ne
 Source: coverage card — Commercial Auto
 Watch-out source: FAQ — Do I need commercial auto for a pickup with a plow?
 
-### Real liquor Liability situations, and what may respond
+### Real Liquor Liability situations, and what may respond
 
 `/liquor-liability-insurance/`
 
@@ -1684,7 +1684,7 @@ Watch out: LCBO's Special Occasion Permit FAQ states provincial regulations do n
 Source: coverage card — Event Host Liquor
 Watch-out source: coverage detail for “Event Host Liquor”
 
-### Real manufacturing situations, and what may respond
+### Real Manufacturing situations, and what may respond
 
 `/manufacturing-insurance/`
 
@@ -1740,7 +1740,7 @@ Watch out: Commercial property may respond when a fire or external insured peril
 Source: coverage card — Equipment Breakdown
 Watch-out source: coverage detail for “Equipment Breakdown”
 
-### Real medical & Dental Office situations, and what may respond
+### Real Medical & Dental Office situations, and what may respond
 
 `/medical-dental-insurance/`
 
@@ -1796,7 +1796,7 @@ Watch out: Clinics are health information custodians under Ontario's Personal He
 Source: coverage card — Cyber & Privacy
 Watch-out source: coverage detail for “Cyber & Privacy”
 
-### Real mixed-Use Property situations, and what may respond
+### Real Mixed-Use Property situations, and what may respond
 
 `/mixed-use-property-insurance/`
 
@@ -1840,7 +1840,7 @@ Answer: Where purchased, may address certain breakdown of shared boilers, electr
 
 Source: coverage card — Shared Systems Breakdown
 
-### Real non-Profit situations, and what may respond
+### Real Non-Profit situations, and what may respond
 
 `/non-profit-insurance/`
 
@@ -1896,7 +1896,7 @@ Watch out: Funder and venue certificate requirements are contractual — separat
 Source: coverage card — General Liability
 Watch-out source: coverage detail for “General Liability”
 
-### Real pharmacy situations, and what may respond
+### Real Pharmacy situations, and what may respond
 
 `/pharmacy-insurance/`
 
@@ -1952,7 +1952,7 @@ Watch out: Pharmacies are health information custodians under Ontario's Personal
 Source: coverage card — Cyber & Privacy
 Watch-out source: coverage detail for “Cyber & Privacy”
 
-### Real plumbing & HVAC Contractors situations, and what may respond
+### Real Plumbing & HVAC Contractors situations, and what may respond
 
 `/plumbing-hvac-insurance/`
 
@@ -2005,7 +2005,7 @@ Answer: This page does not have another coverage card that says what may respond
 
 Source: No source on this page supports a coverage answer.
 
-### Real pollution Liability situations, and what may respond
+### Real Pollution Liability situations, and what may respond
 
 `/pollution-liability-insurance/`
 
@@ -2061,7 +2061,7 @@ Watch out: Ontario's Environmental Protection Act imposes duties to report spill
 Source: coverage card — Cleanup & Defence Costs
 Watch-out source: coverage detail for “Cleanup & Defence Costs”
 
-### Real product Recall situations, and what may respond
+### Real Product Recall situations, and what may respond
 
 `/product-recall-insurance/`
 
@@ -2117,7 +2117,7 @@ Watch out: These fees are not universally built into every recall form.
 Source: coverage card — Consultant & Lab Fees
 Watch-out source: coverage detail for “Consultant & Lab Fees”
 
-### Real professional Liability (E&O) situations, and what may respond
+### Real Professional Liability (E&O) situations, and what may respond
 
 `/professional-liability-insurance/`
 
@@ -2173,7 +2173,7 @@ Watch out: 347/04 — a regulatory requirement specific to that licence class, n
 Source: coverage card — Financial Advisors & IT Consultants
 Watch-out source: coverage detail for “Financial Advisors & IT Consultants”
 
-### Real professional Offices situations, and what may respond
+### Real Professional Offices situations, and what may respond
 
 `/professional-offices-insurance/`
 
@@ -2229,7 +2229,7 @@ Watch out: Standard general liability and many E&O policies exclude or limit cyb
 Source: coverage card — Cyber Liability
 Watch-out source: coverage detail for “Cyber Liability”
 
-### Real property Management situations, and what may respond
+### Real Property Management situations, and what may respond
 
 `/property-management-insurance/`
 
@@ -2285,7 +2285,7 @@ Watch out: Property managers and site staff frequently use personal vehicles for
 Source: coverage card — Hired & Non-Owned Auto
 Watch-out source: coverage detail for “Hired & Non-Owned Auto”
 
-### Real real Estate situations, and what may respond
+### Real Real Estate situations, and what may respond
 
 `/real-estate-insurance/`
 
@@ -2341,7 +2341,7 @@ Watch out: Standard general liability often excludes cyber events.
 Source: coverage card — Cyber & Privacy
 Watch-out source: coverage detail for “Cyber & Privacy”
 
-### Real religious Organization situations, and what may respond
+### Real Religious Organization situations, and what may respond
 
 `/religious-organizations-insurance/`
 
@@ -2397,7 +2397,7 @@ Watch out: Coverage may address organizational response to allegations subject t
 Source: coverage card — Abuse & Molestation (Where Available)
 Watch-out source: coverage detail for “Abuse & Molestation (Where Available)”
 
-### Real retail situations, and what may respond
+### Real Retail situations, and what may respond
 
 `/retail-insurance/`
 
@@ -2453,7 +2453,7 @@ Watch out: Retailers who sell or distribute goods — even when they did not man
 Source: coverage card — Products You Sell
 Watch-out source: coverage detail for “Products You Sell”
 
-### Real roofing Contractors Insurance in Windsor-Essex situations, and what may respond
+### Real Roofing Contractors Insurance in Windsor-Essex situations, and what may respond
 
 `/roofing-contractors-insurance/`
 
@@ -2509,7 +2509,7 @@ Watch out: Inland marine or tools forms, where purchased, typically require sche
 Source: coverage card — Tools, Staging & Equipment
 Watch-out source: coverage detail for “Tools, Staging & Equipment”
 
-### Real salon & Barber situations, and what may respond
+### Real Salon & Barber situations, and what may respond
 
 `/salon-barber-insurance/`
 
@@ -2565,7 +2565,7 @@ Watch out: What triggers coverage, how completed products are defined, and wheth
 Source: coverage card — Product Liability
 Watch-out source: coverage detail for “Product Liability”
 
-### Real small Business Insurance in Windsor-Essex situations, and what may respond
+### Real Small Business Insurance in Windsor-Essex situations, and what may respond
 
 `/small-business-insurance/`
 
@@ -2621,7 +2621,7 @@ Watch out: Home-based businesses often need a separate business property solutio
 Source: coverage card — Commercial Property
 Watch-out source: coverage detail for “Commercial Property”
 
-### Real surety Bonds and Contractor Bonding situations, and what may respond
+### Real Surety Bonds and Contractor Bonding situations, and what may respond
 
 `/bonding-insurance/`
 
@@ -2677,7 +2677,7 @@ Watch out: Licence and permit bonds serve a regulatory or municipal obligee and 
 Source: coverage card — Licence & Permit Bonds
 Watch-out source: practical considerations — Licence bonds vs project bonds
 
-### Real tow Truck Operators situations, and what may respond
+### Real Tow Truck Operators situations, and what may respond
 
 `/tow-truck-insurance/`
 
@@ -2730,7 +2730,7 @@ Watch out: Standard auto liability does not automatically insure the customer's 
 Source: coverage card — On-Hook & Customer Vehicle Care
 Watch-out source: coverage detail for “On-Hook & Customer Vehicle Care”
 
-### Real trucking Insurance for Ontario Motor Carriers situations, and what may respond
+### Real Trucking Insurance for Ontario Motor Carriers situations, and what may respond
 
 `/trucking-insurance/`
 
@@ -2786,7 +2786,7 @@ Watch out: Cross-border hauling is not a single universal product name — it re
 Source: coverage card — Cross-Border Coverage
 Watch-out source: coverage detail for “Cross-Border Coverage”
 
-### Real warehousing & Logistics situations, and what may respond
+### Real Warehousing & Logistics situations, and what may respond
 
 `/warehousing-insurance/`
 
@@ -2844,7 +2844,7 @@ Watch-out source: coverage detail for “Warehouse Legal Liability”
 
 ## Personal
 
-### Real boat situations, and what may respond
+### Real Boat situations, and what may respond
 
 `/boat-insurance/`
 
@@ -2897,7 +2897,7 @@ Watch out: High-value items may need separate scheduling or may belong on a home
 Source: coverage card — Personal Effects
 Watch-out source: coverage detail for “Personal Effects”
 
-### Real car and auto situations, and what may respond
+### Real Car and auto situations, and what may respond
 
 `/auto-insurance/`
 
@@ -2947,7 +2947,7 @@ Answer: Optional coverage intended to address theft, vandalism, weather damage, 
 
 Source: coverage card — Comprehensive Coverage
 
-### Real condo Insurance in Windsor-Essex situations, and what may respond
+### Real Condo Insurance in Windsor-Essex situations, and what may respond
 
 `/condo-insurance/`
 
@@ -3000,7 +3000,7 @@ Answer: May help with temporary housing if a covered loss makes your unit uninha
 
 Source: coverage card — Additional Living Expenses
 
-### Real cottage situations, and what may respond
+### Real Cottage situations, and what may respond
 
 `/cottage-insurance/`
 
@@ -3050,7 +3050,7 @@ Answer: May help with certain injury or property-damage claims arising from owne
 
 Source: coverage card — Personal Liability
 
-### Real group Home & Auto situations, and what may respond
+### Real Group Home & Auto situations, and what may respond
 
 `/group-home-auto-insurance/`
 
@@ -3102,7 +3102,7 @@ Answer: This page does not have another coverage card that says what may respond
 
 Source: No source on this page supports a coverage answer.
 
-### Real home & Ride Sharing situations, and what may respond
+### Real Home & Ride Sharing situations, and what may respond
 
 `/home-sharing-insurance/`
 
@@ -3155,7 +3155,7 @@ Answer: This page does not have another coverage card that says what may respond
 
 Source: No source on this page supports a coverage answer.
 
-### Real landlord Insurance in Windsor-Essex situations, and what may respond
+### Real Landlord Insurance in Windsor-Essex situations, and what may respond
 
 `/landlord-insurance/`
 
@@ -3211,7 +3211,7 @@ Watch out: Water damage, sewer backup, overland flooding, and similar exposures 
 Source: coverage card — Optional Water & Endorsements
 Watch-out source: coverage detail for “Optional Water & Endorsements”
 
-### Real mobile & Manufactured Home situations, and what may respond
+### Real Mobile & Manufactured Home situations, and what may respond
 
 `/mobile-home-insurance/`
 
@@ -3258,7 +3258,7 @@ Answer: Helps protect furniture, appliances, and personal belongings inside the 
 
 Source: coverage card — Personal Property
 
-### Real motorcycle Insurance in Windsor-Essex situations, and what may respond
+### Real Motorcycle Insurance in Windsor-Essex situations, and what may respond
 
 `/motorcycle-insurance/`
 
@@ -3311,7 +3311,7 @@ Watch out: optional can change by policy effective date; ask your broker what ap
 Source: coverage card — Accident Benefits
 Watch-out source: coverage detail for “Accident Benefits”
 
-### Real personal Umbrella situations, and what may respond
+### Real Personal Umbrella situations, and what may respond
 
 `/personal-umbrella-insurance/`
 
@@ -3367,7 +3367,7 @@ Watch out: Some umbrella policies may respond to a broader set of personal liabi
 Source: coverage card — Broader Liability Protection
 Watch-out source: coverage detail for “Broader Liability Protection”
 
-### Real personal situations, and what may respond
+### Real Personal situations, and what may respond
 
 `/personal/`
 
@@ -3411,7 +3411,7 @@ Answer: The personal hub only names each line and links to its page. Which situa
 
 Source: No source on this page supports a coverage answer.
 
-### Real tenant Insurance in Windsor-Essex situations, and what may respond
+### Real Tenant Insurance in Windsor-Essex situations, and what may respond
 
 `/tenant-insurance/`
 
@@ -3464,7 +3464,7 @@ Watch out: Paint, fixtures, or other improvements you installed with the landlor
 Source: coverage card — Tenant Improvements
 Watch-out source: coverage detail for “Tenant Improvements”
 
-### Real travel situations, and what may respond
+### Real Travel situations, and what may respond
 
 `/travel-insurance/`
 
@@ -3522,7 +3522,7 @@ Watch-out source: coverage detail for “Emergency Medical”
 
 ## Life & Benefits
 
-### Real disability situations, and what may respond
+### Real Disability situations, and what may respond
 
 `/disability-insurance/`
 
@@ -3568,7 +3568,7 @@ Answer: This page does not have another coverage card that says what may respond
 
 Source: No source on this page supports a coverage answer.
 
-### Real group Benefits situations, and what may respond
+### Real Group Benefits situations, and what may respond
 
 `/group-benefits/`
 
@@ -3614,7 +3614,7 @@ Answer: This page does not have another coverage card that says what may respond
 
 Source: No source on this page supports a coverage answer.
 
-### Real life situations, and what may respond
+### Real Life situations, and what may respond
 
 `/life-insurance/`
 
@@ -3669,7 +3669,7 @@ Answer: Coverage aligned with outstanding loans so beneficiaries are not left ca
 
 Source: coverage card — Mortgage / Debt Considerations
 
-### Real term Life situations, and what may respond
+### Real Term Life situations, and what may respond
 
 `/term-life-insurance/`
 
@@ -3718,7 +3718,7 @@ Answer: This page does not have another coverage card that says what may respond
 
 Source: No source on this page supports a coverage answer.
 
-### Real universal Life situations, and what may respond
+### Real Universal Life situations, and what may respond
 
 `/universal-life-insurance/`
 
@@ -3767,7 +3767,7 @@ Answer: This page does not have another coverage card that says what may respond
 
 Source: No source on this page supports a coverage answer.
 
-### Real whole Life situations, and what may respond
+### Real Whole Life situations, and what may respond
 
 `/whole-life-insurance/`
 
@@ -3818,7 +3818,7 @@ Source: No source on this page supports a coverage answer.
 
 ## Farm
 
-### Real agriculture situations, and what may respond
+### Real Agriculture situations, and what may respond
 
 `/agriculture/`
 
@@ -3865,7 +3865,7 @@ Answer: The other agriculture hub cards only point to farm, livestock, greenhous
 
 Source: No source on this page supports a coverage answer.
 
-### Real farm Equipment Coverage situations, and what may respond
+### Real Farm Equipment Coverage situations, and what may respond
 
 `/farm-equipment-insurance/`
 
@@ -3915,7 +3915,7 @@ Answer: This page does not have another coverage card that says what may respond
 
 Source: No source on this page supports a coverage answer.
 
-### Real farm situations, and what may respond
+### Real Farm situations, and what may respond
 
 `/farm-insurance/`
 
@@ -3971,7 +3971,7 @@ Watch out: Livestock escaping onto roads, custom spraying for neighbours, farm-s
 Source: coverage card — Farm Liability
 Watch-out source: coverage detail for “Farm Liability”
 
-### Real greenhouse & Nursery situations, and what may respond
+### Real Greenhouse & Nursery situations, and what may respond
 
 `/greenhouse-agribusiness-insurance/`
 
@@ -4015,7 +4015,7 @@ Answer: This page does not have another coverage card that says what may respond
 
 Source: No source on this page supports a coverage answer.
 
-### Real livestock / Animal situations, and what may respond
+### Real Livestock / Animal situations, and what may respond
 
 `/livestock-insurance/`
 
