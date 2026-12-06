@@ -2,7 +2,6 @@
 
 import {
   Children,
-  Fragment,
   createElement,
   useState,
   type KeyboardEvent,
@@ -80,12 +79,13 @@ export default function ProductScenariosSwitch({
   }
 
   return (
-    <div className="pilot-scenarios-layout" role="tablist" aria-orientation="vertical">
-      {tabs.map((tab, index) => {
-        const selected = tab.id === activeId;
-        return (
-          <Fragment key={tab.id}>
+    <div className="pilot-scenarios-layout">
+      <div className="pilot-scenarios-tabs" role="tablist" aria-orientation="vertical">
+        {tabs.map((tab, index) => {
+          const selected = tab.id === activeId;
+          return (
             <button
+              key={tab.id}
               type="button"
               id={`scenario-tab-${tab.id}`}
               className="pilot-scenarios-tab"
@@ -104,18 +104,21 @@ export default function ProductScenariosSwitch({
               })}
               <span>{tab.situation}</span>
             </button>
-            <div
-              role="tabpanel"
-              id={`scenario-panel-${tab.id}`}
-              aria-labelledby={`scenario-tab-${tab.id}`}
-              hidden={!selected}
-              className="pilot-scenarios-panel"
-            >
-              {panels[index]}
-            </div>
-          </Fragment>
-        );
-      })}
+          );
+        })}
+      </div>
+      {tabs.map((tab, index) => (
+        <div
+          key={tab.id}
+          role="tabpanel"
+          id={`scenario-panel-${tab.id}`}
+          aria-labelledby={`scenario-tab-${tab.id}`}
+          hidden={tab.id !== activeId}
+          className="pilot-scenarios-panel"
+        >
+          {panels[index]}
+        </div>
+      ))}
     </div>
   );
 }
