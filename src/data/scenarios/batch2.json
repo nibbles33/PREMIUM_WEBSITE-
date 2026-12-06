@@ -1,0 +1,374 @@
+{
+  "pages": {
+    "roofing-contractors-insurance": {
+      "title": "Real roofing situations, and what may respond",
+      "scenarios": [
+        {
+          "icon": "droplet",
+          "situation": "A leak shows up after you finish a re-roof",
+          "whatHappens": "Weeks after the job, the owner says water came through the new roof and damaged the interior.",
+          "coverage": ["Operations & completed ops liability"],
+          "answer": "Completed-operations liability may help respond to certain property-damage claims arising from your completed roofing work, subject to policy terms, exclusions and limits.",
+          "watchOut": "Completed-operations wording matters more than a generic contractor summary. Review it against the kind of roofs you install."
+        },
+        {
+          "icon": "alert-triangle",
+          "situation": "Falling debris damages a car below",
+          "whatHappens": "During a tear-off, shingles and debris fall from the roof and damage a parked vehicle.",
+          "coverage": ["Operations liability"],
+          "answer": "Liability may help respond to certain third-party property-damage claims arising from roofing operations, such as debris or ladder and scaffold incidents, subject to policy terms.",
+          "watchOut": null
+        },
+        {
+          "icon": "flame",
+          "situation": "A torch-down job starts a fire",
+          "whatHappens": "Torch-applied membrane work ignites material at the roof edge.",
+          "coverage": ["Operations liability"],
+          "answer": "Hot-work exposures are reviewed closely by underwriters. Whether a claim responds depends on your policy wording and how your operations were disclosed.",
+          "watchOut": "Disclose torch, welding or open-flame work accurately. Misclassification can create claim disputes later."
+        },
+        {
+          "icon": "tools",
+          "situation": "Your hoist and staging are stolen overnight",
+          "whatHappens": "A ladder hoist and staging left at the site are gone in the morning.",
+          "coverage": ["Tools, staging & equipment"],
+          "answer": "Where purchased, tools and contractors equipment coverage may address owned tools, hoists and staging, subject to scheduling, limits and theft conditions.",
+          "watchOut": "Liability doesn't cover your own equipment. It needs its own scheduled coverage."
+        }
+      ]
+    },
+    "electrical-contractors-insurance": {
+      "title": "Real electrical situations, and what may respond",
+      "scenarios": [
+        {
+          "icon": "zap",
+          "situation": "A panel you installed fails after energization",
+          "whatHappens": "Months after the job, a client alleges your installation caused damage when the system failed.",
+          "coverage": ["Operations & completed ops liability"],
+          "answer": "Completed-operations liability may help respond to certain property-damage claims from completed installations, subject to policy terms.",
+          "watchOut": "Review completed-operations wording against the types of systems you install."
+        },
+        {
+          "icon": "user-exclamation",
+          "situation": "Someone else is hurt by live work",
+          "whatHappens": "A worker from another trade is injured near energized equipment on your site.",
+          "coverage": ["Operations liability"],
+          "answer": "Liability may help respond to certain third-party injury claims from electrical contracting work, subject to policy terms.",
+          "watchOut": "Insurers may ask about your energized-work policies, lockout/tagout, PPE and training."
+        },
+        {
+          "icon": "file-certificate",
+          "situation": "A design you provided is blamed for a problem",
+          "whatHappens": "You did design-assist on a job, and the owner says your layout caused a costly error.",
+          "coverage": ["Professional liability (separate review)"],
+          "answer": "If you stamp drawings or provide design-assist beyond installation labour, professional liability may need a separate review.",
+          "watchOut": "Design errors are not assumed to be inside CGL."
+        },
+        {
+          "icon": "tools",
+          "situation": "Your meters and specialty tools are stolen",
+          "whatHappens": "Your van is broken into and your meters, benders and threaders are taken.",
+          "coverage": ["Tools & test equipment"],
+          "answer": "Where purchased, tools coverage may address meters, benders, threaders and specialty tools, subject to limits, scheduling and theft conditions.",
+          "watchOut": "They're not covered automatically. They need to be scheduled."
+        }
+      ]
+    },
+    "plumbing-hvac-insurance": {
+      "title": "Real plumbing and HVAC situations, and what may respond",
+      "scenarios": [
+        {
+          "icon": "droplet",
+          "situation": "A fitting fails and floods a client's home",
+          "whatHappens": "A fitting you installed lets go after the job, causing major water damage.",
+          "coverage": ["Operations & completed ops liability"],
+          "answer": "Liability may help respond to certain post-install water damage claims from your plumbing work, subject to policy wording.",
+          "watchOut": "Workmanship exclusions and completed-operations terms matter, and prior water-damage losses heavily influence underwriting."
+        },
+        {
+          "icon": "snowflake",
+          "situation": "Lines freeze after temporary heat is removed",
+          "whatHappens": "On a new build, lines freeze and burst after temporary heat was shut off.",
+          "coverage": ["Operations & completed ops liability"],
+          "answer": "Some freeze-up claims may be reviewed under your liability policy, depending on wording and your contractual scope.",
+          "watchOut": "Contracts that make you responsible for temporary heat can create freeze-up exposure. Clarify scope and monitoring."
+        },
+        {
+          "icon": "wind",
+          "situation": "A refrigerant release raises questions",
+          "whatHappens": "During a service call, refrigerant is released and a client raises environmental concerns.",
+          "coverage": ["Pollution liability review"],
+          "answer": "Refrigerant handling introduces specialized underwriting questions, and environmental issues may point to a pollution discussion.",
+          "watchOut": "Don't assume your CGL responds to environmental claims. Document recovery and disposal practices."
+        },
+        {
+          "icon": "tools",
+          "situation": "Your recovery machine and parts stock are stolen",
+          "whatHappens": "Thieves take a recovery machine, brazing gear and parts from your shop.",
+          "coverage": ["Tools, machines & parts stock"],
+          "answer": "Where purchased, coverage may address threaders, recovery machines, brazing gear and parts stock, subject to limits and conditions.",
+          "watchOut": null
+        }
+      ]
+    },
+    "excavation-contractors-insurance": {
+      "title": "Real excavation situations, and what may respond",
+      "scenarios": [
+        {
+          "icon": "alert-triangle",
+          "situation": "Your crew strikes an underground gas line",
+          "whatHappens": "While digging, your excavator hits a buried utility line.",
+          "coverage": ["Operations liability"],
+          "answer": "Liability may help respond to certain third-party property-damage claims from excavation work, subject to policy terms and exclusions.",
+          "watchOut": "Strike history and locate practices heavily influence underwriting. Keep locate records current."
+        },
+        {
+          "icon": "home-x",
+          "situation": "A neighbour blames your work for cracks",
+          "whatHappens": "An adjacent property owner says vibration from your equipment cracked their foundation.",
+          "coverage": ["Operations liability"],
+          "answer": "Adjacent-property vibration is a signature earthwork claim. Liability may help respond to certain claims, subject to policy terms.",
+          "watchOut": "Vibration monitoring and shoring practices often show up in both underwriting and claim files."
+        },
+        {
+          "icon": "calendar-time",
+          "situation": "Ground settles after you backfill",
+          "whatHappens": "Months later, the owner says settlement and drainage problems came from your backfill.",
+          "coverage": ["Completed operations liability"],
+          "answer": "Completed-operations claims may involve settlement or drainage allegations after backfill. Liability may help respond, subject to wording.",
+          "watchOut": null
+        },
+        {
+          "icon": "truck",
+          "situation": "Your excavator is stolen from the site",
+          "whatHappens": "A scheduled excavator disappears from the job site over a weekend.",
+          "coverage": ["Heavy equipment & inland marine"],
+          "answer": "Where purchased, equipment coverage may address excavators, loaders and other scheduled equipment, subject to valuation, theft conditions and operating radius.",
+          "watchOut": "If your dump trucks haul on public roads, that's a separate commercial auto discussion."
+        }
+      ]
+    },
+    "builders-developers-insurance": {
+      "title": "Real development situations, and what may respond",
+      "scenarios": [
+        {
+          "icon": "flame",
+          "situation": "A fire damages a project under construction",
+          "whatHappens": "A fire mid-build damages the structure on one of your project sites.",
+          "coverage": ["Builder's risk"],
+          "answer": "Builder's risk may help address certain physical loss or damage to a project during construction, where a course-of-construction policy is purchased for that project.",
+          "watchOut": "Each project typically needs its own property schedule."
+        },
+        {
+          "icon": "file-certificate",
+          "situation": "Your lender won't release the next draw",
+          "whatHappens": "Your lender needs proof of builder's risk and other insurance before releasing funds.",
+          "coverage": ["Builder's risk", "General liability"],
+          "answer": "Construction financing agreements may require evidence of builder's risk and other specified insurance before advances are released. A broker can line up the right certificates.",
+          "watchOut": null
+        },
+        {
+          "icon": "calendar-time",
+          "situation": "A buyer claims a defect after handover",
+          "whatHappens": "After units are sold, an owner alleges damage caused by construction work.",
+          "coverage": ["Completed operations"],
+          "answer": "Completed operations may address certain liability claims alleging injury or damage after handover, where products-completed operations coverage applies.",
+          "watchOut": "Completed-operations exposure continues after units are sold or leased."
+        },
+        {
+          "icon": "home-x",
+          "situation": "Your finished spec units sit unsold",
+          "whatHappens": "Construction is done, but several units haven't sold and builder's risk is ending.",
+          "coverage": ["Permanent property review"],
+          "answer": "When course-of-construction coverage ends, unsold completed buildings or spec inventory typically need permanent property or inventory arrangements.",
+          "watchOut": "Builder's risk can end at completion, occupancy or ready-for-takeover, depending on wording. Don't leave a gap."
+        }
+      ]
+    },
+    "builders-risk-insurance": {
+      "title": "Real construction situations, and what may respond",
+      "scenarios": [
+        {
+          "icon": "wind",
+          "situation": "Wind tears through a half-built house",
+          "whatHappens": "A storm damages framing and installed work mid-build.",
+          "coverage": ["Work in progress"],
+          "answer": "Builder's risk may help address certain physical loss or damage to the structure and installed work during construction, where purchased and subject to causes of loss, exclusions and limits.",
+          "watchOut": null
+        },
+        {
+          "icon": "tools",
+          "situation": "Materials are stolen before they're installed",
+          "whatHappens": "Lumber and windows delivered to the site disappear overnight.",
+          "coverage": ["Materials on site & in transit"],
+          "answer": "Builder's risk may address building materials awaiting installation on site, subject to limits and conditions.",
+          "watchOut": "Materials in transit or at off-site storage aren't automatic. They need specific wording or endorsements."
+        },
+        {
+          "icon": "calendar-time",
+          "situation": "A covered loss delays your completion",
+          "whatHappens": "After a covered fire, the project finishes months late and costs pile up.",
+          "coverage": ["Soft costs (if purchased)"],
+          "answer": "Soft-cost or delay-in-completion endorsements, where purchased, may address certain delay-related expenses after a covered loss.",
+          "watchOut": "Basic builder's risk focuses on hard costs. Delay costs need their own endorsement."
+        },
+        {
+          "icon": "flame",
+          "situation": "A renovation damages the existing building",
+          "whatHappens": "During a renovation, a fire spreads into the original structure.",
+          "coverage": ["Existing structure"],
+          "answer": "Renovation projects may need scheduled coverage for the existing building while work proceeds, subject to underwriting and wording.",
+          "watchOut": "Faulty workmanship on the defective work itself is typically excluded from property recovery."
+        }
+      ]
+    },
+    "landscaping-snow-removal-insurance": {
+      "title": "Real landscaping and snow situations, and what may respond",
+      "scenarios": [
+        {
+          "icon": "user-exclamation",
+          "situation": "Someone slips after you plow a lot",
+          "whatHappens": "A shopper slips on ice in a parking lot you cleared and claims for injuries.",
+          "coverage": ["General liability"],
+          "answer": "General liability may respond to third-party injury claims, subject to policy terms, maintenance standards and what your contract required.",
+          "watchOut": "Contract scope matters. Walkways versus parking lots can change the coverage discussion, and these claims can be long-tail."
+        },
+        {
+          "icon": "alert-triangle",
+          "situation": "A mower throws a rock through a window",
+          "whatHappens": "While cutting a client's lawn, a stone shatters a window.",
+          "coverage": ["General liability"],
+          "answer": "General liability helps protect against claims for property damage caused while working on client properties.",
+          "watchOut": null
+        },
+        {
+          "icon": "tools",
+          "situation": "Your plow and trailer are stolen",
+          "whatHappens": "Thieves take a plow attachment and trailer from your yard.",
+          "coverage": ["Tools & equipment"],
+          "answer": "Equipment coverage can cover mowers, blowers, plows and trailers against theft or damage, subject to policy terms and scheduled limits.",
+          "watchOut": null
+        },
+        {
+          "icon": "droplet",
+          "situation": "A client blames your work for drainage problems",
+          "whatHappens": "After a landscaping project, a client says water now pools against their foundation.",
+          "coverage": ["Completed operations"],
+          "answer": "Completed operations addresses liability claims that arise after your work is finished, such as alleged drainage issues from a landscaping project.",
+          "watchOut": null
+        }
+      ]
+    },
+    "bonding-insurance": {
+      "title": "Real bonding situations, and what may respond",
+      "scenarios": [
+        {
+          "icon": "file-certificate",
+          "situation": "A tender requires a bid bond",
+          "whatHappens": "You're bidding a project and the tender requires bid security.",
+          "coverage": ["Bid bond"],
+          "answer": "A bid bond may be required with a tender. It gives the owner assurance that a selected bidder will enter the contract and furnish required bonds if awarded, subject to bond terms.",
+          "watchOut": "Sureties review your financials, working capital, experience and work program, so start early."
+        },
+        {
+          "icon": "shield",
+          "situation": "The owner requires a performance bond after award",
+          "whatHappens": "You've won the job, and the contract requires a performance bond before you start.",
+          "coverage": ["Performance bond"],
+          "answer": "A performance bond is a three-party surety bond that may respond if the contractor defaults on performance obligations under the bonded contract, subject to bond conditions.",
+          "watchOut": "A bond isn't insurance for you. If the surety pays, you typically remain responsible under an indemnity agreement."
+        },
+        {
+          "icon": "file-certificate",
+          "situation": "A supplier says they haven't been paid",
+          "whatHappens": "A direct supplier on your bonded project files a claim for unpaid materials.",
+          "coverage": ["Labour & material payment bond"],
+          "answer": "A payment bond may help ensure certain direct subcontractors and suppliers on the bonded project receive payment, subject to bond form, notice periods and claim documentation.",
+          "watchOut": null
+        },
+        {
+          "icon": "file-certificate",
+          "situation": "The municipality requires a licence bond",
+          "whatHappens": "Your trade licence or municipal permit requires a bond before it's issued.",
+          "coverage": ["Licence & permit bond"],
+          "answer": "Licence and permit bonds may satisfy licensing or permit bonding requirements for regulated trades or municipal licences, where required.",
+          "watchOut": null
+        }
+      ]
+    },
+    "pollution-liability-insurance": {
+      "title": "Real pollution situations, and what may respond",
+      "scenarios": [
+        {
+          "icon": "alert-triangle",
+          "situation": "Your crew disturbs contaminated soil",
+          "whatHappens": "During excavation, your crew disturbs contaminated soil and the owner faces cleanup costs.",
+          "coverage": ["Contractors pollution liability"],
+          "answer": "CPL, typically claims-made, may address certain pollution conditions arising from contracting operations such as excavation or disturbing contaminated materials, subject to policy terms.",
+          "watchOut": "Asbestos, mould, silica and known subsurface conditions may be excluded or sublimited."
+        },
+        {
+          "icon": "droplet",
+          "situation": "A storage tank leaks at your site",
+          "whatHappens": "A fuel tank at your yard leaks gradually into the ground.",
+          "coverage": ["Site / premises pollution"],
+          "answer": "Where purchased, site pollution coverage may address gradual or sudden pollution conditions at owned or operated locations, including storage tanks, subject to known-condition exclusions and limits.",
+          "watchOut": "Pollution known before the policy started, or not disclosed, is typically excluded."
+        },
+        {
+          "icon": "truck",
+          "situation": "A load spills while being hauled",
+          "whatHappens": "A drum of chemicals spills from a truck on the way to disposal.",
+          "coverage": ["Transportation pollution (where included)"],
+          "answer": "Where included, transportation pollution coverage may address certain releases during transit of waste, fuel or chemicals, subject to vehicle schedules and wording distinct from commercial auto.",
+          "watchOut": null
+        },
+        {
+          "icon": "shield",
+          "situation": "You assume your CGL covers a spill",
+          "whatHappens": "A spill happens and you discover your general liability excludes most pollution.",
+          "coverage": ["Pollution liability"],
+          "answer": "Most CGL forms contain pollution exclusions. Pollution or environmental impairment coverage may be arranged where your operations create a gap.",
+          "watchOut": "Regulatory fines and penalties are generally not insurable, and Ontario law can require spill reporting and cleanup regardless of insurance."
+        }
+      ]
+    },
+    "dump-truck-insurance": {
+      "title": "Real dump truck situations, and what may respond",
+      "scenarios": [
+        {
+          "icon": "truck",
+          "situation": "Your truck is in a highway collision",
+          "whatHappens": "Your loaded dump truck is involved in a collision on a public road.",
+          "coverage": ["Commercial auto liability", "Physical damage"],
+          "answer": "Commercial auto liability may help respond to certain injury or property-damage claims from use on public roads. Physical damage, where purchased, may help repair or replace the unit.",
+          "watchOut": null
+        },
+        {
+          "icon": "alert-triangle",
+          "situation": "Gravel flies off and cracks a windshield",
+          "whatHappens": "Debris falls from your load and damages a car behind you.",
+          "coverage": ["Load & debris exposure"],
+          "answer": "Where purchased, coverage may help address debris falling from the vehicle, subject to policy terms and commodities hauled.",
+          "watchOut": null
+        },
+        {
+          "icon": "truck",
+          "situation": "Something goes wrong while dumping on a jobsite",
+          "whatHappens": "While tipping on an active construction site, your truck damages property nearby.",
+          "coverage": ["Commercial auto or operations liability (depends on wording)"],
+          "answer": "Loading zones, jobsites and tipping can involve different policy triggers depending on whether the loss arises from automobile use or operations.",
+          "watchOut": "Don't assume auto liability covers every incident while dumping or entering a jobsite. Confirm how your policies define covered use."
+        },
+        {
+          "icon": "shield",
+          "situation": "Your leased unit is used outside dispatch",
+          "whatHappens": "A truck you lease to a carrier is used for a personal errand outside dispatch and has an accident.",
+          "coverage": ["Non-trucking liability"],
+          "answer": "Non-trucking liability may provide certain auto liability coverage when a leased unit is used outside motor-carrier dispatch, where purchased and subject to lease terms.",
+          "watchOut": null
+        }
+      ]
+    }
+  }
+}

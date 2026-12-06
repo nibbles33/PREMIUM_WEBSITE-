@@ -14,11 +14,14 @@ import {
   FileBadge,
   Flame,
   House,
+  Shield,
   Snowflake,
+  Truck,
   UserRound,
   Wind,
   Wine,
   Wrench,
+  Zap,
   type LucideIcon,
 } from "lucide-react";
 import { useCoverageTabKeyboard } from "@/hooks/useCoverageTabKeyboard";
@@ -35,6 +38,9 @@ const SCENARIO_ICONS: Record<string, LucideIcon> = {
   wind: Wind,
   "user-exclamation": UserRound,
   "home-x": House,
+  shield: Shield,
+  truck: Truck,
+  zap: Zap,
 };
 
 export type ScenarioTab = {

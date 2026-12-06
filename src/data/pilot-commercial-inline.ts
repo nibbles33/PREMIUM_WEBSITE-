@@ -30,7 +30,10 @@ import {
   buildPilotProductConfig,
   relatedLinksToProducts,
 } from "@/lib/buildPilotProductConfig";
-import { commercialBrokerSteps } from "@/data/pilot-product-shared";
+import {
+  commercialBrokerSteps,
+  DEFAULT_COMMERCIAL_RELATED_INTRO,
+} from "@/data/pilot-product-shared";
 import type { PilotProductPageConfig } from "@/types/pilot-product";
 
 const commercialHubCoverageItems = commercialHubCategories.map((category) => ({
@@ -217,6 +220,7 @@ export const pilotCommercialInlineConfigs: Record<string, PilotProductPageConfig
       { label: "Builder's Risk", href: "/builders-risk-insurance/" },
       { label: "Crime & Fidelity", href: "/crime-fidelity-insurance/" },
     ]),
+    relatedIntro: DEFAULT_COMMERCIAL_RELATED_INTRO,
     faqTitle: "Surety bonds FAQ",
     faqIntro: "Straight answers to common surety bond questions.",
     faqItems: [

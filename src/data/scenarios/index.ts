@@ -1,4 +1,5 @@
 import batch1 from "./batch1.json";
+import batch2 from "./batch2.json";
 
 export type Scenario = {
   icon: string;
@@ -22,7 +23,10 @@ type ScenarioFile = {
   pages: Record<string, ScenarioPage>;
 };
 
-const data = batch1 as ScenarioFile;
+const data = {
+  ...batch1,
+  pages: { ...batch1.pages, ...batch2.pages },
+} as ScenarioFile;
 
 export const scenarioEyebrow = data.eyebrow;
 export const scenarioSubtitle = data.subtitle;
