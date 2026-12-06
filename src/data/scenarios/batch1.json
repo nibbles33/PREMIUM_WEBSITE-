@@ -1,0 +1,148 @@
+{
+  "eyebrow": "WHAT COULD GO WRONG?",
+  "subtitle": "Pick a situation. A broker matches the coverage to how you actually operate.",
+  "finePrint": "Coverage depends on your policy wording, limits and exclusions.",
+  "cta": "Talk to a broker about this",
+  "pages": {
+    "restaurant-insurance": {
+      "title": "Real restaurant situations, and what may respond",
+      "scenarios": [
+        {
+          "icon": "droplet",
+          "situation": "A guest slips on a wet floor",
+          "whatHappens": "A customer slips near the washrooms during a busy dinner service and claims for their injuries.",
+          "coverage": [
+            "General liability"
+          ],
+          "answer": "General liability may respond to certain third-party injury claims arising from your premises and day-to-day operations, subject to policy terms, exclusions and limits.",
+          "watchOut": "Patios, parking lots and off-site catering or delivery are only included if your policy's definition of premises and operations covers them."
+        },
+        {
+          "icon": "flame",
+          "situation": "A kitchen fire closes you for weeks",
+          "whatHappens": "A fire in the cooking line damages equipment and the kitchen. You can't serve customers while repairs are done.",
+          "coverage": [
+            "Property",
+            "Business interruption"
+          ],
+          "answer": "Property may help with your building (if owned or required under your lease), improvements, fixtures and kitchen equipment. Business interruption may help with lost income and certain continuing expenses while a covered loss keeps you closed.",
+          "watchOut": "Hood and duct cleaning, fire suppression inspections and fryer protocols affect both fire code compliance and how insurers underwrite your property."
+        },
+        {
+          "icon": "glass",
+          "situation": "A guest you served alcohol causes harm after leaving",
+          "whatHappens": "A customer who was served at your bar is involved in an incident after leaving, and a claim names your restaurant.",
+          "coverage": [
+            "Liquor liability"
+          ],
+          "answer": "Where you sell or serve alcohol under an AGCO licence, liquor liability may address certain claims tied to alcohol service.",
+          "watchOut": "General liability often excludes or limits liquor-related claims, and holding a liquor licence doesn't include any insurance."
+        },
+        {
+          "icon": "snowflake",
+          "situation": "The walk-in cooler fails overnight",
+          "whatHappens": "A compressor fails on a Friday night and your stock spoils before anyone notices.",
+          "coverage": [
+            "Equipment breakdown",
+            "Spoilage"
+          ],
+          "answer": "Equipment breakdown may address sudden mechanical or electrical failure of covered refrigeration equipment. A spoilage endorsement may address inventory lost to temperature change from specified causes.",
+          "watchOut": "Neither is automatic in a base property policy. Both usually have to be added."
+        }
+      ]
+    },
+    "contractors-insurance": {
+      "title": "Real job-site situations, and what may respond",
+      "scenarios": [
+        {
+          "icon": "alert-triangle",
+          "situation": "Someone trips over your materials on site",
+          "whatHappens": "A homeowner trips over materials your crew left in a hallway and is injured.",
+          "coverage": [
+            "Commercial general liability"
+          ],
+          "answer": "CGL may help respond to certain third-party bodily injury or property-damage claims arising from your contracting operations, subject to policy terms, exclusions and limits.",
+          "watchOut": null
+        },
+        {
+          "icon": "tools",
+          "situation": "Your tools are stolen from the job site",
+          "whatHappens": "Your trailer is broken into overnight and thousands of dollars of tools are gone.",
+          "coverage": [
+            "Tools and equipment"
+          ],
+          "answer": "Tools and contractors equipment coverage may help with owned tools and mobile equipment against covered theft or damage, where purchased.",
+          "watchOut": "CGL does not cover your own tools. Tool schedules, job-site limits, overnight storage and locked-vehicle conditions can decide whether a theft claim responds."
+        },
+        {
+          "icon": "calendar-time",
+          "situation": "A problem shows up months after you finish",
+          "whatHappens": "Months after you've left the site, the owner says your work caused water damage.",
+          "coverage": [
+            "Commercial general liability (completed operations)"
+          ],
+          "answer": "Claims alleging injury or damage from your completed work can surface after you've left. Depending on policy wording, CGL may respond to certain completed-operations claims.",
+          "watchOut": null
+        },
+        {
+          "icon": "file-certificate",
+          "situation": "The GC won't let you start without a certificate",
+          "whatHappens": "The general contractor needs a certificate of insurance naming them as additional insured, with waiver wording, before you mobilize.",
+          "coverage": [
+            "Commercial general liability (certificates and additional insured)"
+          ],
+          "answer": "Owners and general contractors often require certificates, additional-insured status and waivers of subrogation before work starts. Your broker can align those requests with what your policy can actually support.",
+          "watchOut": "Contract wording must match your real policy. Agreeing to terms your policy can't support can leave you exposed."
+        }
+      ]
+    },
+    "home-insurance": {
+      "title": "Real home situations, and what may respond",
+      "scenarios": [
+        {
+          "icon": "wind",
+          "situation": "A storm damages your roof",
+          "whatHappens": "High winds tear shingles off your roof and rain gets into the upstairs ceiling.",
+          "coverage": [
+            "Dwelling"
+          ],
+          "answer": "Dwelling coverage is meant to help repair or rebuild the physical structure of your home after a covered loss, subject to insured perils, deductibles, limits and policy terms.",
+          "watchOut": "Roof age is one of the first things insurers ask about."
+        },
+        {
+          "icon": "droplet",
+          "situation": "Your basement floods after heavy rain",
+          "whatHappens": "After a heavy storm, water comes up through the basement floor drain and soaks your finished basement.",
+          "coverage": [
+            "Sewer backup (if added)",
+            "Overland water (if added)"
+          ],
+          "answer": "Escape of water from plumbing, backup of sewers or drains, and overland water from outside are different events, often treated under different wording. Sewer backup and overland flood are frequently optional, sub-limited or unavailable, depending on the insurer and the property.",
+          "watchOut": "Don't assume you're covered for water. A finished basement, sump pump or prior water loss should be disclosed, and the right endorsements reviewed with your broker."
+        },
+        {
+          "icon": "user-exclamation",
+          "situation": "A visitor is hurt on your property",
+          "whatHappens": "A guest slips on your icy front steps and is injured.",
+          "coverage": [
+            "Personal liability"
+          ],
+          "answer": "Personal liability may help if a visitor is injured or you're legally responsible for damage to someone else's property.",
+          "watchOut": "Pools, trampolines or frequent entertaining may call for higher liability limits or an umbrella policy."
+        },
+        {
+          "icon": "home-x",
+          "situation": "A fire makes your home unlivable",
+          "whatHappens": "A kitchen fire spreads, and your family can't stay in the house during repairs.",
+          "coverage": [
+            "Dwelling",
+            "Contents",
+            "Additional living expenses"
+          ],
+          "answer": "Dwelling may help repair or rebuild the house, contents may help with your belongings, and additional living expenses may help with temporary lodging and related costs while the home is unlivable after a covered loss.",
+          "watchOut": null
+        }
+      ]
+    }
+  }
+}

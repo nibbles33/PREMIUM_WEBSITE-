@@ -1,0 +1,34 @@
+import batch1 from "./batch1.json";
+
+export type Scenario = {
+  icon: string;
+  situation: string;
+  whatHappens: string;
+  coverage: string[];
+  answer: string;
+  watchOut: string | null;
+};
+
+export type ScenarioPage = {
+  title: string;
+  scenarios: Scenario[];
+};
+
+type ScenarioFile = {
+  eyebrow: string;
+  subtitle: string;
+  finePrint: string;
+  cta: string;
+  pages: Record<string, ScenarioPage>;
+};
+
+const data = batch1 as ScenarioFile;
+
+export const scenarioEyebrow = data.eyebrow;
+export const scenarioSubtitle = data.subtitle;
+export const scenarioFinePrint = data.finePrint;
+export const scenarioCta = data.cta;
+
+export function scenariosFor(slug: string): ScenarioPage | null {
+  return data.pages[slug] ?? null;
+}

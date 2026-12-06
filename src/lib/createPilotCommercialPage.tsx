@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Header from "@/components/Header";
 import PilotProductPage from "@/components/pilot/product/PilotProductPage";
 import ProductHeroStatic from "@/components/pilot/product/ProductHeroStatic";
+import ProductScenarios from "@/components/pilot/product/ProductScenarios";
 import { getPilotCommercialConfig } from "@/data/pilot-commercial-registry";
 import {
   resolveFullbleedHeroAsset,
@@ -104,7 +105,12 @@ export function createPilotCommercialPageExports(slug: string) {
       <>
         <Header />
         <ProductHeroStatic config={config} />
-        <PilotProductPage config={config} skipHero skipHeader />
+        <PilotProductPage
+          config={config}
+          skipHero
+          skipHeader
+          afterHero={<ProductScenarios slug={slug} />}
+        />
       </>
     );
   }

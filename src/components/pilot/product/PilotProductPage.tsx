@@ -13,6 +13,7 @@ import PremiumProductFAQ from "@/components/pilot/auto/PremiumProductFAQ";
 import RevealOnScroll from "@/components/RevealOnScroll";
 import { presentHeroCopy } from "@/lib/wow/hero-lead";
 import type { PilotProductPageConfig } from "@/types/pilot-product";
+import type { ReactNode } from "react";
 
 const WOW_SLUGS = new Set([
   "commercial-auto-insurance",
@@ -26,12 +27,15 @@ type PilotProductPageProps = {
   skipHero?: boolean;
   /** Header is rendered by the server route, ahead of the static hero. */
   skipHeader?: boolean;
+  /** Server-rendered block placed directly after the hero and before What's covered. */
+  afterHero?: ReactNode;
 };
 
 export default function PilotProductPage({
   config: source,
   skipHero = false,
   skipHeader = false,
+  afterHero = null,
 }: PilotProductPageProps) {
   const copy = presentHeroCopy(source);
   const config = { ...source, ...copy };
@@ -48,6 +52,7 @@ export default function PilotProductPage({
       {skipHeader ? null : <Header />}
       <main className={wow ? "wow-scope" : undefined}>
         {skipHero ? null : <ProductHero config={config} />}
+        {afterHero}
 
         {config.introBelowHero ? (
           <section className="border-b border-border bg-white py-8 sm:py-10">

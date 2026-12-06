@@ -3991,3 +3991,233 @@
     display: none;
   }
 }
+
+.pilot-scenarios {
+  background: #202728;
+  color: #fff;
+  scroll-margin-top: 6.5rem;
+}
+
+.pilot-scenarios-inner {
+  margin: 0 auto;
+  max-width: 72rem;
+  padding: 3.25rem 1rem;
+}
+
+.pilot-scenarios-eyebrow {
+  color: var(--pilot-gold);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+}
+
+.pilot-scenarios-title {
+  margin-top: 0.75rem;
+  max-width: 40rem;
+  color: #fff;
+  font-size: 1.7rem;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+
+.pilot-scenarios-subtitle {
+  margin-top: 0.75rem;
+  max-width: 38rem;
+  color: #c5ccc8;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.pilot-scenarios-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 1.75rem;
+}
+
+.pilot-scenarios-tab {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 44px;
+  padding: 0.8rem 0.95rem;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: transparent;
+  color: #fff;
+  font-size: 0.98rem;
+  line-height: 1.35;
+  text-align: left;
+  cursor: pointer;
+}
+
+.pilot-scenarios-tab-icon {
+  flex: none;
+  color: var(--pilot-gold);
+}
+
+.pilot-scenarios-tab:hover {
+  border-color: var(--pilot-gold);
+}
+
+.pilot-scenarios-tab[aria-selected="true"] {
+  background: #2c3839;
+  border-color: var(--pilot-gold);
+}
+
+.pilot-scenarios-tab:focus-visible {
+  outline: 2px solid var(--pilot-gold);
+  outline-offset: 3px;
+}
+
+.pilot-scenarios-card {
+  background: #fafaf8;
+  color: #202728;
+  border-radius: 16px;
+  padding: 1.25rem 1.15rem 1.15rem;
+}
+
+.pilot-scenarios-kicker {
+  color: #6e5206;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.pilot-scenarios-situation {
+  margin-top: 0.4rem;
+  font-size: 1.25rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.pilot-scenarios-copy {
+  margin-top: 0.7rem;
+  color: #3a4446;
+  font-size: 0.98rem;
+  line-height: 1.55;
+}
+
+.pilot-scenarios-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.7rem;
+  padding: 0;
+  list-style: none;
+}
+
+.pilot-scenarios-chips li {
+  border: 1px solid color-mix(in srgb, var(--pilot-gold) 55%, #fff);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--pilot-gold) 16%, #fff);
+  color: #6e5206;
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.3;
+  padding: 0.28rem 0.7rem;
+}
+
+.pilot-scenarios-watch {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  margin-top: 1rem;
+  padding: 0.75rem 0.85rem;
+  border-left: 3px solid var(--pilot-gold);
+  background: color-mix(in srgb, var(--pilot-gold) 10%, #fff);
+}
+
+.pilot-scenarios-watch p {
+  color: #202728;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.pilot-scenarios-watch-icon {
+  flex: none;
+  margin-top: 0.15rem;
+  color: #6e5206;
+}
+
+.pilot-scenarios-watch-label {
+  font-weight: 700;
+}
+
+.pilot-scenarios-card .pilot-gold-cta {
+  margin-top: 1.15rem;
+}
+
+.pilot-scenarios-fine {
+  margin-top: 0.85rem;
+  color: #5c6768;
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
+@media (min-width: 768px) {
+  .pilot-scenarios-inner {
+    padding: 4.25rem 1.5rem;
+  }
+
+  .pilot-scenarios-title {
+    font-size: 2.15rem;
+  }
+
+  .pilot-scenarios-layout {
+    display: grid;
+    grid-template-columns: minmax(16rem, 0.86fr) minmax(0, 1.25fr);
+    column-gap: 1.5rem;
+    row-gap: 0.65rem;
+    align-items: start;
+  }
+
+  .pilot-scenarios-tab {
+    grid-column: 1;
+  }
+
+  .pilot-scenarios-panel:not([hidden]) {
+    grid-column: 2;
+    grid-row: 1 / span 8;
+    animation: pilot-scenario-in 200ms ease;
+  }
+
+  .pilot-scenarios-card {
+    padding: 1.6rem 1.5rem 1.35rem;
+  }
+}
+
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .pilot-scenarios-tab {
+    transition: border-color 160ms ease, background-color 160ms ease, transform 160ms ease;
+  }
+
+  .pilot-scenarios-tab:hover {
+    transform: translateX(3px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pilot-scenarios-panel:not([hidden]) {
+    animation: none;
+  }
+
+  .pilot-scenarios-tab,
+  .pilot-scenarios-tab:hover {
+    transition: none;
+    transform: none;
+  }
+}
+
+@keyframes pilot-scenario-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
