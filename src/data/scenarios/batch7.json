@@ -1,0 +1,396 @@
+{
+  "non-profit-insurance": {
+    "title": "Real non-profit situations, and what may respond",
+    "scenarios": [
+      {
+        "icon": "heart-handshake",
+        "situation": "A participant is hurt at your program",
+        "whatHappens": "Someone is injured at a community program you run.",
+        "coverage": [
+          "General liability"
+        ],
+        "answer": "General liability may help respond to certain injury claims arising from your operations, events and program locations, subject to policy terms.",
+        "watchOut": null,
+        "source": "Callout; General Liability card"
+      },
+      {
+        "icon": "users",
+        "situation": "Your board is accused of mismanagement",
+        "whatHappens": "A member alleges the board made a negligent governance decision.",
+        "coverage": [
+          "Directors & officers"
+        ],
+        "answer": "D&O may help respond to certain claims alleging wrongful acts in governance or management decisions, subject to policy terms.",
+        "watchOut": null,
+        "source": "Directors & Officers card"
+      },
+      {
+        "icon": "hand-stop",
+        "situation": "A volunteer is injured while serving",
+        "whatHappens": "A volunteer is hurt setting up for an event.",
+        "coverage": [
+          "Volunteer accident (where purchased)"
+        ],
+        "answer": "Where purchased, volunteer accident coverage may provide limited medical or accident benefits for volunteers injured while serving.",
+        "watchOut": "Volunteers and employees have different injury and liability profiles.",
+        "source": "Volunteer Accident card; Volunteers vs. employees"
+      },
+      {
+        "icon": "confetti",
+        "situation": "Your gala is at a rented venue",
+        "whatHappens": "The venue requires a certificate naming them before your fundraiser.",
+        "coverage": [
+          "General liability (event)"
+        ],
+        "answer": "Fundraising events and temporary locations can extend liability beyond your primary address. Venue certificate requirements are contractual.",
+        "watchOut": "Programs serving children or vulnerable people may need abuse coverage reviewed separately.",
+        "source": "Fundraising events; Abuse and misconduct coverage"
+      }
+    ]
+  },
+  "religious-organizations-insurance": {
+    "title": "Real faith community situations, and what may respond",
+    "scenarios": [
+      {
+        "icon": "flame",
+        "situation": "A fire damages the sanctuary",
+        "whatHappens": "A fire damages the building, organ and stained glass.",
+        "coverage": [
+          "Worship property & contents"
+        ],
+        "answer": "Property may help cover sanctuaries, halls, kitchens and contents including AV equipment, subject to valuation and limits.",
+        "watchOut": "Stained glass, organs and heritage finishes may need agreed values beyond generic contents limits.",
+        "source": "Callout; Worship Property & Contents card"
+      },
+      {
+        "icon": "stairs",
+        "situation": "A visitor falls on the steps",
+        "whatHappens": "A visitor slips on icy steps after a service.",
+        "coverage": [
+          "Congregation & visitor liability"
+        ],
+        "answer": "Liability may help respond to certain visitor injury claims on premises, parking areas and congregational activities.",
+        "watchOut": null,
+        "source": "Congregation & Visitor Liability card"
+      },
+      {
+        "icon": "message-circle",
+        "situation": "A counselling session leads to a claim",
+        "whatHappens": "Someone alleges harm from pastoral counselling.",
+        "coverage": [
+          "Pastoral counselling (where included)"
+        ],
+        "answer": "Where included, coverage may help address certain claims arising from pastoral or spiritual counselling.",
+        "watchOut": null,
+        "source": "Pastoral Counselling card"
+      },
+      {
+        "icon": "building-community",
+        "situation": "You rent your hall for a wedding",
+        "whatHappens": "An outside group rents your fellowship hall.",
+        "coverage": [
+          "Liability (hall rental)"
+        ],
+        "answer": "Hall rentals may require additional-insured certificates and minimum limits from outside users.",
+        "watchOut": "Youth programs may need abuse coverage reviewed separately. It's not automatic on general liability.",
+        "source": "Hall rental and third-party user certificates; Abuse & Molestation card"
+      }
+    ]
+  },
+  "daycare-private-school-insurance": {
+    "title": "Real childcare and school situations, and what may respond",
+    "scenarios": [
+      {
+        "icon": "slide",
+        "situation": "A child is hurt on the playground",
+        "whatHappens": "A child is injured on playground equipment.",
+        "coverage": [
+          "General liability"
+        ],
+        "answer": "General liability helps protect the operation against certain injury claims arising from the premises or operations, subject to policy terms.",
+        "watchOut": null,
+        "source": "Callout; General Liability card"
+      },
+      {
+        "icon": "bus",
+        "situation": "You take children on a field trip",
+        "whatHappens": "A field trip involves transporting children in a van.",
+        "coverage": [
+          "Disclosures to your broker"
+        ],
+        "answer": "Ontario's licensing guidance directs operators to make sure their broker knows about transportation of children and field trips.",
+        "watchOut": "Vehicles used for the operation need the right auto coverage too.",
+        "source": "Broker disclosures Ontario licensing guidance expects"
+      },
+      {
+        "icon": "shield-check",
+        "situation": "An allegation of misconduct is made",
+        "whatHappens": "A parent alleges misconduct by a staff member.",
+        "coverage": [
+          "Abuse & molestation liability"
+        ],
+        "answer": "Abuse and molestation liability is a distinct coverage. Insurers often require documented screening and supervision practices to offer it.",
+        "watchOut": "It shouldn't be assumed to be included in general liability.",
+        "source": "Abuse & Molestation Liability card; FAQ"
+      },
+      {
+        "icon": "users",
+        "situation": "A parent sues the school's board",
+        "whatHappens": "A family alleges the board mishandled a decision.",
+        "coverage": [
+          "Directors & officers"
+        ],
+        "answer": "For board-governed operations, D&O may help protect directors, officers and the organization against certain governance claims.",
+        "watchOut": null,
+        "source": "Directors & Officers card"
+      }
+    ]
+  },
+  "cannabis-producer-insurance": {
+    "title": "Real cannabis production situations, and what may respond",
+    "scenarios": [
+      {
+        "icon": "wind",
+        "situation": "HVAC failure damages your crop",
+        "whatHappens": "A climate control system fails and plants are lost.",
+        "coverage": [
+          "Equipment breakdown (where purchased)"
+        ],
+        "answer": "Where purchased, equipment breakdown may help address certain sudden failures of HVAC, lighting, irrigation or environmental controls.",
+        "watchOut": "It's typically not automatic, and consequential crop loss depends on how plants are defined in the wording.",
+        "source": "Equipment Breakdown card; Equipment breakdown and consequential crop loss"
+      },
+      {
+        "icon": "plant",
+        "situation": "A fire destroys a grow room",
+        "whatHappens": "A fire damages grow rooms, lighting and harvested stock.",
+        "coverage": [
+          "Property & production infrastructure",
+          "Living plants, crop & stock"
+        ],
+        "answer": "Property may help with buildings, grow rooms and equipment. Living plants and harvested stock often need specialty wording and limits.",
+        "watchOut": "Plants, harvested cannabis and finished goods are often treated differently from ordinary stock.",
+        "source": "Property and Living Plants cards"
+      },
+      {
+        "icon": "alert-octagon",
+        "situation": "You have to withdraw a product lot",
+        "whatHappens": "A quality issue forces a product withdrawal.",
+        "coverage": [
+          "Product recall expense (where purchased)"
+        ],
+        "answer": "Where purchased, recall coverage may help with certain costs of a covered withdrawal, distinct from Health Canada obligations and from product liability.",
+        "watchOut": null,
+        "source": "Product Recall Expense card"
+      },
+      {
+        "icon": "pill",
+        "situation": "A consumer alleges harm from your product",
+        "whatHappens": "A consumer claims your product caused them harm.",
+        "coverage": [
+          "Product liability"
+        ],
+        "answer": "Product liability may help respond to certain claims alleging harm from cannabis you cultivate, process or distribute, subject to cannabis restrictions.",
+        "watchOut": null,
+        "source": "Product Liability card"
+      }
+    ]
+  },
+  "farm-insurance": {
+    "title": "Real farm situations, and what may respond",
+    "scenarios": [
+      {
+        "icon": "flame",
+        "situation": "A barn fire",
+        "whatHappens": "Fire destroys a barn and machine shed.",
+        "coverage": [
+          "Farm property & buildings"
+        ],
+        "answer": "Farm property may help address loss to barns, outbuildings, silos and other farm structures, subject to perils, valuation and limits.",
+        "watchOut": "Underinsurance after expansions reduces partial-loss payments on many forms.",
+        "source": "Callout; Farm Property & Buildings card"
+      },
+      {
+        "icon": "tractor",
+        "situation": "A combine is damaged",
+        "whatHappens": "Your combine is damaged by fire during harvest.",
+        "coverage": [
+          "Farm machinery & equipment"
+        ],
+        "answer": "Scheduled tractors, combines and implements may be insured against covered perils, subject to location limits and deductibles.",
+        "watchOut": null,
+        "source": "Farm Machinery & Equipment card"
+      },
+      {
+        "icon": "apple",
+        "situation": "A visitor is hurt at your farm stand",
+        "whatHappens": "A customer is injured at your roadside stand.",
+        "coverage": [
+          "Farm liability (endorsement)"
+        ],
+        "answer": "Farm liability may address certain injury claims from farming operations. Direct sales and agritourism may need endorsements.",
+        "watchOut": "Farm stands, pick-your-own and corn mazes bring the public onto the farm, and base farm liability may restrict that.",
+        "source": "Farm Liability card; Direct sales, farm stands, and agritourism"
+      },
+      {
+        "icon": "seeding",
+        "situation": "Stored crops are damaged",
+        "whatHappens": "Fire damages harvested crops in storage.",
+        "coverage": [
+          "Crop inputs and stored crops"
+        ],
+        "answer": "Many farm packages can protect crop inputs and harvested crops in storage, as part of your farm insurance program.",
+        "watchOut": "These options don't cover standing-crop yield loss.",
+        "source": "Crop inputs and stored crops section"
+      }
+    ]
+  },
+  "farm-equipment-insurance": {
+    "title": "Real farm equipment situations, and what may respond",
+    "scenarios": [
+      {
+        "icon": "tractor",
+        "situation": "A new tractor isn't on your schedule",
+        "whatHappens": "You bought a tractor this spring and it's damaged before you told your broker.",
+        "coverage": [
+          "Scheduled machinery & implements"
+        ],
+        "answer": "Equipment is typically scheduled with its own limits. New tractors, headers and implements should be added promptly.",
+        "watchOut": "Don't assume every piece is covered. Check the schedule.",
+        "source": "Lists and values matter; FAQ"
+      },
+      {
+        "icon": "arrows-exchange",
+        "situation": "Equipment is damaged doing custom work",
+        "whatHappens": "Your sprayer is damaged while you're doing custom work for a neighbour.",
+        "coverage": [
+          "Transit & off-farm use"
+        ],
+        "answer": "Custom farming and equipment moved between locations may need transit or off-farm extensions. Disclose how machinery is used.",
+        "watchOut": null,
+        "source": "Transit & Off-Farm Use card"
+      },
+      {
+        "icon": "truck",
+        "situation": "Your grain truck is in a road accident",
+        "whatHappens": "Your licensed grain truck is in a collision on the highway.",
+        "coverage": [
+          "Ontario auto insurance"
+        ],
+        "answer": "Licensed vehicles on public roads need Ontario automobile insurance. Field equipment is a farm property scheduling question.",
+        "watchOut": null,
+        "source": "Licensed Road Vehicles vs Field Equipment card"
+      },
+      {
+        "icon": "engine",
+        "situation": "A high-value attachment breaks down",
+        "whatHappens": "An expensive header suffers a mechanical failure.",
+        "coverage": [
+          "Breakdown & high-value attachments"
+        ],
+        "answer": "Equipment breakdown and high-value attachments may be treated differently from basic scheduled property, depending on the market and endorsements.",
+        "watchOut": null,
+        "source": "Breakdown & High-Value Attachments card"
+      }
+    ]
+  },
+  "greenhouse-agribusiness-insurance": {
+    "title": "Real greenhouse situations, and what may respond",
+    "scenarios": [
+      {
+        "icon": "wind",
+        "situation": "A storm damages your glass houses",
+        "whatHappens": "High winds damage greenhouse structures.",
+        "coverage": [
+          "Greenhouse & nursery structures"
+        ],
+        "answer": "Greenhouse structures and nursery buildings can be a large part of your values. Coverage depends on the property insured and selected coverages.",
+        "watchOut": "Building types and total values should be reviewed so limits reflect the operation.",
+        "source": "Greenhouse & Nursery Structures card; Construction and total property values"
+      },
+      {
+        "icon": "flame",
+        "situation": "The heating system fails in winter",
+        "whatHappens": "Your boiler fails during a cold snap.",
+        "coverage": [
+          "Equipment breakdown (where purchased)"
+        ],
+        "answer": "Equipment breakdown may be available for heating, electrical, ventilation and irrigation systems, subject to policy terms.",
+        "watchOut": "Operations that depend on utilities and critical equipment need careful review of how downtime is treated.",
+        "source": "Equipment Breakdown card; Dependence on utilities"
+      },
+      {
+        "icon": "plant-2",
+        "situation": "Your growing stock is lost",
+        "whatHappens": "A covered loss destroys plants and nursery stock.",
+        "coverage": [
+          "Business property & growing stock"
+        ],
+        "answer": "How plants and nursery stock are insured varies by policy and insurer. It should be reviewed, not assumed.",
+        "watchOut": null,
+        "source": "Business Property & Growing Stock card"
+      },
+      {
+        "icon": "clock",
+        "situation": "A loss interrupts a growing season",
+        "whatHappens": "A covered loss shuts down operations during peak season.",
+        "coverage": [
+          "Business interruption"
+        ],
+        "answer": "Business interruption may respond to covered loss of income following an insured loss, subject to policy terms.",
+        "watchOut": "The impact can vary by season. BI limits warrant a focused review.",
+        "source": "Business Interruption card"
+      }
+    ]
+  },
+  "livestock-insurance": {
+    "title": "Real livestock situations, and what may respond",
+    "scenarios": [
+      {
+        "icon": "bolt",
+        "situation": "Lightning kills cattle in the pasture",
+        "whatHappens": "A lightning strike kills several animals.",
+        "coverage": [
+          "Named-peril livestock scheduling"
+        ],
+        "answer": "Many farm packages can schedule livestock against specified perils such as fire, lightning or windstorm, subject to valuation and limits.",
+        "watchOut": "Update your schedule after purchases or sales.",
+        "source": "Named-Peril Livestock Scheduling card; callout"
+      },
+      {
+        "icon": "virus",
+        "situation": "Disease hits your herd",
+        "whatHappens": "An illness spreads through your animals.",
+        "coverage": [
+          "Usually excluded"
+        ],
+        "answer": "Disease and epidemic exclusions are common. Don't assume private livestock coverage responds to disease loss.",
+        "watchOut": "Government disease programs are separate from private insurance.",
+        "source": "Disease and epidemic exclusions; Government disease programs"
+      },
+      {
+        "icon": "road",
+        "situation": "Animals escape onto the road",
+        "whatHappens": "Cattle get out and a driver hits one.",
+        "coverage": [
+          "Farm liability"
+        ],
+        "answer": "Animals escaping onto roads can create liability questions under farm liability forms, subject to definitions and exclusions.",
+        "watchOut": null,
+        "source": "Liability & Escape Exposures card"
+      },
+      {
+        "icon": "building-warehouse",
+        "situation": "A barn fire threatens your animals",
+        "whatHappens": "Fire damages a barn housing livestock.",
+        "coverage": [
+          "Barns & related property",
+          "Livestock schedule"
+        ],
+        "answer": "Livestock housing and milking parlours are usually property coverages, separate from the animal schedule itself.",
+        "watchOut": null,
+        "source": "Barns, Confinement & Related Property card"
+      }
+    ]
+  }
+}

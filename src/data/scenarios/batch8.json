@@ -1,0 +1,594 @@
+{
+  "auto-insurance": {
+    "title": "Real driving situations, and what may respond",
+    "scenarios": [
+      {
+        "icon": "car-crash",
+        "situation": "You cause an accident",
+        "whatHappens": "You rear-end another car and the driver is injured.",
+        "coverage": [
+          "Third-party liability"
+        ],
+        "answer": "Third-party liability responds when you're legally responsible for injuring someone or damaging their property in an accident.",
+        "watchOut": "Your broker can help you choose a limit that fits how you drive.",
+        "source": "Liability Coverage card"
+      },
+      {
+        "icon": "car",
+        "situation": "Your car is stolen",
+        "whatHappens": "Your vehicle is stolen from your driveway overnight.",
+        "coverage": [
+          "Comprehensive (optional)"
+        ],
+        "answer": "Optional comprehensive coverage is intended to address theft, vandalism, weather damage and other non-collision events, subject to deductibles.",
+        "watchOut": "Comprehensive is optional. Without it, theft of your own car isn't covered.",
+        "source": "Comprehensive Coverage card"
+      },
+      {
+        "icon": "user-question",
+        "situation": "You're hit by an uninsured driver",
+        "whatHappens": "A driver with no insurance hits your car.",
+        "coverage": [
+          "Uninsured automobile"
+        ],
+        "answer": "Uninsured automobile coverage protects you when you're involved with an uninsured or unidentified driver.",
+        "watchOut": null,
+        "source": "Uninsured Automobile card"
+      },
+      {
+        "icon": "first-aid-kit",
+        "situation": "You're injured in a crash",
+        "whatHappens": "You're hurt in an accident and need treatment and rehab.",
+        "coverage": [
+          "Accident benefits"
+        ],
+        "answer": "Accident benefits provide medical and related support after an injury. Some benefits are mandatory and others are optional to add.",
+        "watchOut": "Review which optional benefits you have before you need them.",
+        "source": "Accident Benefits card"
+      }
+    ]
+  },
+  "condo-insurance": {
+    "title": "Real condo situations, and what may respond",
+    "scenarios": [
+      {
+        "icon": "droplet",
+        "situation": "Water from upstairs damages your unit",
+        "whatHappens": "A leak from the unit above ruins your floors and belongings.",
+        "coverage": [
+          "Contents",
+          "Unit improvements"
+        ],
+        "answer": "Contents coverage helps protect your belongings. Improvements coverage helps protect upgrades you paid for beyond the corporation's standard unit.",
+        "watchOut": null,
+        "source": "Contents and Unit Improvements cards"
+      },
+      {
+        "icon": "coin",
+        "situation": "The corporation sends a special assessment",
+        "whatHappens": "After a major building loss, owners are assessed for a share of costs.",
+        "coverage": [
+          "Loss assessment"
+        ],
+        "answer": "Loss assessment may help with your share of a special assessment after a covered building loss exceeds the master policy.",
+        "watchOut": null,
+        "source": "Loss Assessment card"
+      },
+      {
+        "icon": "home-x",
+        "situation": "A fire makes your unit unlivable",
+        "whatHappens": "You have to move out during repairs.",
+        "coverage": [
+          "Additional living expenses"
+        ],
+        "answer": "Additional living expenses may help with temporary housing if a covered loss makes your unit uninhabitable.",
+        "watchOut": null,
+        "source": "Additional Living Expenses card"
+      },
+      {
+        "icon": "alert-triangle",
+        "situation": "Your leak damages the unit below",
+        "whatHappens": "Your dishwasher leaks and damages your neighbour's unit.",
+        "coverage": [
+          "Personal liability",
+          "Deductible exposure"
+        ],
+        "answer": "Personal liability may help if you're responsible for damage to another unit. Some policies also respond if the corporation charges you the master-policy deductible.",
+        "watchOut": "The corporation's policy covers the building, not your belongings or your liability.",
+        "source": "Personal Liability and Deductible Exposure cards; FAQ"
+      }
+    ]
+  },
+  "tenant-insurance": {
+    "title": "Real renter situations, and what may respond",
+    "scenarios": [
+      {
+        "icon": "lock-open",
+        "situation": "Your apartment is broken into",
+        "whatHappens": "Your laptop, TV and bike are stolen.",
+        "coverage": [
+          "Contents / personal property"
+        ],
+        "answer": "Contents coverage is intended to respond when your belongings are stolen or damaged by a covered peril, subject to limits and deductibles.",
+        "watchOut": "Your landlord's insurance doesn't cover your belongings.",
+        "source": "Contents card; FAQ"
+      },
+      {
+        "icon": "droplet",
+        "situation": "You flood the unit below",
+        "whatHappens": "Your bathtub overflows and damages the apartment downstairs.",
+        "coverage": [
+          "Personal liability"
+        ],
+        "answer": "Personal liability may help if you accidentally damage the rental or another unit.",
+        "watchOut": null,
+        "source": "Personal Liability card"
+      },
+      {
+        "icon": "home-x",
+        "situation": "A fire forces you out",
+        "whatHappens": "A building fire means you can't live in your unit for weeks.",
+        "coverage": [
+          "Additional living expenses"
+        ],
+        "answer": "Additional living expenses may help with temporary housing if a covered loss forces you out while the unit is repaired.",
+        "watchOut": null,
+        "source": "Additional Living Expenses card"
+      },
+      {
+        "icon": "diamond",
+        "situation": "An expensive item is stolen",
+        "whatHappens": "Your engagement ring or high-end camera is taken.",
+        "coverage": [
+          "Scheduled items"
+        ],
+        "answer": "Jewellery, collectibles and high-end electronics may need scheduled items or higher sub-limits.",
+        "watchOut": "Tell your broker about anything costly to replace before it's gone.",
+        "source": "Valuable items"
+      }
+    ]
+  },
+  "landlord-insurance": {
+    "title": "Real rental property situations, and what may respond",
+    "scenarios": [
+      {
+        "icon": "flame",
+        "situation": "A fire makes your rental unlivable",
+        "whatHappens": "Your tenant has to move out and you lose rent during repairs.",
+        "coverage": [
+          "Rental dwelling",
+          "Rental income"
+        ],
+        "answer": "Rental dwelling coverage may respond to covered damage to the building. Rental income may help replace lost rent while the unit is uninhabitable.",
+        "watchOut": null,
+        "source": "Rental Dwelling and Rental Income cards"
+      },
+      {
+        "icon": "stairs",
+        "situation": "A tenant's guest falls on your stairs",
+        "whatHappens": "A visitor is injured on a loose railing.",
+        "coverage": [
+          "Premises liability"
+        ],
+        "answer": "Premises liability may help with injury claims tied to your role as the property owner.",
+        "watchOut": "Insurers expect reasonable upkeep: smoke detectors, safe stairs and timely repairs.",
+        "source": "Premises Liability card; Maintenance and inspections"
+      },
+      {
+        "icon": "building",
+        "situation": "The unit sits empty between tenants",
+        "whatHappens": "Your rental is vacant for a couple of months.",
+        "coverage": [
+          "Vacancy conditions"
+        ],
+        "answer": "Extended vacancies can affect coverage or require you to notify your insurer.",
+        "watchOut": "Tell your broker before a unit sits empty.",
+        "source": "Vacancy and seasonal gaps"
+      },
+      {
+        "icon": "brand-airbnb",
+        "situation": "You start renting on Airbnb",
+        "whatHappens": "You switch your rental to short-term stays.",
+        "coverage": [
+          "Disclose to your broker"
+        ],
+        "answer": "Standard landlord policies may exclude or limit short-term rental activity. Disclose how the property is marketed.",
+        "watchOut": null,
+        "source": "Short-term rentals"
+      }
+    ]
+  },
+  "cottage-insurance": {
+    "title": "Real cottage situations, and what may respond",
+    "scenarios": [
+      {
+        "icon": "snowflake",
+        "situation": "Pipes freeze over the winter",
+        "whatHappens": "You come back in spring to burst pipes and water damage.",
+        "coverage": [
+          "Seasonal dwelling (winterization conditions)"
+        ],
+        "answer": "Seasonal dwelling coverage responds subject to occupancy conditions. If you close the cottage, follow your policy's winterization requirements.",
+        "watchOut": "Document what you do each fall: heat, plumbing and property checks.",
+        "source": "Seasonal / Secondary Dwelling card; Winterization"
+      },
+      {
+        "icon": "lock-open",
+        "situation": "The cottage is broken into while you're away",
+        "whatHappens": "Thieves break in during the off-season.",
+        "coverage": [
+          "Contents",
+          "Occupancy conditions"
+        ],
+        "answer": "Contents coverage helps protect furniture and equipment kept at the cottage. How often it's occupied and checked can affect conditions.",
+        "watchOut": null,
+        "source": "Contents card; Seasonal occupancy"
+      },
+      {
+        "icon": "home",
+        "situation": "A storm damages the bunkie",
+        "whatHappens": "A fallen tree crushes the bunkie roof.",
+        "coverage": [
+          "Detached structures"
+        ],
+        "answer": "Detached structures coverage may protect sheds, bunkies and garages when included or scheduled.",
+        "watchOut": null,
+        "source": "Detached Structures card"
+      },
+      {
+        "icon": "ripple",
+        "situation": "Lake water floods the cottage",
+        "whatHappens": "High water and ice push into the cottage.",
+        "coverage": [
+          "Overland water (discuss options)"
+        ],
+        "answer": "Properties on lakes or rivers face different wind, ice and flood exposure. Sewer backup and overland water options should be discussed based on location.",
+        "watchOut": null,
+        "source": "Water proximity"
+      }
+    ]
+  },
+  "boat-insurance": {
+    "title": "Real boating situations, and what may respond",
+    "scenarios": [
+      {
+        "icon": "ship",
+        "situation": "Your boat hits a submerged object",
+        "whatHappens": "The hull and motor are damaged on the lake.",
+        "coverage": [
+          "Physical damage to the watercraft"
+        ],
+        "answer": "Physical damage coverage is intended to respond to covered damage to the hull, motor and attached equipment, on an agreed-value or actual cash value basis.",
+        "watchOut": null,
+        "source": "Physical Damage card"
+      },
+      {
+        "icon": "alert-triangle",
+        "situation": "Your wake damages another boat",
+        "whatHappens": "Your boat causes damage to someone else's craft at the dock.",
+        "coverage": [
+          "Marine liability"
+        ],
+        "answer": "Watercraft liability may help if your boat causes injury or property damage to others on or near the water.",
+        "watchOut": null,
+        "source": "Marine / Watercraft Liability card"
+      },
+      {
+        "icon": "lock-open",
+        "situation": "Electronics are stolen in winter storage",
+        "whatHappens": "Your fish finder and electronics disappear during lay-up.",
+        "coverage": [
+          "Equipment & accessories"
+        ],
+        "answer": "Electronics, trolling motors and trailers may need explicit limits beyond the hull amount.",
+        "watchOut": "Confirm how your policy treats the boat in storage, on a trailer or at a cottage.",
+        "source": "Equipment & Accessories card; Seasonality and lay-up"
+      },
+      {
+        "icon": "anchor",
+        "situation": "You break down far from shore",
+        "whatHappens": "Your motor fails miles from the launch.",
+        "coverage": [
+          "Emergency assistance / towing (optional)"
+        ],
+        "answer": "On-water breakdown and towing assistance may be available as an option, depending on the insurer.",
+        "watchOut": null,
+        "source": "Emergency Assistance card"
+      }
+    ]
+  },
+  "motorcycle-insurance": {
+    "title": "Real riding situations, and what may respond",
+    "scenarios": [
+      {
+        "icon": "motorbike",
+        "situation": "You cause a collision",
+        "whatHappens": "You're at fault in a crash that injures another driver.",
+        "coverage": [
+          "Third-party liability"
+        ],
+        "answer": "Third-party liability responds when you're legally liable for injury or damage to others, subject to your limits.",
+        "watchOut": "Many riders choose limits well above the minimum.",
+        "source": "Third-Party Liability card"
+      },
+      {
+        "icon": "lock-open",
+        "situation": "Your bike is stolen",
+        "whatHappens": "Your motorcycle is taken from your garage.",
+        "coverage": [
+          "Comprehensive (optional)"
+        ],
+        "answer": "Optional comprehensive coverage is intended for theft, vandalism, weather and other non-collision losses.",
+        "watchOut": null,
+        "source": "Comprehensive card"
+      },
+      {
+        "icon": "alert-triangle",
+        "situation": "You drop the bike",
+        "whatHappens": "You tip over on gravel and damage the bike.",
+        "coverage": [
+          "Collision / upset (optional)"
+        ],
+        "answer": "Optional collision or upset coverage may help repair or replace your motorcycle after a crash or tip-over.",
+        "watchOut": null,
+        "source": "Collision / Upset card"
+      },
+      {
+        "icon": "helmet",
+        "situation": "Your gear is damaged in a crash",
+        "whatHappens": "Your helmet, jacket and aftermarket parts are destroyed.",
+        "coverage": [
+          "Equipment & accessories"
+        ],
+        "answer": "Gear and aftermarket parts may exceed default accessory limits. Itemize valuable additions.",
+        "watchOut": null,
+        "source": "Equipment & Accessories card; Riding gear and accessories"
+      }
+    ]
+  },
+  "mobile-home-insurance": {
+    "title": "Real mobile home situations, and what may respond",
+    "scenarios": [
+      {
+        "icon": "wind",
+        "situation": "Wind damages your home",
+        "whatHappens": "A storm damages the roof and skirting.",
+        "coverage": [
+          "Manufactured / mobile dwelling"
+        ],
+        "answer": "Dwelling coverage helps protect the home against covered perils such as fire, wind and vandalism, subject to its age, condition and installation.",
+        "watchOut": "Proper anchoring and tie-downs can matter for wind claims.",
+        "source": "Dwelling card; Tie-downs and wind exposure"
+      },
+      {
+        "icon": "home",
+        "situation": "A fallen tree damages your deck and shed",
+        "whatHappens": "A tree falls on your deck and shed.",
+        "coverage": [
+          "Detached structures"
+        ],
+        "answer": "Coverage may extend to decks, sheds, carports and skirting when scheduled or included.",
+        "watchOut": null,
+        "source": "Detached Structures card"
+      },
+      {
+        "icon": "alert-triangle",
+        "situation": "A visitor is hurt on your lot",
+        "whatHappens": "A guest trips on your steps and is injured.",
+        "coverage": [
+          "Personal liability"
+        ],
+        "answer": "Personal liability may help if someone is injured on your property.",
+        "watchOut": "Whether you own the land or rent a pad affects your liability exposure.",
+        "source": "Personal Liability card; Land owned vs. leased lot"
+      },
+      {
+        "icon": "sun",
+        "situation": "You spend the winter down south",
+        "whatHappens": "Your home sits empty for months while you're away.",
+        "coverage": [
+          "Occupancy disclosure"
+        ],
+        "answer": "Vacancy periods and snowbird use can change eligibility and required endorsements. Disclose how the home is used.",
+        "watchOut": null,
+        "source": "Seasonal or full-time occupancy"
+      }
+    ]
+  },
+  "personal-umbrella-insurance": {
+    "title": "Real umbrella situations, and what may respond",
+    "scenarios": [
+      {
+        "icon": "car-crash",
+        "situation": "A serious accident exceeds your auto limit",
+        "whatHappens": "A crash causes injuries that go beyond your auto liability limit.",
+        "coverage": [
+          "Excess personal liability"
+        ],
+        "answer": "When a covered claim exceeds your underlying auto or home limit, the umbrella is intended to respond above it, subject to its terms.",
+        "watchOut": "Your underlying policies must stay in force at the required minimums.",
+        "source": "Excess Personal Liability card"
+      },
+      {
+        "icon": "pool",
+        "situation": "A guest is badly hurt at your pool",
+        "whatHappens": "A guest is seriously injured in your backyard.",
+        "coverage": [
+          "Excess personal liability"
+        ],
+        "answer": "An umbrella adds liability limits above what your home policy provides, for claims that exhaust it.",
+        "watchOut": null,
+        "source": "Excess Personal Liability card; FAQ"
+      },
+      {
+        "icon": "home-dollar",
+        "situation": "You also own a rental property",
+        "whatHappens": "You add a rental property to your portfolio.",
+        "coverage": [
+          "Eligibility review"
+        ],
+        "answer": "Rental properties, boats, motorcycles and youthful drivers can affect umbrella eligibility. List all properties and vehicles.",
+        "watchOut": null,
+        "source": "Rental properties and extra vehicles"
+      },
+      {
+        "icon": "briefcase",
+        "situation": "A claim comes from your side business",
+        "whatHappens": "A liability claim arises from your home business.",
+        "coverage": [
+          "Usually excluded"
+        ],
+        "answer": "Umbrellas don't eliminate every gap. Business activities and intentional acts may be excluded.",
+        "watchOut": null,
+        "source": "Exclusions still apply"
+      }
+    ]
+  },
+  "home-sharing-insurance": {
+    "title": "Real sharing situations, and what may respond",
+    "scenarios": [
+      {
+        "icon": "brand-airbnb",
+        "situation": "An Airbnb guest damages your home",
+        "whatHappens": "A guest causes damage during a paid stay.",
+        "coverage": [
+          "Endorsement or specialty coverage review"
+        ],
+        "answer": "Many personal home policies limit or exclude short-term rental activity. A broker can check whether an endorsement, landlord policy or specialty market is needed.",
+        "watchOut": "Platform protection doesn't automatically replace your own insurance.",
+        "source": "Personal Policy Limitations card; FAQ"
+      },
+      {
+        "icon": "car",
+        "situation": "You're in an accident while driving for Uber",
+        "whatHappens": "You crash between rides while the app is on.",
+        "coverage": [
+          "Personal and platform coverage gaps"
+        ],
+        "answer": "Driving for ride-share or delivery apps creates periods when personal auto and platform coverage interact differently.",
+        "watchOut": "Gaps often exist between bookings or trips. Disclose how you drive.",
+        "source": "Ride-Sharing / Delivery Exposure card; Platform coverage is not a full policy"
+      },
+      {
+        "icon": "alert-triangle",
+        "situation": "A guest is injured in your home",
+        "whatHappens": "A paying guest falls on your stairs.",
+        "coverage": [
+          "Liability & property gaps"
+        ],
+        "answer": "Guest injuries during sharing can fall between personal and platform policies. A broker can identify where coverage meets and where it doesn't.",
+        "watchOut": null,
+        "source": "Liability & Property Gaps card"
+      },
+      {
+        "icon": "building",
+        "situation": "Your condo bans short-term rentals",
+        "whatHappens": "Your condo's bylaws prohibit what you're doing.",
+        "coverage": [
+          "Rules beyond insurance"
+        ],
+        "answer": "Corporation bylaws, lease terms and municipal rules may restrict or prohibit sharing. Insurance is only one part of the picture.",
+        "watchOut": null,
+        "source": "Condo and landlord rules"
+      }
+    ]
+  },
+  "group-home-auto-insurance": {
+    "title": "Real group program situations, and what may respond",
+    "scenarios": [
+      {
+        "icon": "building",
+        "situation": "Your company wants to offer a program",
+        "whatHappens": "You're an employer exploring a group home and auto program for staff.",
+        "coverage": [
+          "Employer & association arrangements"
+        ],
+        "answer": "Employers, associations and member organizations may sponsor a path to discuss home and auto coverage. Eligibility is confirmed through the program process.",
+        "watchOut": null,
+        "source": "Employer & Association Arrangements card"
+      },
+      {
+        "icon": "user",
+        "situation": "You're a member who wants to join",
+        "whatHappens": "Your association offers a program and you want to sign up.",
+        "coverage": [
+          "Home & auto access"
+        ],
+        "answer": "Members may access home and auto insurance discussions through the group's program pathway.",
+        "watchOut": null,
+        "source": "Home & Auto Access card"
+      },
+      {
+        "icon": "coin",
+        "situation": "You expect a guaranteed discount",
+        "whatHappens": "You assume the group rate will be lower than your current policy.",
+        "coverage": [
+          "No guaranteed discounts"
+        ],
+        "answer": "Group programs may offer convenience and dedicated service, but pricing still reflects each member's own risk, location and claims history.",
+        "watchOut": null,
+        "source": "No guaranteed discounts; FAQ"
+      },
+      {
+        "icon": "route",
+        "situation": "You're not sure where to start",
+        "whatHappens": "You don't know whether you qualify or who to contact.",
+        "coverage": [
+          "Broker assistance"
+        ],
+        "answer": "Premium helps coordinate the inquiry, with specialist program details handled through Oracle RMS resources.",
+        "watchOut": null,
+        "source": "Broker Assistance & Inquiry Process card; Specialist access"
+      }
+    ]
+  },
+  "travel-insurance": {
+    "title": "Real travel situations, and what may respond",
+    "scenarios": [
+      {
+        "icon": "ambulance",
+        "situation": "You're hospitalized in Florida",
+        "whatHappens": "An emergency hospital stay in the U.S. runs up a big bill.",
+        "coverage": [
+          "Emergency medical"
+        ],
+        "answer": "Emergency medical coverage is intended to help with unexpected hospital and emergency costs while you're away from your home province, subject to limits and exclusions.",
+        "watchOut": "Pre-existing conditions and U.S. medical costs should be reviewed carefully before you rely on a plan.",
+        "source": "Emergency Medical card"
+      },
+      {
+        "icon": "plane-off",
+        "situation": "You have to cancel before you leave",
+        "whatHappens": "An illness forces you to cancel a prepaid trip.",
+        "coverage": [
+          "Trip cancellation"
+        ],
+        "answer": "Trip cancellation may reimburse prepaid, non-refundable costs if you cancel for a covered reason before departure.",
+        "watchOut": null,
+        "source": "Trip Cancellation card"
+      },
+      {
+        "icon": "luggage",
+        "situation": "Your luggage is lost",
+        "whatHappens": "The airline loses your bag on the way out.",
+        "coverage": [
+          "Baggage / personal effects"
+        ],
+        "answer": "Baggage coverage may help toward loss, theft or damage to luggage and personal belongings during travel.",
+        "watchOut": null,
+        "source": "Baggage card"
+      },
+      {
+        "icon": "map-pin",
+        "situation": "You need care in another province",
+        "whatHappens": "You need an ambulance on a trip to B.C.",
+        "coverage": [
+          "Emergency medical (domestic)"
+        ],
+        "answer": "Provincial health plans cover only limited services outside your home province. Travel medical coverage fills those gaps for domestic trips too.",
+        "watchOut": "Credit card coverage may overlap or leave gaps. A broker can check.",
+        "source": "FAQ; Existing health coverage"
+      }
+    ]
+  }
+}

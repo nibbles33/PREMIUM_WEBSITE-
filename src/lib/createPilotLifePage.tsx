@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import PilotLifePage from "@/components/pilot/product/PilotLifePage";
+import ProductScenarios from "@/components/pilot/product/ProductScenarios";
 import {
   resolveFullbleedHeroAsset,
   resolveImageSlot,
@@ -27,6 +28,7 @@ export function createPilotLifePageExports(slug: string) {
         relatedAutoPhotoSrc={resolveImageSlot("AU2") ?? undefined}
         fullbleedHeroSrc={hero?.src}
         fullbleedHeroAlt={hero?.alt}
+        afterHero={<ProductScenarios slug={slug} />}
       />
     );
   }

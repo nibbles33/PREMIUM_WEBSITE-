@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import PilotAutoPage from "@/components/pilot/PilotAutoPage";
+import ProductScenarios from "@/components/pilot/product/ProductScenarios";
 import {
   resolveFullbleedHeroAsset,
   resolveImageSlot,
@@ -19,6 +20,7 @@ export default function AutoInsurancePage() {
     <PilotAutoPage
       heroSrc={hero?.src ?? resolveImageSlot("AU1")}
       heroAlt={hero?.alt}
+      afterHero={<ProductScenarios slug="auto-insurance" />}
     />
   );
 }

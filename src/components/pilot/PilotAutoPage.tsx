@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import type { ReactNode } from "react";
 import Header from "@/components/Header";
 import AutoBrokerStory from "@/components/pilot/auto/AutoBrokerStory";
 import AutoCoverageExplorer from "@/components/pilot/auto/AutoCoverageExplorer";
@@ -26,9 +27,11 @@ const jsonLd = serviceStructuredData({
 export default function PilotAutoPage({
   heroSrc = null,
   heroAlt,
+  afterHero = null,
 }: {
   heroSrc?: string | null;
   heroAlt?: string;
+  afterHero?: ReactNode;
 }) {
   return (
     <>
@@ -39,6 +42,7 @@ export default function PilotAutoPage({
       <Header />
       <main>
         <AutoProductHero heroSrc={heroSrc} heroAlt={heroAlt} />
+        {afterHero}
 
         <section className="border-b border-border bg-white py-8 sm:py-10">
           <div className="mx-auto max-w-3xl px-4 text-center sm:px-6">

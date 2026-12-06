@@ -1,0 +1,296 @@
+{
+  "life-insurance": {
+    "title": "Real life situations worth a conversation",
+    "scenarios": [
+      {
+        "icon": "baby-carriage",
+        "situation": "You've just had a baby",
+        "whatHappens": "Your family is growing and depends on your income.",
+        "coverage": [
+          "Term or permanent life (specialist advice)"
+        ],
+        "answer": "Life coverage can help protect household income for dependents after an unexpected loss. A licensed life specialist through Oracle RMS can explain options.",
+        "watchOut": null,
+        "source": "Family / Income Protection card; FAQ"
+      },
+      {
+        "icon": "home-dollar",
+        "situation": "You've taken on a mortgage",
+        "whatHappens": "You've bought a home and want to protect your family from the debt.",
+        "coverage": [
+          "Mortgage / debt considerations"
+        ],
+        "answer": "Coverage aligned with outstanding loans can help beneficiaries avoid carrying major debts alone.",
+        "watchOut": null,
+        "source": "Mortgage / Debt Considerations card"
+      },
+      {
+        "icon": "briefcase",
+        "situation": "You're changing jobs",
+        "whatHappens": "You're leaving an employer that provided group life coverage.",
+        "coverage": [
+          "Personal life coverage"
+        ],
+        "answer": "Group life through an employer may not follow you if you change jobs. Personal coverage can complement workplace benefits.",
+        "watchOut": null,
+        "source": "Existing workplace coverage"
+      },
+      {
+        "icon": "route",
+        "situation": "You don't know where to start",
+        "whatHappens": "You know you need coverage but not what type.",
+        "coverage": [
+          "Coordinated inquiry"
+        ],
+        "answer": "Premium coordinates your inquiry with a licensed life-insurance professional through Oracle RMS, separate from our home and auto quotes.",
+        "watchOut": "Premium's RIBO-licensed team doesn't give life-insurance advice. Advice comes from licensed life specialists.",
+        "source": "Coordination through Premium; FAQ"
+      }
+    ]
+  },
+  "term-life-insurance": {
+    "title": "Real moments when term life comes up",
+    "scenarios": [
+      {
+        "icon": "home-dollar",
+        "situation": "You have a 25-year mortgage",
+        "whatHappens": "You want coverage while the mortgage is at its highest.",
+        "coverage": [
+          "Term length options"
+        ],
+        "answer": "Common terms are 10, 20 or 30 years, matched to mortgages, dependents or peak income years. A licensed specialist can help align the term with your debts.",
+        "watchOut": null,
+        "source": "Term Length Options card"
+      },
+      {
+        "icon": "users",
+        "situation": "Your kids are young",
+        "whatHappens": "You want your family protected while they're growing up.",
+        "coverage": [
+          "Family income protection"
+        ],
+        "answer": "A death benefit can help replace income used for housing, childcare and daily living costs.",
+        "watchOut": null,
+        "source": "Family Income Protection card"
+      },
+      {
+        "icon": "clock",
+        "situation": "Your term is ending",
+        "whatHappens": "Your 20-year term is about to expire.",
+        "coverage": [
+          "Renewal & conversion paths"
+        ],
+        "answer": "Some policies allow renewal or conversion after the initial term. Rules vary by product.",
+        "watchOut": null,
+        "source": "Renewal & Conversion Paths card"
+      },
+      {
+        "icon": "heartbeat",
+        "situation": "You have a health condition",
+        "whatHappens": "You're worried your health will affect what you can get.",
+        "coverage": [
+          "Underwriting"
+        ],
+        "answer": "Health, age, amounts, occupation and insurer guidelines affect what can be offered. A licensed specialist can explain your options.",
+        "watchOut": null,
+        "source": "Underwriting still applies"
+      }
+    ]
+  },
+  "whole-life-insurance": {
+    "title": "Real moments when whole life comes up",
+    "scenarios": [
+      {
+        "icon": "tree",
+        "situation": "You're planning your estate",
+        "whatHappens": "You want coverage that lasts your whole life to support estate planning.",
+        "coverage": [
+          "Lifetime protection"
+        ],
+        "answer": "Whole life is designed to remain in force for life when premiums and policy conditions are met. It's often discussed for estate and legacy planning.",
+        "watchOut": null,
+        "source": "Lifetime Protection and Long-Term Planning Uses cards"
+      },
+      {
+        "icon": "wheelchair",
+        "situation": "You support a dependant for life",
+        "whatHappens": "A family member will need lifelong support.",
+        "coverage": [
+          "Long-term planning"
+        ],
+        "answer": "Whole life is often discussed for lifelong dependency planning alongside other coverage.",
+        "watchOut": null,
+        "source": "Long-Term Planning Uses card"
+      },
+      {
+        "icon": "coin",
+        "situation": "You want a savings component",
+        "whatHappens": "You'd like coverage that builds value over time.",
+        "coverage": [
+          "Cash value growth"
+        ],
+        "answer": "Many whole life designs accumulate cash value that may be accessed under policy rules.",
+        "watchOut": "Guarantees and cash-value features depend on product design. A licensed specialist can explain them.",
+        "source": "Cash Value Growth card"
+      },
+      {
+        "icon": "scale",
+        "situation": "You're comparing whole life and term",
+        "whatHappens": "You're not sure whether you need permanent or temporary coverage.",
+        "coverage": [
+          "Specialist advice"
+        ],
+        "answer": "Whole life is commonly considered when the need for a death benefit continues beyond a fixed term. A licensed specialist through Oracle RMS can compare options.",
+        "watchOut": null,
+        "source": "Callout; Licensed specialists advise"
+      }
+    ]
+  },
+  "universal-life-insurance": {
+    "title": "Real moments when universal life comes up",
+    "scenarios": [
+      {
+        "icon": "adjustments",
+        "situation": "Your income varies year to year",
+        "whatHappens": "You want permanent coverage with flexible premiums.",
+        "coverage": [
+          "Flexible premium structures"
+        ],
+        "answer": "Many universal life designs allow premium adjustments within product rules as cash-flow needs change.",
+        "watchOut": "Underfunding a universal life policy can put coverage at risk.",
+        "source": "Flexible Premium Structures card; callout"
+      },
+      {
+        "icon": "arrows-up-down",
+        "situation": "Your coverage needs change",
+        "whatHappens": "You want to adjust your death benefit as life changes.",
+        "coverage": [
+          "Adjustable death benefits"
+        ],
+        "answer": "Some products allow death-benefit changes, subject to underwriting and contract terms.",
+        "watchOut": null,
+        "source": "Adjustable Death Benefits card"
+      },
+      {
+        "icon": "coin",
+        "situation": "You want more control over cash value",
+        "whatHappens": "You'd like permanent coverage with more levers than whole life.",
+        "coverage": [
+          "Cash value & control"
+        ],
+        "answer": "Universal life can build cash value while maintaining permanent coverage, with more flexibility than traditional whole life.",
+        "watchOut": null,
+        "source": "Cash Value & Control card"
+      },
+      {
+        "icon": "alert-triangle",
+        "situation": "You've been paying the minimum",
+        "whatHappens": "You've paid minimums for years and want to check your policy's health.",
+        "coverage": [
+          "Specialist review"
+        ],
+        "answer": "Ask a licensed specialist how minimum funding and charges work before relying on flexibility.",
+        "watchOut": null,
+        "source": "Flexibility still has boundaries"
+      }
+    ]
+  },
+  "disability-insurance": {
+    "title": "Real moments when disability coverage matters",
+    "scenarios": [
+      {
+        "icon": "wheelchair",
+        "situation": "An injury keeps you off work for months",
+        "whatHappens": "A back injury stops you from working.",
+        "coverage": [
+          "Income replacement"
+        ],
+        "answer": "Disability benefits are typically designed to replace a portion of earnings while you're disabled under the policy definition.",
+        "watchOut": null,
+        "source": "Income Replacement card"
+      },
+      {
+        "icon": "tools",
+        "situation": "You work in a skilled trade",
+        "whatHappens": "You're worried about an injury ending your ability to do your specific job.",
+        "coverage": [
+          "Occupation definitions"
+        ],
+        "answer": "Own-occupation and any-occupation wording changes when a claim may qualify, especially for specialists and trades.",
+        "watchOut": null,
+        "source": "Occupation Definitions card"
+      },
+      {
+        "icon": "clock",
+        "situation": "You're choosing a waiting period",
+        "whatHappens": "You want to understand how long before benefits start.",
+        "coverage": [
+          "Benefit periods & waiting times"
+        ],
+        "answer": "Short- and long-term designs use waiting periods and benefit durations that change the premium and the fit.",
+        "watchOut": null,
+        "source": "Benefit Periods & Waiting Times card"
+      },
+      {
+        "icon": "briefcase",
+        "situation": "You already have workplace coverage",
+        "whatHappens": "You're not sure your employer plan is enough.",
+        "coverage": [
+          "Specialist review"
+        ],
+        "answer": "Replacement percentages, maximums and offsets differ by insurer. A specialist can model what may be available for your occupation.",
+        "watchOut": null,
+        "source": "Replace paycheck risk callout"
+      }
+    ]
+  },
+  "group-benefits": {
+    "title": "Real moments when group benefits come up",
+    "scenarios": [
+      {
+        "icon": "users",
+        "situation": "You're struggling to hire and keep staff",
+        "whatHappens": "You want a benefits package to attract and retain good people.",
+        "coverage": [
+          "Group benefits"
+        ],
+        "answer": "Group rates and plan administration support recruitment, retention and association member value.",
+        "watchOut": null,
+        "source": "Employer & Association Programs card"
+      },
+      {
+        "icon": "dental",
+        "situation": "Your team wants dental and health coverage",
+        "whatHappens": "Employees are asking for health, dental and vision benefits.",
+        "coverage": [
+          "Health, dental & vision"
+        ],
+        "answer": "Extended health, dental and vision benefits help employees manage day-to-day care costs.",
+        "watchOut": null,
+        "source": "Health, Dental & Vision card"
+      },
+      {
+        "icon": "shield",
+        "situation": "You want income protection for your team",
+        "whatHappens": "You want life and disability coverage for employees.",
+        "coverage": [
+          "Group life & disability"
+        ],
+        "answer": "Core income and life protection lines often form the backbone of an employer benefits package.",
+        "watchOut": "Amounts, waiting periods and conversion options vary by carrier and plan size.",
+        "source": "Group Life & Disability card; callout"
+      },
+      {
+        "icon": "building-community",
+        "situation": "Your association wants a member plan",
+        "whatHappens": "Your association wants to offer benefits to its members.",
+        "coverage": [
+          "Employer & association programs"
+        ],
+        "answer": "Premium coordinates employer and association inquiries with licensed specialists through Oracle RMS.",
+        "watchOut": null,
+        "source": "Callout; Licensed specialists advise"
+      }
+    ]
+  }
+}
