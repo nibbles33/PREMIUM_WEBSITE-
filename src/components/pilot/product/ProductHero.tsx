@@ -36,6 +36,7 @@ type ProductHeroProps = {
     | "layout"
     | "heroPhotoSrc"
     | "fullbleedHeroSrc"
+    | "fullbleedHeroAlt"
   > & {
     heroLeadLink?: { phrase: string; href: string };
   };
@@ -86,7 +87,7 @@ function FullbleedProductHero({
     >
       <Image
         src={src}
-          alt={heroImageAlt(config.slug, config.headline)}
+          alt={config.fullbleedHeroAlt || heroImageAlt(config.slug)}
         fill
         preload
         fetchPriority="high"

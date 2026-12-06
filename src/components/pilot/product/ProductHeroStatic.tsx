@@ -220,7 +220,7 @@ export default function ProductHeroStatic({ config: source }: { config: HeroConf
       >
         <LcpImage
           src={config.fullbleedHeroSrc}
-          alt={heroImageAlt(config.slug, config.headline)}
+          alt={config.fullbleedHeroAlt || heroImageAlt(config.slug)}
           sizes="100vw"
           className="absolute inset-0 h-full w-full object-cover"
         />

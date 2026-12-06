@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import PilotLifePage from "@/components/pilot/product/PilotLifePage";
 import {
-  resolveFullbleedHero,
+  resolveFullbleedHeroAsset,
   resolveImageSlot,
 } from "@/lib/photography/resolve-image-slot";
 import { LIFE_PAGE_META } from "@/data/life-page-meta";
@@ -20,11 +20,13 @@ export function createPilotLifePageExports(slug: string) {
   });
 
   function Page() {
+    const hero = resolveFullbleedHeroAsset(slug);
     return (
       <PilotLifePage
         slug={slug}
         relatedAutoPhotoSrc={resolveImageSlot("AU2") ?? undefined}
-        fullbleedHeroSrc={resolveFullbleedHero(slug) ?? undefined}
+        fullbleedHeroSrc={hero?.src}
+        fullbleedHeroAlt={hero?.alt}
       />
     );
   }

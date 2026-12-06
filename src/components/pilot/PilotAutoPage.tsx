@@ -25,8 +25,10 @@ const jsonLd = serviceStructuredData({
 
 export default function PilotAutoPage({
   heroSrc = null,
+  heroAlt,
 }: {
   heroSrc?: string | null;
+  heroAlt?: string;
 }) {
   return (
     <>
@@ -36,7 +38,7 @@ export default function PilotAutoPage({
       />
       <Header />
       <main>
-        <AutoProductHero heroSrc={heroSrc} />
+        <AutoProductHero heroSrc={heroSrc} heroAlt={heroAlt} />
 
         <section className="border-b border-border bg-white py-8 sm:py-10">
           <div className="mx-auto max-w-3xl px-4 text-center sm:px-6">

@@ -2,7 +2,7 @@ import { agricultureNavHub, agricultureNavLinks } from "@/data/nav-agriculture";
 import { businessNavCategories, businessNavHub } from "@/data/nav-business";
 import { lifeInsuranceNavHub, lifeInsuranceNavLinks } from "@/data/nav-life";
 import { personalNavGroups, personalNavHub } from "@/data/nav-personal";
-import { getPhotographyBySlug, photographyPlacements } from "@/data/photography";
+import { heroPhotoAlt } from "@/data/photography/hero-alts";
 
 export const HERO_EYEBROW = {
   farm: "FARM & AGRIBUSINESS · ONTARIO",
@@ -46,16 +46,7 @@ export function heroEyebrow(slug: string): string {
   return HERO_EYEBROW.commercial;
 }
 
-const HUB_IMAGE_ALT: Record<string, string> = {
-  personal:
-    "Tree-lined residential street at sunset, with parked cars and brick houses",
-};
-
-export function heroImageAlt(slug: string, headline: string): string {
-  const direct = getPhotographyBySlug(slug)?.alt?.trim();
-  if (direct) return direct;
-  const byRoute = photographyPlacements.find((placement) => placement.route === `/${slug}/`);
-  const routed = byRoute?.alt?.trim();
-  if (routed) return routed;
-  return HUB_IMAGE_ALT[slug] || headline;
+/** Full-bleed hero alt. Only the text stored with public/images/heroes/<slug>.webp. */
+export function heroImageAlt(slug: string): string {
+  return heroPhotoAlt(slug);
 }

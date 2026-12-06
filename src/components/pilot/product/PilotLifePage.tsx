@@ -7,10 +7,12 @@ export default function PilotLifePage({
   slug,
   relatedAutoPhotoSrc,
   fullbleedHeroSrc,
+  fullbleedHeroAlt,
 }: {
   slug: string;
   relatedAutoPhotoSrc?: string;
   fullbleedHeroSrc?: string;
+  fullbleedHeroAlt?: string;
 }) {
   const config = getPilotLifeConfig(slug);
   if (!config) {
@@ -18,7 +20,7 @@ export default function PilotLifePage({
   }
   return (
     <PilotProductPage
-      config={{ ...config, relatedAutoPhotoSrc, fullbleedHeroSrc }}
+      config={{ ...config, relatedAutoPhotoSrc, fullbleedHeroSrc, fullbleedHeroAlt }}
     />
   );
 }

@@ -43,9 +43,12 @@ function HeroCarSlot() {
 
 export default function AutoProductHero({
   heroSrc = null,
+  heroAlt,
 }: {
   /** Owner slot AU1. When omitted, the current auto photograph stays. */
   heroSrc?: string | null;
+  /** Alt stored with the full-bleed hero file. */
+  heroAlt?: string;
 }) {
   const registered = getPageHeroPhotography("auto-insurance");
   const heroPhoto = heroSrc
@@ -95,7 +98,7 @@ export default function AutoProductHero({
       >
         <Image
           src={heroSrc}
-          alt={heroImageAlt("auto-insurance", "Car & Auto Insurance in Windsor")}
+          alt={heroAlt || heroImageAlt("auto-insurance")}
           fill
           preload
           fetchPriority="high"

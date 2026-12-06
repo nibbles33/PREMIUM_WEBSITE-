@@ -65,6 +65,8 @@ export type PilotProductPageConfig = {
   heroPhotoSrc?: string;
   /** Set when `public/images/heroes/<slug>.webp` exists. Turns on the full-bleed hero. */
   fullbleedHeroSrc?: string;
+  /** Alt text stored with that hero file. */
+  fullbleedHeroAlt?: string;
   /** Replaces the isometric coverage render when the owner file exists. */
   coveragePhotoSrc?: string;
   /** Owner auto photograph for related cards that used the repeated car photo. */

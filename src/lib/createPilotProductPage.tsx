@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import PilotProductPage from "@/components/pilot/product/PilotProductPage";
 import {
-  resolveFullbleedHero,
+  resolveFullbleedHeroAsset,
   resolveImageSlot,
   resolvePageImageSlots,
 } from "@/lib/photography/resolve-image-slot";
@@ -18,10 +18,16 @@ export function createPilotProductPageExports(config: PilotProductPageConfig) {
   function Page() {
     const slots = resolvePageImageSlots(config.slug);
     const relatedAutoPhotoSrc = resolveImageSlot("AU2") ?? undefined;
-    const fullbleedHeroSrc = resolveFullbleedHero(config.slug) ?? undefined;
+    const hero = resolveFullbleedHeroAsset(config.slug);
     return (
       <PilotProductPage
-        config={{ ...config, ...slots, relatedAutoPhotoSrc, fullbleedHeroSrc }}
+        config={{
+          ...config,
+          ...slots,
+          relatedAutoPhotoSrc,
+          fullbleedHeroSrc: hero?.src,
+          fullbleedHeroAlt: hero?.alt,
+        }}
       />
     );
   }

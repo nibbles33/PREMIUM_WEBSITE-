@@ -4,7 +4,7 @@ import PilotProductPage from "@/components/pilot/product/PilotProductPage";
 import ProductHeroStatic from "@/components/pilot/product/ProductHeroStatic";
 import { getPilotCommercialConfig } from "@/data/pilot-commercial-registry";
 import {
-  resolveFullbleedHero,
+  resolveFullbleedHeroAsset,
   resolveImageSlot,
   resolvePageImageSlots,
 } from "@/lib/photography/resolve-image-slot";
@@ -92,12 +92,13 @@ export function createPilotCommercialPageExports(slug: string) {
   function Page() {
     const slots = resolvePageImageSlots(slug);
     const relatedAutoPhotoSrc = resolveImageSlot("AU2") ?? undefined;
-    const fullbleedHeroSrc = resolveFullbleedHero(slug) ?? undefined;
+    const hero = resolveFullbleedHeroAsset(slug);
     const config = {
       ...getPilotCommercialConfig(slug),
       ...slots,
       relatedAutoPhotoSrc,
-      fullbleedHeroSrc,
+      fullbleedHeroSrc: hero?.src,
+      fullbleedHeroAlt: hero?.alt,
     };
     return (
       <>

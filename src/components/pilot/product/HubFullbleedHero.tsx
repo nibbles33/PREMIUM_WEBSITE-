@@ -82,7 +82,7 @@ export default function HubFullbleedHero({
     >
       <LcpImage
         src={src}
-        alt={heroImageAlt(slug, headline)}
+        alt={heroImageAlt(slug)}
         sizes="100vw"
         className="absolute inset-0 h-full w-full object-cover"
       />
