@@ -195,9 +195,7 @@ export default function Header() {
         </div>
 
         <div
-          className={`relative border-b border-border transition-[background-color,backdrop-filter] duration-300 ${
-            scrolled ? "bg-[#FAFAF8]/80 backdrop-blur-md" : "bg-[#FAFAF8]"
-          }`}
+          className="relative border-b border-border bg-[#FAFAF8]"
           style={{ borderBottomColor: "#E5E3DC" }}
         >
           <div
@@ -308,7 +306,7 @@ export default function Header() {
           aria-modal="true"
           aria-label="Navigation menu"
         >
-          <div className="flex min-h-full flex-col px-4 pb-8 pt-20 sm:px-6">
+          <div className="flex min-h-full flex-col px-4 pb-8 pt-[8.5rem] sm:px-6">
             <ProductFinder mode="mobile" />
             <nav className="mt-4 flex flex-1 flex-col" aria-label="Mobile">
               <MobileCascadingNavSection

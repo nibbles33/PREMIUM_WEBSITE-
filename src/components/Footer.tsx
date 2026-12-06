@@ -108,14 +108,14 @@ function FooterNavColumn({
                 href={link.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[14px] leading-snug text-white/70 transition-colors hover:text-gold"
+                className="text-[14px] leading-snug text-white transition-colors hover:text-gold md:text-white/70"
               >
                 {link.label}
               </a>
             ) : (
               <Link
                 href={link.href}
-                className="text-[14px] leading-snug text-white/70 transition-colors hover:text-gold"
+                className="text-[14px] leading-snug text-white transition-colors hover:text-gold md:text-white/70"
               >
                 {link.label}
               </Link>
@@ -151,7 +151,7 @@ export default function Footer() {
             <p className="mt-3 text-[11px] font-medium uppercase tracking-[0.14em] text-gold/90">
               A Division of Oracle RMS
             </p>
-            <p className="mt-4 max-w-sm text-[14px] leading-relaxed text-white/60">
+            <p className="mt-4 max-w-sm text-[14px] leading-relaxed text-white md:text-white/60">
               Founded in July 2019, Premium Insurance Brokers has served
               Windsor-Essex County ever since.
             </p>
@@ -160,7 +160,7 @@ export default function Footer() {
                 href="https://www.facebook.com/premiumibwindsor"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-md text-white/70 transition-colors hover:bg-white/5 hover:text-gold"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-md text-white transition-colors hover:bg-white/5 hover:text-gold md:text-white/70"
                 aria-label="PremiumIB on Facebook"
               >
                 <FacebookIcon className="h-5 w-5" />
@@ -169,7 +169,7 @@ export default function Footer() {
                 href="https://www.instagram.com/premiuminsurancebrokers"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-md text-white/70 transition-colors hover:bg-white/5 hover:text-gold"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-md text-white transition-colors hover:bg-white/5 hover:text-gold md:text-white/70"
                 aria-label="PremiumIB on Instagram"
               >
                 <InstagramIcon className="h-5 w-5" />
@@ -189,7 +189,7 @@ export default function Footer() {
       </div>
 
       <div className="border-t border-white/10">
-        <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-5 text-[12px] leading-relaxed text-white/50 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-6 lg:px-8 xl:max-w-7xl">
+        <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-5 text-[12px] leading-relaxed text-white sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-6 md:text-white/50 lg:px-8 xl:max-w-7xl">
           <p className="flex flex-wrap items-center gap-x-3 gap-y-1">
             <span>3063 Dougall Ave, Windsor, ON N9E 1S3</span>
             <span className="hidden text-white/25 sm:inline" aria-hidden>

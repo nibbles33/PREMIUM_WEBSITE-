@@ -34,8 +34,8 @@ export default function ProductFinder({
   const showPanel = mode === "mobile" || open;
 
   useEffect(() => {
-    if (showPanel) inputRef.current?.focus();
-  }, [showPanel]);
+    if (mode === "desktop" && open) inputRef.current?.focus();
+  }, [mode, open]);
 
   if (mode === "desktop" && !open) return null;
 
@@ -115,7 +115,8 @@ export default function ProductFinder({
           </ul>
         ) : (
           <p className="mt-2 text-[12px] text-secondary">
-            Try a trade, a vehicle, or a coverage name. Press Esc to close.
+            Try a trade, a vehicle, or a coverage name.
+            <span className="finder-esc"> Press Esc to close.</span>
           </p>
         )}
       </div>
