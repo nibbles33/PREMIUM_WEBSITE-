@@ -60,15 +60,13 @@ export default function PilotAutoPage({
                   markets for drivers in Windsor and Essex County.
                 </p>
                 <p>
-                  A standard Ontario automobile insurance policy includes
-                  third-party liability, uninsured automobile coverage, Direct
-                  Compensation – Property Damage (DCPD), unless you elect to
-                  opt out using OPCF 49, and statutory accident benefits. For
-                  policies entered into on or after July 1, 2026, medical,
-                  rehabilitation, and attendant care benefits are mandatory,
-                  while other accident benefits are optional. Collision and
-                  comprehensive coverage are also optional, although lenders
-                  may require them.
+                  A standard Ontario auto policy includes third-party
+                  liability, uninsured automobile coverage, Direct Compensation
+                  – Property Damage and accident benefits. Some accident
+                  benefits are mandatory and others are optional. Your broker
+                  will explain your choices. Collision and comprehensive
+                  coverage are also optional, although lenders may require
+                  them.
                 </p>
                 <p>
                   At Premium Insurance Brokers, we help Windsor–Essex drivers

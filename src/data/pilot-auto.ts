@@ -84,9 +84,9 @@ export const autoCoverageItems: AutoCoverageItem[] = [
     title: "Accident Benefits",
     shortLabel: "Accident Benefits",
     description:
-      "Mandatory medical, rehabilitation, and attendant care benefits for Ontario policies entered into on or after July 1, 2026 — with other accident benefits available to add.",
+      "Some accident benefits are mandatory and others are optional. Your broker will explain which ones apply to your policy.",
     detail:
-      "For policies entered into on or after July 1, 2026, statutory accident benefits include mandatory medical, rehabilitation, and attendant care benefits. Other accident benefits — such as income replacement and caregiver benefits — are optional and must be added to your policy if you want them, subject to policy terms and who is covered under your policy.",
+      "Accident benefits can help with medical, rehabilitation, and related support after an injury. Some are mandatory and others are optional. Optional benefits are added only if you choose them, subject to policy terms and who is covered. Your broker will explain your choices.",
     icon: HeartPulse,
     visualScene: "accident-benefits",
     visualEyebrow: "People first",
@@ -153,7 +153,7 @@ export const autoFaqItems = [
   {
     question: "Is auto insurance mandatory in Ontario?",
     answer:
-      "Yes. Ontario law requires you to carry automobile insurance before driving on public roads. A standard policy includes third-party liability, uninsured automobile coverage, and direct compensation–property damage coverage (unless you elect to opt out using OPCF 49), along with statutory accident benefits. For policies entered into on or after July 1, 2026, only medical, rehabilitation, and attendant care benefits are mandatory within accident benefits — other accident benefits such as income replacement are optional. Physical damage coverages like collision and comprehensive are also optional. Your broker can help you review a liability limit that fits how you drive.",
+      "Yes. Ontario law requires you to carry automobile insurance before driving on public roads. A standard Ontario auto policy includes third-party liability, uninsured automobile coverage, Direct Compensation – Property Damage and accident benefits. Some accident benefits are mandatory and others are optional. Your broker will explain your choices. Physical damage coverages like collision and comprehensive are also optional.",
   },
   {
     question:
@@ -184,7 +184,7 @@ export const autoFaqItems = [
   {
     question: "What is Direct Compensation – Property Damage?",
     answer:
-      "Direct Compensation – Property Damage, or DCPD, is part of a standard Ontario automobile policy unless the named insured elects not to claim it using OPCF 49. When you keep DCPD, your own insurer may cover damage to your vehicle, its contents, or its loss of use for an accident in Ontario when another insured driver is at fault, subject to the policy and the fault rules. Opting out may not be the right choice. Speak with your broker before signing OPCF 49.",
+      "Direct Compensation – Property Damage, or DCPD, is part of a standard Ontario auto policy. When it applies, your own insurer may cover damage to your vehicle, its contents, or its loss of use for an accident in Ontario when another insured driver is at fault, subject to the policy and the fault rules. Your broker will explain your choices.",
   },
   {
     question: "What affects a Windsor car insurance quote?",

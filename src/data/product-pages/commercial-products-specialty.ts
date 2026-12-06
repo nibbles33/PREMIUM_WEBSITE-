@@ -357,7 +357,7 @@ export const commercialProductHospitalityPages: ProductPageContent[] = [
       {
         title: "Food preparation level — deli, bakery, or prepack only",
         description:
-          "Limited slicing, baking, or deli preparation on this route differs from primarily prepared-food and table-service restaurants on our restaurant page. O. Reg. 493/17 under the Health Protection and Promotion Act may apply where food is prepared or served — a regulatory obligation separate from insurance. Disclose preparation activities so products and premises coverage match your actual operation.",
+          "Limited slicing, baking, or deli preparation on this route differs from primarily prepared-food and table-service restaurants on our restaurant page. Ontario's food premises rules may apply where food is prepared or served — a regulatory obligation separate from insurance. Disclose preparation activities so products and premises coverage match your actual operation.",
       },
       {
         title: "Product liability vs recall expense",

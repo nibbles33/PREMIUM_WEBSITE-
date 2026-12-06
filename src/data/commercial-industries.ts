@@ -274,7 +274,7 @@ export const industryPages: IndustryPageContent[] = [
         title: "Hired & Non-Owned Auto",
         shortLabel: "HNOA",
         description:
-          "Hired and non-owned automobile coverage — where purchased by endorsement such as OPCF 27 or through a commercial general liability extension — may address certain liability when employees or representatives drive rented, borrowed, or personal vehicles for business, subject to policy terms.",
+          "Hired and non-owned automobile coverage — where purchased by endorsement or through a commercial general liability extension — may address certain liability when employees or representatives drive rented, borrowed, or personal vehicles for business, subject to policy terms.",
         detailTitle: "Employee errands create liability your base auto policy may not cover",
         detailDescription:
           "When staff pick up parts, visit clients, or run errands in personal vehicles or rentals, your company's owned-vehicle automobile policy may not respond to third-party claims from that trip. Hired and non-owned auto — where added — is designed for that gap in business liability, not for physical damage to the employee's car. Personal auto policies often exclude or restrict business use; relying on an employee's personal coverage without review creates exposure. Disclose every regular non-owned vehicle use pattern when quoting.",
@@ -288,7 +288,7 @@ export const industryPages: IndustryPageContent[] = [
           "Multiple company vehicles may be scheduled on one commercial automobile program — with certificates, driver eligibility rules, and experience-rated pricing on some fleet arrangements — subject to insurer underwriting and policy structure.",
         detailTitle: "More vehicles means more data — and more certificate requests",
         detailDescription:
-          "Whether you operate three service vans or thirty mixed units, insurers review vehicle lists, driver abstracts, radius, use class, and loss history together. Some markets experience-rate larger fleets; others rate each unit individually. Fleet reporting endorsements such as OPCF 21A may apply where purchased. This is broad commercial auto for business-owned fleets — not the same as for-hire trucking insurance, which adds motor truck cargo, CVOR context, and shipper contract requirements on a separate route.",
+          "Whether you operate three service vans or thirty mixed units, insurers review vehicle lists, driver abstracts, radius, use class, and loss history together. Some markets experience-rate larger fleets; others rate each unit individually. Fleet reporting endorsements may apply where purchased. This is broad commercial auto for business-owned fleets — not the same as for-hire trucking insurance, which adds motor truck cargo, CVOR context, and shipper contract requirements on a separate route.",
         icon: Container,
       },
     ],
@@ -328,7 +328,7 @@ export const industryPages: IndustryPageContent[] = [
       {
         title: "Hired and non-owned auto exposure",
         description:
-          "Employees using personal vehicles for deliveries, client visits, or errands may create liability gaps. Hired/non-owned coverage is not automatic — confirm whether OPCF 27 or a CGL auto extension is included. Personal auto business-use exclusions can leave the company exposed without it.",
+          "Employees using personal vehicles for deliveries, client visits, or errands may create liability gaps. Hired/non-owned coverage is not automatic — confirm whether a hired and non-owned endorsement or a CGL auto extension is included. Personal auto business-use exclusions can leave the company exposed without it.",
       },
       {
         title: "Cargo and equipment — not the automobile policy",
@@ -356,7 +356,7 @@ export const industryPages: IndustryPageContent[] = [
       {
         question: "What about employees using personal vehicles for work?",
         answer:
-          "Company-owned vehicle policies cover scheduled business autos — not every trip an employee takes in their personal car. Hired and non-owned automobile coverage, where purchased by endorsement such as OPCF 27, may address certain business liability from those trips. Personal auto policies frequently exclude or restrict business use, so assuming an employee's personal coverage protects the company creates gap risk. Tell your broker how often staff drive personal or rented vehicles for work.",
+          "Company-owned vehicle policies cover scheduled business autos — not every trip an employee takes in their personal car. Hired and non-owned automobile coverage, where purchased by endorsement, may address certain business liability from those trips. Personal auto policies frequently exclude or restrict business use, so assuming an employee's personal coverage protects the company creates gap risk. Tell your broker how often staff drive personal or rented vehicles for work.",
       },
       {
         question: "What information do I need for a commercial auto quote?",
@@ -1236,7 +1236,7 @@ export const industryPages: IndustryPageContent[] = [
           "Ontario registrants must participate in RECO's mandatory professional liability insurance program, which includes errors and omissions coverage for certain professional real estate services allegations — subject to the program's terms, limits, and deductibles. Premium Insurance Brokers does not replace or sell this program.",
         detailTitle: "Transaction errors and deposit disputes follow RECO's program rules",
         detailDescription:
-          "Registrants must carry insurance under RECO's mandatory program, which includes errors and omissions, commission protection, and consumer deposit coverage on defined terms — each subject to program wording. Allegations such as missed APS clauses, form errors, or commission disputes are evaluated under that program, not a generic commercial E&O policy placed for the brokerage office. Registrants renew through RECO's process; commercial brokers help with the brokerage entity's separate GL, property, and cyber needs.",
+          "Registrants must carry insurance under RECO's mandatory insurance program, subject to program wording. The program includes errors and omissions, commission protection, and consumer deposit coverage on defined terms. Allegations such as missed APS clauses, form errors, or commission disputes are evaluated under that program, not a generic commercial E&O policy placed for the brokerage office. Registrants renew through RECO's process; commercial brokers help with the brokerage entity's separate GL, property, and cyber needs.",
         icon: Shield,
       },
       {
