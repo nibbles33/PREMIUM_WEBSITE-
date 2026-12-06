@@ -1,0 +1,399 @@
+{
+  "commercial-property-insurance": {
+    "title": "Real commercial property situations, and what may respond",
+    "scenarios": [
+      {
+        "icon": "flame",
+        "situation": "A fire damages your building",
+        "whatHappens": "A fire damages the walls, roof and built-in systems of the building you own.",
+        "coverage": [
+          "Building coverage"
+        ],
+        "answer": "Building coverage may help repair or rebuild the insured structure and attached improvements after covered direct physical loss, subject to valuation, limits and deductibles.",
+        "watchOut": "If your values are understated, coinsurance or agreed-value provisions on many forms can reduce what you recover.",
+        "source": "Callout; Building Coverage card; Coinsurance and agreed value"
+      },
+      {
+        "icon": "building-store",
+        "situation": "You lease, and your build-out is damaged",
+        "whatHappens": "A water leak destroys the improvements you paid for in your leased unit.",
+        "coverage": [
+          "Contents & business property",
+          "Tenant improvements"
+        ],
+        "answer": "Contents coverage may help with furniture, fixtures, equipment and stock. Build-outs you fund as a tenant may not be covered under the landlord's building policy.",
+        "watchOut": "Check who insures what. Your lease, not assumption, decides it.",
+        "source": "Contents & Business Property card; Tenant improvements and betterments"
+      },
+      {
+        "icon": "engine",
+        "situation": "Your HVAC or compressor breaks down",
+        "whatHappens": "A key piece of equipment fails suddenly and needs major repair.",
+        "coverage": [
+          "Equipment breakdown (where purchased)"
+        ],
+        "answer": "Where purchased, equipment breakdown may address certain sudden mechanical or electrical failure of boilers, HVAC, compressors and production equipment.",
+        "watchOut": "Many base property forms treat breakdown differently from fire or theft. It's usually an add-on.",
+        "source": "Equipment Breakdown card; FAQ"
+      },
+      {
+        "icon": "building",
+        "situation": "Your building sits empty between tenants",
+        "whatHappens": "The premises are vacant for several months while you look for a new tenant.",
+        "coverage": [
+          "Building coverage (vacancy conditions apply)"
+        ],
+        "answer": "Many policies restrict or reduce coverage when premises are vacant or unoccupied beyond a stated number of consecutive days.",
+        "watchOut": "Tell your broker before the building sits empty, not after a loss.",
+        "source": "Callout; Vacancy and unoccupancy"
+      }
+    ]
+  },
+  "commercial-landlord-insurance": {
+    "title": "Real commercial landlord situations, and what may respond",
+    "scenarios": [
+      {
+        "icon": "flame",
+        "situation": "A fire makes your units untenantable",
+        "whatHappens": "A fire damages your plaza and tenants can't operate for months.",
+        "coverage": [
+          "Building & landlord improvements",
+          "Loss of rents"
+        ],
+        "answer": "Building coverage may help with covered physical loss to the building and your improvements. Where purchased, loss of rents may help replace certain rental income while units are untenantable.",
+        "watchOut": "Loss of rents isn't automatic. It has to be purchased.",
+        "source": "Building & Landlord Improvements and Loss of Rents cards; FAQ"
+      },
+      {
+        "icon": "snowflake",
+        "situation": "A visitor slips in your parking lot",
+        "whatHappens": "A customer of one of your tenants slips in the common parking area.",
+        "coverage": [
+          "Premises liability"
+        ],
+        "answer": "Premises liability may help respond to certain third-party injury claims arising from ownership of the commercial premises, subject to policy terms.",
+        "watchOut": "Your lease should require tenants to carry their own liability and name you where appropriate.",
+        "source": "Premises Liability card; Lease insurance clauses"
+      },
+      {
+        "icon": "package",
+        "situation": "A tenant's inventory is destroyed",
+        "whatHappens": "A tenant asks you to pay for stock lost in a building fire.",
+        "coverage": [
+          "Tenant's own property policy"
+        ],
+        "answer": "Landlord building coverage typically focuses on the structure and landlord-owned improvements. Tenant stock and equipment usually sit on the tenant's own policy.",
+        "watchOut": null,
+        "source": "Callout; FAQ"
+      },
+      {
+        "icon": "tools-kitchen-2",
+        "situation": "A new restaurant tenant moves in",
+        "whatHappens": "You lease a bay to a restaurant after years of office tenants.",
+        "coverage": [
+          "Building & liability (underwriting changes)"
+        ],
+        "answer": "Restaurants, auto uses and industrial tenants change property and liability underwriting compared with office or dry retail.",
+        "watchOut": "Tell your broker when your tenant mix changes. Undisclosed occupancies can cause claim problems.",
+        "source": "Occupancy and tenant mix"
+      }
+    ]
+  },
+  "apartment-building-insurance": {
+    "title": "Real apartment building situations, and what may respond",
+    "scenarios": [
+      {
+        "icon": "flame",
+        "situation": "A fire displaces several tenants",
+        "whatHappens": "A fire damages units and common areas, and tenants have to move out.",
+        "coverage": [
+          "Building & common property",
+          "Rental income"
+        ],
+        "answer": "Building coverage may help with covered loss to the building and common areas. Where purchased, rental income may help replace certain rent during repairs.",
+        "watchOut": null,
+        "source": "Building & Common Property and Rental Income cards"
+      },
+      {
+        "icon": "stairs",
+        "situation": "A tenant's guest falls on the stairs",
+        "whatHappens": "A visitor is injured on a common stairway.",
+        "coverage": [
+          "Premises liability"
+        ],
+        "answer": "Premises liability may help respond to certain third-party injury claims from building ownership and common areas, subject to policy terms.",
+        "watchOut": "Fire systems, elevator certificates and maintenance logs often come up in underwriting. Keep them current.",
+        "source": "Premises Liability card; Life-safety and maintenance records"
+      },
+      {
+        "icon": "elevator",
+        "situation": "The boiler or elevator fails",
+        "whatHappens": "The building's boiler breaks down in January.",
+        "coverage": [
+          "Equipment breakdown (where purchased)"
+        ],
+        "answer": "Where purchased, equipment breakdown may address certain breakdown of boilers, elevators and building mechanical or electrical systems.",
+        "watchOut": null,
+        "source": "Equipment Breakdown card"
+      },
+      {
+        "icon": "home-cog",
+        "situation": "Bylaws require upgrades after a loss",
+        "whatHappens": "After a covered loss, the city requires code upgrades to your older building.",
+        "coverage": [
+          "Ordinance or law (if added)"
+        ],
+        "answer": "Older buildings may need intentional ordinance-or-law limits if bylaws require upgrades after a loss.",
+        "watchOut": "Tenants' own belongings aren't covered by your building policy. They need tenant insurance.",
+        "source": "Ordinance or law and older buildings; FAQ"
+      }
+    ]
+  },
+  "condominium-corporation-insurance": {
+    "title": "Real condo corporation situations, and what may respond",
+    "scenarios": [
+      {
+        "icon": "droplet",
+        "situation": "A burst pipe floods units and corridors",
+        "whatHappens": "A pipe bursts and water damages several units and common hallways.",
+        "coverage": [
+          "Master property policy"
+        ],
+        "answer": "The corporation's master policy insures units to the standard unit definition and common elements against major perils, including water escape, subject to a reasonable deductible.",
+        "watchOut": "Owner upgrades above the standard unit aren't the corporation's to insure. Unit owners need their own coverage.",
+        "source": "Callout; Master Property Policy card; Standard unit definition"
+      },
+      {
+        "icon": "coin",
+        "situation": "The deductible lands on a unit owner",
+        "whatHappens": "Damage starts in one owner's unit, and the board considers charging back the deductible.",
+        "coverage": [
+          "Deductible chargeback rules"
+        ],
+        "answer": "The master policy deductible is generally a common expense, and chargeback rules may apply to owners depending on the circumstances and the corporation's by-laws.",
+        "watchOut": null,
+        "source": "Master policy deductible; Deductible chargebacks"
+      },
+      {
+        "icon": "stairs",
+        "situation": "A visitor is hurt in a common area",
+        "whatHappens": "A guest slips in the lobby and is injured.",
+        "coverage": [
+          "Common element liability"
+        ],
+        "answer": "The corporation maintains liability insurance as occupier of the common elements, subject to policy terms and limits.",
+        "watchOut": null,
+        "source": "Common Element Liability card"
+      },
+      {
+        "icon": "users",
+        "situation": "An owner sues the board",
+        "whatHappens": "An owner alleges the board made a negligent decision about repairs.",
+        "coverage": [
+          "Directors & officers"
+        ],
+        "answer": "Directors and officers insurance may cover certain governance-related liabilities of board members, subject to policy terms.",
+        "watchOut": "D&O doesn't cover losses from a breach of the duty to act honestly and in good faith.",
+        "source": "Directors & Officers card"
+      }
+    ]
+  },
+  "mixed-use-property-insurance": {
+    "title": "Real mixed-use building situations, and what may respond",
+    "scenarios": [
+      {
+        "icon": "flame",
+        "situation": "A ground-floor fire spreads upstairs",
+        "whatHappens": "A fire in a ground-floor shop damages apartments above.",
+        "coverage": [
+          "Building — multi-occupancy",
+          "Rental income"
+        ],
+        "answer": "Building coverage may help with covered loss to the mixed-use building. Where purchased, rental income may help with lost rent from both commercial and residential units.",
+        "watchOut": null,
+        "source": "Building and Rental Income cards"
+      },
+      {
+        "icon": "tools-kitchen-2",
+        "situation": "Your new tenant is a restaurant",
+        "whatHappens": "A restaurant opens on the ground floor of your building.",
+        "coverage": [
+          "Building & liability (occupancy schedule)"
+        ],
+        "answer": "Retail cooking, cannabis retail, offices and residential units change rate and eligibility. Occupancy schedules must match how the building actually operates.",
+        "watchOut": "Undisclosed restaurant or hazardous tenants can create claim and underwriting problems.",
+        "source": "Callout; Full occupancy disclosure; FAQ"
+      },
+      {
+        "icon": "stairs",
+        "situation": "A resident falls in a shared entrance",
+        "whatHappens": "A residential tenant is hurt in a common hallway.",
+        "coverage": [
+          "Premises liability"
+        ],
+        "answer": "Premises liability may help respond to certain third-party claims from common areas and landlord-controlled parts of the building, subject to wording.",
+        "watchOut": null,
+        "source": "Premises Liability card"
+      },
+      {
+        "icon": "bolt",
+        "situation": "A shared boiler fails",
+        "whatHappens": "The boiler serving both shops and apartments breaks down.",
+        "coverage": [
+          "Shared systems breakdown (where purchased)"
+        ],
+        "answer": "Where purchased, coverage may address certain breakdown of shared boilers, electrical gear and HVAC serving multiple occupancies.",
+        "watchOut": null,
+        "source": "Shared Systems Breakdown card"
+      }
+    ]
+  },
+  "property-management-insurance": {
+    "title": "Real property management situations, and what may respond",
+    "scenarios": [
+      {
+        "icon": "alert-triangle",
+        "situation": "A visitor is hurt at a building you manage",
+        "whatHappens": "Someone slips at a property you manage and names your firm in the claim.",
+        "coverage": [
+          "General liability"
+        ],
+        "answer": "General liability may help respond to certain injury claims arising from your management operations, subject to policy terms.",
+        "watchOut": "The owner's policy protects the owner, not your firm. Who controlled the area and your management agreement both matter.",
+        "source": "Callout; General Liability card; FAQ"
+      },
+      {
+        "icon": "tool",
+        "situation": "A delayed repair causes more damage",
+        "whatHappens": "An owner says your firm failed to arrange a repair and the damage got worse.",
+        "coverage": [
+          "Property management E&O"
+        ],
+        "answer": "E&O may help respond to certain claims alleging negligent management acts, errors or omissions, such as failing to arrange repairs, subject to policy terms.",
+        "watchOut": null,
+        "source": "Property Management E&O card"
+      },
+      {
+        "icon": "file-text",
+        "situation": "A tenant screening goes wrong",
+        "whatHappens": "An owner claims your screening process placed a problem tenant.",
+        "coverage": [
+          "Property management E&O"
+        ],
+        "answer": "E&O may help respond to certain claims alleging improper tenant screening or lease administration mistakes, subject to policy terms.",
+        "watchOut": null,
+        "source": "Property Management E&O card"
+      },
+      {
+        "icon": "car",
+        "situation": "Your manager crashes on the way to a showing",
+        "whatHappens": "A staff member has an accident driving their own car to a site inspection.",
+        "coverage": [
+          "Hired & non-owned auto"
+        ],
+        "answer": "Where purchased, hired and non-owned auto may help address certain liability when staff use personal or rented vehicles for property visits.",
+        "watchOut": null,
+        "source": "Hired & Non-Owned Auto card"
+      }
+    ]
+  },
+  "real-estate-insurance": {
+    "title": "Real brokerage situations, and what may respond",
+    "scenarios": [
+      {
+        "icon": "home",
+        "situation": "A visitor trips at an open house",
+        "whatHappens": "A visitor is injured at an open house your brokerage is running.",
+        "coverage": [
+          "General liability"
+        ],
+        "answer": "General liability may help respond to certain injury claims arising from brokerage premises or operations, such as open-house visitors or office walk-ins, subject to policy terms.",
+        "watchOut": null,
+        "source": "General Liability card"
+      },
+      {
+        "icon": "mail-exclamation",
+        "situation": "A fake email redirects a client's deposit",
+        "whatHappens": "A fraudster impersonates your brokerage and a client wires money to the wrong account.",
+        "coverage": [
+          "Cyber & privacy (where purchased)"
+        ],
+        "answer": "Where purchased, cyber coverage may help address certain costs from privacy breaches, ransomware or unauthorized access affecting transaction files and email systems.",
+        "watchOut": "Real estate transactions are frequent targets for fraudulent wire instructions. Funds-transfer fraud terms vary, so review them with your broker.",
+        "source": "Cyber & Privacy card; Wire fraud, email compromise"
+      },
+      {
+        "icon": "file-alert",
+        "situation": "A client says an agent missed a clause",
+        "whatHappens": "A buyer alleges your agent made an error on the agreement of purchase and sale.",
+        "coverage": [
+          "RECO registrant program"
+        ],
+        "answer": "Transaction errors like missed clauses are evaluated under RECO's mandatory registrant program, not a commercial policy for the brokerage office.",
+        "watchOut": "Premium doesn't sell or replace the RECO program. We cover the brokerage office's own commercial needs.",
+        "source": "Callout; Registrant E&O (RECO Program) card"
+      },
+      {
+        "icon": "flame",
+        "situation": "A fire damages your office",
+        "whatHappens": "A fire destroys computers, furniture and signage at your brokerage.",
+        "coverage": [
+          "Commercial property"
+        ],
+        "answer": "Property may help cover office contents, IT equipment and tenant improvements against covered causes of loss, subject to limits.",
+        "watchOut": null,
+        "source": "Commercial Property card"
+      }
+    ]
+  },
+  "business-interruption-insurance": {
+    "title": "Real shutdown situations, and what may respond",
+    "scenarios": [
+      {
+        "icon": "flame",
+        "situation": "A fire closes you for three months",
+        "whatHappens": "A covered fire forces you to close while repairs are done.",
+        "coverage": [
+          "Lost business income",
+          "Continuing expenses"
+        ],
+        "answer": "Business interruption may help replace income you would have earned during the shutdown and pay certain fixed costs like rent and debt service, subject to waiting periods and limits.",
+        "watchOut": "Most policies have a waiting period, often 24 to 72 hours, before payments begin.",
+        "source": "Callout; Lost Business Income and Continuing Expenses cards; Waiting period"
+      },
+      {
+        "icon": "truck-delivery",
+        "situation": "You rent temporary space to keep going",
+        "whatHappens": "To stay open after a loss, you pay for a temporary location and rush shipping.",
+        "coverage": [
+          "Extra expense"
+        ],
+        "answer": "Extra expense may help pay additional costs to reduce the income loss or resume operations faster, subject to policy limits.",
+        "watchOut": null,
+        "source": "Extra Expense card"
+      },
+      {
+        "icon": "building-factory-2",
+        "situation": "Your key supplier has a fire",
+        "whatHappens": "A fire at your main supplier stops your production.",
+        "coverage": [
+          "Contingent business interruption (where purchased)"
+        ],
+        "answer": "Where purchased by endorsement, contingent BI may address income loss when a named dependent property suffers covered physical loss that disrupts your operations.",
+        "watchOut": "Suppliers usually have to be named. An unnamed supplier's loss may not be covered.",
+        "source": "Contingent Business Interruption card"
+      },
+      {
+        "icon": "lock",
+        "situation": "You're closed with no damage to your property",
+        "whatHappens": "Your revenue stops because of a supplier delay or closure order, but your property wasn't damaged.",
+        "coverage": [
+          "Usually not business interruption"
+        ],
+        "answer": "Standard business interruption typically requires direct physical loss or damage to insured property, not lost revenue alone.",
+        "watchOut": "Extensions like civil authority or utilities have different triggers. Confirm each with your broker.",
+        "source": "FAQ; The trigger"
+      }
+    ]
+  }
+}
