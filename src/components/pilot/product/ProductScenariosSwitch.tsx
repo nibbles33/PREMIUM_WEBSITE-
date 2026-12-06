@@ -10,10 +10,13 @@ import {
 import {
   AlertTriangle,
   CalendarClock,
+  CloudRain,
   Droplet,
   FileBadge,
   Flame,
   House,
+  Lock,
+  Scale,
   Shield,
   Snowflake,
   Truck,
@@ -41,6 +44,9 @@ const SCENARIO_ICONS: Record<string, LucideIcon> = {
   shield: Shield,
   truck: Truck,
   zap: Zap,
+  "cloud-rain": CloudRain,
+  lock: Lock,
+  scale: Scale,
 };
 
 export type ScenarioTab = {

@@ -1,0 +1,411 @@
+{
+  "pages": {
+    "liquor-liability-insurance": {
+      "title": "Real alcohol-service situations, and what may respond",
+      "scenarios": [
+        {
+          "icon": "glass",
+          "situation": "An over-served patron causes a crash",
+          "whatHappens": "A patron you served is involved in a crash after leaving, and the claim names your business.",
+          "coverage": ["Liquor liability"],
+          "answer": "Liquor liability may help respond to certain claims alleging a patron served alcohol at your licensed premises caused injury or damage to a third party, subject to policy terms.",
+          "watchOut": "Depending on the policy, alcohol-related claims may be excluded or sub-limited under general liability. Don't assume your GL covers this."
+        },
+        {
+          "icon": "user-exclamation",
+          "situation": "A fight breaks out at your bar",
+          "whatHappens": "Two patrons get into an altercation, and one says your security failed.",
+          "coverage": ["Assault & battery (where included)"],
+          "answer": "Where included, coverage may address certain altercation or security-incident claims linked to alcohol service at your premises.",
+          "watchOut": "Assault and battery is often capped or excluded. Confirm what your wording actually says."
+        },
+        {
+          "icon": "scale",
+          "situation": "You're sued and need a lawyer",
+          "whatHappens": "A liquor-related claim turns into a lawsuit and legal costs start adding up.",
+          "coverage": ["Legal defence"],
+          "answer": "Coverage may help with legal defence costs for covered liquor liability claims, subject to policy terms and deductibles or retentions.",
+          "watchOut": null
+        },
+        {
+          "icon": "calendar-time",
+          "situation": "You serve alcohol at a one-day event",
+          "whatHappens": "You're hosting a fundraiser under a Special Occasion Permit.",
+          "coverage": ["Event host liquor"],
+          "answer": "Event host liquor coverage may address certain alcohol-related liability for temporary events or service under a Special Occasion Permit, distinct from ongoing premises coverage.",
+          "watchOut": "A licence or permit doesn't include insurance. Venues may separately require proof of coverage."
+        }
+      ]
+    },
+    "hotel-motel-insurance": {
+      "title": "Real hotel situations, and what may respond",
+      "scenarios": [
+        {
+          "icon": "droplet",
+          "situation": "A guest slips on the pool deck",
+          "whatHappens": "A guest falls on a wet pool deck and is injured.",
+          "coverage": ["General liability"],
+          "answer": "General liability may help respond to certain guest and visitor injury claims on your premises, such as slips in lobbies, parking areas, pools or fitness rooms, subject to policy terms.",
+          "watchOut": "Pools, hot tubs and fitness areas get extra scrutiny from insurers during underwriting."
+        },
+        {
+          "icon": "flame",
+          "situation": "A fire closes a wing of rooms",
+          "whatHappens": "A fire damages several rooms and you can't rent them for weeks.",
+          "coverage": ["Commercial property", "Business interruption"],
+          "answer": "Property may help cover the building, furnishings and equipment after covered fire damage. Business interruption may help replace lost room revenue while a covered loss interrupts operations.",
+          "watchOut": null
+        },
+        {
+          "icon": "lock",
+          "situation": "A guest's belongings are stolen from their room",
+          "whatHappens": "A guest reports jewellery stolen and asks you to pay.",
+          "coverage": ["Your liability, not your property policy"],
+          "answer": "Guest belongings are typically excluded from the operator's property policy. Under Ontario's Innkeepers Act, an innkeeper's liability for guest goods may be limited in specified circumstances.",
+          "watchOut": "The Act's protection depends on posting it properly, and has exceptions for neglect and items left for safekeeping."
+        },
+        {
+          "icon": "glass",
+          "situation": "A guest from your hotel bar causes harm",
+          "whatHappens": "A guest served at your on-site bar injures someone after leaving.",
+          "coverage": ["Liquor liability"],
+          "answer": "Where you serve alcohol under an AGCO licence, liquor liability may address certain claims tied to alcohol service, distinct from general liability.",
+          "watchOut": "General liability often excludes or limits liquor-related claims."
+        }
+      ]
+    },
+    "event-liability-insurance": {
+      "title": "Real event situations, and what may respond",
+      "scenarios": [
+        {
+          "icon": "user-exclamation",
+          "situation": "A guest trips on the dance floor",
+          "whatHappens": "At a wedding reception, a guest trips over a cable and is injured.",
+          "coverage": ["Third-party bodily injury"],
+          "answer": "Event liability may help respond to certain claims alleging guest injury during your event, such as trips, falls or crowd incidents, subject to policy terms.",
+          "watchOut": "The venue's own policy protects the venue, not you as the event host."
+        },
+        {
+          "icon": "tools",
+          "situation": "Setup damages the rented hall",
+          "whatHappens": "Your crew scrapes the venue's floors while setting up.",
+          "coverage": ["Property damage"],
+          "answer": "Coverage may help respond to certain claims for damage to rented venues or third-party equipment caused during setup, operation or teardown, subject to policy terms.",
+          "watchOut": null
+        },
+        {
+          "icon": "glass",
+          "situation": "Wine is served at your reception",
+          "whatHappens": "You're serving alcohol under a Special Occasion Permit and a guest causes harm.",
+          "coverage": ["Liquor liability (events)"],
+          "answer": "Event liquor coverage may address certain alcohol-related liability when you serve or permit alcohol at your event, distinct from ongoing premises coverage.",
+          "watchOut": null
+        },
+        {
+          "icon": "cloud-rain",
+          "situation": "Rain cancels your event",
+          "whatHappens": "A storm forces you to cancel and you've already paid deposits.",
+          "coverage": ["Not event liability"],
+          "answer": "Event liability addresses third-party injury and property-damage claims. It doesn't cover cancellation due to weather or low attendance.",
+          "watchOut": "Inflatables, rides and fireworks may also need specific endorsements or separate coverage."
+        }
+      ]
+    },
+    "retail-insurance": {
+      "title": "Real store situations, and what may respond",
+      "scenarios": [
+        {
+          "icon": "user-exclamation",
+          "situation": "A customer slips at your entrance",
+          "whatHappens": "In winter, a customer slips on tracked-in slush at your door.",
+          "coverage": ["Premises & customer liability"],
+          "answer": "Premises liability may help respond to certain customer injury claims on your premises, such as slips at entrances or aisle hazards, subject to policy terms.",
+          "watchOut": null
+        },
+        {
+          "icon": "lock",
+          "situation": "Your store is broken into overnight",
+          "whatHappens": "Thieves break in after hours and take stock and fixtures.",
+          "coverage": ["Property, stock & fixtures"],
+          "answer": "Property may help cover fixtures, equipment and stock against covered direct physical loss such as theft, subject to limits, deductibles and security conditions.",
+          "watchOut": "Theft coverage is often tied to alarms and after-hours security conditions. Employee theft is a separate crime question."
+        },
+        {
+          "icon": "alert-triangle",
+          "situation": "A product you sold injures a customer",
+          "whatHappens": "A customer says an item bought at your store caused an injury.",
+          "coverage": ["Products you sell"],
+          "answer": "Products liability may help address certain claims alleging injury from products you sell or distribute, including other manufacturers' brands in many cases.",
+          "watchOut": null
+        },
+        {
+          "icon": "flame",
+          "situation": "A fire closes you during your busy season",
+          "whatHappens": "A fire forces you to close before the holidays, when stock is at its peak.",
+          "coverage": ["Property", "Business income (optional)"],
+          "answer": "Property may help with covered damage. Where purchased, business income may help with lost income and continuing expenses during a temporary closure.",
+          "watchOut": "Peak-season stock can far exceed average values. Make sure your limits reflect it."
+        }
+      ]
+    },
+    "grocery-specialty-food-insurance": {
+      "title": "Real food retail situations, and what may respond",
+      "scenarios": [
+        {
+          "icon": "snowflake",
+          "situation": "Your walk-in cooler fails overnight",
+          "whatHappens": "A compressor fails and your refrigerated stock spoils.",
+          "coverage": ["Spoilage & refrigeration (optional)"],
+          "answer": "Where purchased, a spoilage or equipment-breakdown endorsement may address certain loss of perishable stock from mechanical failure, subject to limits and conditions.",
+          "watchOut": "Spoilage isn't automatic just because food became unusable. Base property usually doesn't cover it."
+        },
+        {
+          "icon": "zap",
+          "situation": "A power outage hits the whole street",
+          "whatHappens": "An off-site power failure lasts long enough to spoil your stock.",
+          "coverage": ["Utility interruption (separate trigger)"],
+          "answer": "Spoilage, equipment breakdown and utility interruption are distinct triggers on most programs. Off-premises power failure may need its own endorsement.",
+          "watchOut": null
+        },
+        {
+          "icon": "alert-triangle",
+          "situation": "A customer has an allergic reaction",
+          "whatHappens": "A customer says a bakery item triggered a serious allergic reaction.",
+          "coverage": ["Food products liability"],
+          "answer": "Products liability may help address certain claims alleging injury from food you sell or prepare for retail, including allergen and foodborne-illness allegations.",
+          "watchOut": "Product liability isn't the same as recall expense. Recall costs are a separate coverage."
+        },
+        {
+          "icon": "droplet",
+          "situation": "A shopper slips on a spill in an aisle",
+          "whatHappens": "A shopper falls on a spilled liquid near the produce section.",
+          "coverage": ["Customer premises liability"],
+          "answer": "Premises liability may help respond to certain customer injury claims, such as aisle spills, display hazards or parking-area injuries, subject to policy terms.",
+          "watchOut": null
+        }
+      ]
+    },
+    "convenience-store-insurance": {
+      "title": "Real c-store and gas bar situations, and what may respond",
+      "scenarios": [
+        {
+          "icon": "lock",
+          "situation": "Your store is robbed late at night",
+          "whatHappens": "An overnight hold-up takes cash from the register and safe.",
+          "coverage": ["Crime & hold-up"],
+          "answer": "Where purchased, crime coverage may address certain losses from robbery, theft or burglary, subject to limits and security conditions.",
+          "watchOut": "Coverage is often tied to documented security: alarms, cameras and safe-drop practices."
+        },
+        {
+          "icon": "droplet",
+          "situation": "A fuel tank leaks into the ground",
+          "whatHappens": "Your underground tank slowly leaks fuel into the soil.",
+          "coverage": ["Pollution liability"],
+          "answer": "Where purchased, pollution coverage may address certain claims arising from underground storage tanks or fuel dispensing equipment.",
+          "watchOut": "Tank contamination is typically separate from standard commercial property. Disclose whether you own, lease or operate the fuel equipment."
+        },
+        {
+          "icon": "user-exclamation",
+          "situation": "A customer slips at the pump island",
+          "whatHappens": "A customer falls on ice at the pumps.",
+          "coverage": ["General liability"],
+          "answer": "General liability may help respond to certain customer injury claims at entrances, pump islands or parking areas, subject to policy terms.",
+          "watchOut": null
+        },
+        {
+          "icon": "snowflake",
+          "situation": "Coolers fail and stock is lost",
+          "whatHappens": "Several coolers fail and inventory is damaged.",
+          "coverage": ["Commercial property"],
+          "answer": "Property may help cover coolers, shelving and inventory against covered causes of loss such as equipment breakdown, subject to policy terms and limits.",
+          "watchOut": null
+        }
+      ]
+    },
+    "cannabis-retail-insurance": {
+      "title": "Real cannabis store situations, and what may respond",
+      "scenarios": [
+        {
+          "icon": "user-exclamation",
+          "situation": "A customer slips in the ID-check line",
+          "whatHappens": "A customer falls on a wet floor while waiting to show ID.",
+          "coverage": ["Premises & general liability"],
+          "answer": "General liability may help respond to certain customer or visitor injury claims at your authorized store, subject to policy terms.",
+          "watchOut": "Your GL doesn't automatically meet every landlord or OCS insurance schedule. Compare the certificate to what's required."
+        },
+        {
+          "icon": "lock",
+          "situation": "Your store is broken into",
+          "whatHappens": "Thieves break in and take packaged inventory.",
+          "coverage": ["Property & cannabis stock", "Crime"],
+          "answer": "Property may help address loss to fixtures, security systems and packaged inventory, where the form allows. Theft, robbery and employee dishonesty need a deliberate crime review.",
+          "watchOut": "Don't assume \"theft is covered\". Cannabis retail needs both property and crime reviewed together."
+        },
+        {
+          "icon": "alert-triangle",
+          "situation": "A customer alleges harm from a product",
+          "whatHappens": "A customer says a product sold at your store made them ill.",
+          "coverage": ["Cannabis product liability"],
+          "answer": "Product liability may help respond to certain claims alleging harm from cannabis products sold at your store, subject to wording and cannabis restrictions.",
+          "watchOut": "Product liability doesn't include recall expenses."
+        },
+        {
+          "icon": "flame",
+          "situation": "A fire closes your store",
+          "whatHappens": "A covered fire forces you to suspend operations for weeks.",
+          "coverage": ["Business interruption"],
+          "answer": "Where purchased with property, business interruption may help replace lost income and continuing expenses after a covered physical loss.",
+          "watchOut": null
+        }
+      ]
+    },
+    "fitness-gym-insurance": {
+      "title": "Real gym situations, and what may respond",
+      "scenarios": [
+        {
+          "icon": "user-exclamation",
+          "situation": "A member trips over a loose cable",
+          "whatHappens": "A member trips over equipment cabling on the gym floor.",
+          "coverage": ["Premises & operations liability"],
+          "answer": "Premises liability may help respond to certain injury claims from premises conditions, such as slip hazards or equipment layout, subject to policy terms.",
+          "watchOut": null
+        },
+        {
+          "icon": "alert-triangle",
+          "situation": "A client is injured following a trainer's program",
+          "whatHappens": "A client is hurt and says the trainer's programming was unsafe.",
+          "coverage": ["Trainer & instruction liability"],
+          "answer": "Instruction liability may help address certain claims alleging negligent instruction, programming or supervision. It's distinct from general liability.",
+          "watchOut": "Not every participant injury is a premises claim. Coaching allegations often fall under professional or fitness liability."
+        },
+        {
+          "icon": "file-certificate",
+          "situation": "You rely on your member waiver",
+          "whatHappens": "A member is injured and you assume your signed waiver protects you.",
+          "coverage": ["Liability coverage (waivers don't replace it)"],
+          "answer": "Waivers may be part of risk management, but they don't replace insurance, don't prevent lawsuits and don't guarantee enforceability under Ontario law.",
+          "watchOut": null
+        },
+        {
+          "icon": "shield",
+          "situation": "A youth class raises a misconduct allegation",
+          "whatHappens": "A parent alleges misconduct by a staff member during a kids' program.",
+          "coverage": ["Abuse & misconduct (where available)"],
+          "answer": "Where available, specialized coverage may address certain claims alleging abuse or misconduct by staff or volunteers, subject to wording and screening review.",
+          "watchOut": "This isn't automatic on general liability. Youth programs need it reviewed separately."
+        }
+      ]
+    },
+    "salon-barber-insurance": {
+      "title": "Real salon and barber situations, and what may respond",
+      "scenarios": [
+        {
+          "icon": "alert-triangle",
+          "situation": "A colour service causes a reaction",
+          "whatHappens": "A client has a burn or allergic reaction after a chemical treatment.",
+          "coverage": ["Professional / treatment liability"],
+          "answer": "Treatment liability may help respond to certain claims alleging injury, burns or allergic reaction from services you perform, subject to policy terms.",
+          "watchOut": "Disclose your full service menu. Nails, waxing, laser or medical aesthetics must be disclosed, not assumed."
+        },
+        {
+          "icon": "droplet",
+          "situation": "A client slips by the wash station",
+          "whatHappens": "A client slips on a wet floor near the sinks.",
+          "coverage": ["General liability"],
+          "answer": "General liability may help respond to certain premises injury claims in reception and service areas, such as slip-and-fall, subject to policy terms.",
+          "watchOut": null
+        },
+        {
+          "icon": "user-exclamation",
+          "situation": "A booth renter's client is hurt",
+          "whatHappens": "A client of a chair renter is injured and the claim names your salon.",
+          "coverage": ["Booth renters' own coverage"],
+          "answer": "Chair or booth renters are often treated as independent businesses that need their own liability coverage. They're not automatically covered under your policy.",
+          "watchOut": null
+        },
+        {
+          "icon": "alert-triangle",
+          "situation": "A product you sold irritates a client's skin",
+          "whatHappens": "A client reacts to a retail product bought at your salon.",
+          "coverage": ["Product liability"],
+          "answer": "Product liability may help respond to certain claims alleging reaction or injury from retail products you sell or recommend, subject to policy terms.",
+          "watchOut": null
+        }
+      ]
+    },
+    "food-truck-insurance": {
+      "title": "Real food truck situations, and what may respond",
+      "scenarios": [
+        {
+          "icon": "flame",
+          "situation": "A customer is scalded at your window",
+          "whatHappens": "A customer is burned by a hot drink at a festival.",
+          "coverage": ["General liability"],
+          "answer": "General liability may help respond to certain customer injury claims from your food-service operations at events and service locations, subject to policy terms.",
+          "watchOut": "Event organizers often require certificates with specific limits or additional-insured status. Check before the event."
+        },
+        {
+          "icon": "truck",
+          "situation": "Your truck is in a collision on the way to an event",
+          "whatHappens": "Your food truck is in an accident on the road.",
+          "coverage": ["Commercial auto"],
+          "answer": "Commercial auto may help with automobile liability and, where purchased, physical damage for the truck, separate from your food-service liability.",
+          "watchOut": "If a personal vehicle tows your trailer for business, disclose it. Don't assume a personal policy fits."
+        },
+        {
+          "icon": "tools",
+          "situation": "A fryer fire damages your equipment",
+          "whatHappens": "A grease fire damages your fryer and generator.",
+          "coverage": ["Equipment coverage"],
+          "answer": "Equipment coverage may help with cooking equipment, refrigeration, generators and POS systems, subject to how equipment is scheduled.",
+          "watchOut": "Your commercial auto policy doesn't automatically cover the kitchen equipment inside the truck."
+        },
+        {
+          "icon": "alert-triangle",
+          "situation": "A customer gets sick after eating",
+          "whatHappens": "A customer says food from your truck made them ill.",
+          "coverage": ["Product liability"],
+          "answer": "Product liability may help respond to certain claims alleging illness or injury from food you prepared or sold, subject to policy terms.",
+          "watchOut": null
+        }
+      ]
+    },
+    "small-business-insurance": {
+      "title": "Real small business situations, and what may respond",
+      "scenarios": [
+        {
+          "icon": "user-exclamation",
+          "situation": "A customer slips in your shop",
+          "whatHappens": "A visitor slips on a wet floor and is injured.",
+          "coverage": ["General liability"],
+          "answer": "General liability may help respond to certain third-party injury and property-damage claims from your operations or premises, subject to policy terms.",
+          "watchOut": "GL doesn't replace professional liability for advice errors, cyber for data breaches, or property for your own equipment."
+        },
+        {
+          "icon": "lock",
+          "situation": "Your equipment is stolen",
+          "whatHappens": "Thieves take laptops and inventory from your office.",
+          "coverage": ["Commercial property"],
+          "answer": "Property may help cover equipment, inventory, furniture and leasehold improvements against covered loss, subject to limits and deductibles.",
+          "watchOut": null
+        },
+        {
+          "icon": "truck",
+          "situation": "An employee crashes while making a delivery",
+          "whatHappens": "A staff member has an accident while running a delivery in their own car.",
+          "coverage": ["Commercial auto", "Hired & non-owned auto"],
+          "answer": "Businesses that own or regularly use vehicles for deliveries or client visits may need commercial auto or hired and non-owned auto coverage.",
+          "watchOut": null
+        },
+        {
+          "icon": "shield",
+          "situation": "Customer data is breached",
+          "whatHappens": "Your point-of-sale system is hacked and customer card data is exposed.",
+          "coverage": ["Cyber (added where needed)"],
+          "answer": "Customer records, e-commerce and POS systems create cyber and privacy exposure that general liability may not address. Cyber coverage is often added when operations warrant it.",
+          "watchOut": null
+        }
+      ]
+    }
+  }
+}
