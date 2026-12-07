@@ -3905,12 +3905,21 @@
   animation: wow-draw 700ms ease-out 520ms forwards;
 }
 
-/* Homepage skyline: one rise, clipped at the ground line. */
+/* Homepage skyline: one rise, clipped at the ground line.
+   The group is anchored to the hero bottom and scaled to the larger of
+   the hero height and a 16:9 frame of the hero width, so a taller or
+   wider hero grows the buildings upward instead of opening a gap. */
+.skyline-scene {
+  container-type: size;
+}
+
 .skyline-clip {
   position: absolute;
-  top: 0;
+  bottom: -6px;
   left: 0;
   width: 100%;
+  height: 100%;
+  height: max(100cqh, calc(100cqw * 720 / 1280));
   overflow: hidden;
 }
 

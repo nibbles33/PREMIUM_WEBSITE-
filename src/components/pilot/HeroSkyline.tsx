@@ -1,8 +1,6 @@
 import Image from "next/image";
 import layout from "../../../public/images/hero-skyline/layout.json";
 
-const GROUND_LINE = layout.groundLinePctFromTop;
-
 const DIMENSIONS: Record<string, { width: number; height: number }> = {
   "building-a0.webp": { width: 209, height: 976 },
   "building-a1.webp": { width: 218, height: 828 },
@@ -37,14 +35,9 @@ export default function HeroSkyline() {
         sizes="100vw"
         className="object-cover object-center"
       />
-      <div
-        className="skyline-clip"
-        style={{ height: `${GROUND_LINE}%` }}
-      >
+      <div className="skyline-clip">
         {layout.buildings.map((building) => {
           const size = DIMENSIONS[building.file];
-          const heightPct = (building.heightPctOfHero / GROUND_LINE) * 100;
-          const bottomPct = (-building.groundOffsetPct / GROUND_LINE) * 100;
           return (
             <span
               key={building.file}
@@ -53,8 +46,8 @@ export default function HeroSkyline() {
               }`}
               style={{
                 left: `${building.centerXPct}%`,
-                height: `${heightPct}%`,
-                bottom: `${bottomPct}%`,
+                height: `${building.heightPctOfHero}%`,
+                bottom: `${-building.groundOffsetPct}%`,
                 animationDelay: `${building.delayMs}ms`,
                 filter: `brightness(${building.brightness}) blur(${building.blurPx}px)`,
               }}
