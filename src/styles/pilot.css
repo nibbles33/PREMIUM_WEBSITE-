@@ -1118,7 +1118,18 @@
   outline-offset: 3px;
 }
 
-/* Outlined quote button on the slate commercial explorer panel */
+/* Industry picker panel. Charcoal is the brand token (same as Why Premium);
+   tiles sit one step lighter, still mixed from that token. */
+.pilot-industry-tile {
+  background-color: color-mix(in srgb, var(--brand-charcoal) 80%, white);
+  border-color: color-mix(in srgb, white 18%, transparent);
+}
+
+.pilot-industry-icon {
+  background-color: color-mix(in srgb, var(--brand-charcoal) 90%, white);
+}
+
+/* Outlined quote button on the commercial explorer panel */
 .pilot-slate-quote-btn.pilot-btn-secondary {
   color: #fff;
   border-color: rgba(255, 255, 255, 0.78);

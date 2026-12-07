@@ -488,7 +488,7 @@ export default function CommercialIndustryExplorer({
           id={`${baseId}-panel`}
           role="tabpanel"
           aria-labelledby={`${baseId}-tab-${active.id}`}
-          className={`mt-4 overflow-hidden rounded-2xl border-t-[3px] border-gold bg-[#405164] shadow-[0_18px_48px_rgba(0,0,0,0.28)] ${
+          className={`mt-4 overflow-hidden rounded-2xl border-t-[3px] border-gold bg-charcoal shadow-[0_18px_48px_rgba(0,0,0,0.28)] ${
             panelVisible ? "opacity-100" : "opacity-0"
           }`}
           style={panelStyle}
@@ -534,7 +534,7 @@ export default function CommercialIndustryExplorer({
               ) : null}
             </div>
 
-            <div className="flex min-w-0 flex-col bg-[linear-gradient(165deg,#425468_0%,#3a4b5d_100%)] p-5 sm:p-7 lg:p-8">
+            <div className="flex min-w-0 flex-col bg-charcoal p-5 sm:p-7 lg:p-8">
               <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-[#e4c558]">
                 Industry
               </p>
@@ -558,9 +558,9 @@ export default function CommercialIndustryExplorer({
                         )}
                         data-track-category-id={active.id}
                         data-track-surface={surface}
-                        className="group flex h-full min-h-11 items-center gap-2.5 rounded-xl border border-white/18 bg-[#536377] px-3 py-2.5 text-left transition-[border-color,background-color,box-shadow] duration-200 hover:border-[#e4c558]/80 hover:bg-[#5d6f84] hover:shadow-[0_8px_18px_rgba(0,0,0,0.18)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e4c558] motion-reduce:transition-none"
+                        className="pilot-industry-tile group flex h-full min-h-11 items-center gap-2.5 rounded-xl border px-3 py-2.5 text-left transition-[border-color,background-color,box-shadow] duration-200 hover:border-[#e4c558]/80 hover:bg-[color-mix(in_srgb,var(--brand-charcoal)_70%,white)] hover:shadow-[0_8px_18px_rgba(0,0,0,0.18)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e4c558] motion-reduce:transition-none"
                       >
-                        <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#45566a] text-[#e4c558]">
+                        <span className="pilot-industry-icon inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[#e4c558]">
                           <Icon
                             className="h-4 w-4"
                             strokeWidth={1.75}
