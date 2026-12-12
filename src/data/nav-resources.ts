@@ -39,6 +39,7 @@ export const resourcesNavGroups: NavGroup[] = [
     id: "learn",
     title: "Learn",
     links: [
+      { label: "Business Insurance Guides", href: "/guides/" },
       { label: "Resources & Articles", href: "/resources/" },
       { label: "Newsletter", href: "/newsletter/" },
     ],

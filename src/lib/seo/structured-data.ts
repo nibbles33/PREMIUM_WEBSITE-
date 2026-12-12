@@ -383,3 +383,42 @@ export function collectionPageStructuredData(input: {
     "@graph": graph,
   };
 }
+
+/** Article + breadcrumb + FAQ graph for a commercial insurance guide. */
+export function guideStructuredData(input: {
+  slug: string;
+  title: string;
+  description: string;
+  datePublished: string;
+  dateModified: string;
+  faqs: FaqItem[];
+}) {
+  const path = `/guides/${input.slug}/`;
+  const faq = faqPageSchema(input.faqs);
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": `${absoluteUrl(path)}#article`,
+        headline: input.title,
+        description: input.description,
+        url: absoluteUrl(path),
+        mainEntityOfPage: absoluteUrl(path),
+        datePublished: input.datePublished,
+        dateModified: input.dateModified,
+        inLanguage: "en-CA",
+        author: { "@id": `${SITE_ORIGIN}/#brokerage` },
+        publisher: { "@id": `${SITE_ORIGIN}/#brokerage` },
+        isPartOf: { "@id": `${SITE_ORIGIN}/#website` },
+      },
+      brokerageLocalBusiness(),
+      breadcrumbList([
+        { name: "Home", path: "/" },
+        { name: "Guides", path: "/guides/" },
+        { name: input.title, path },
+      ]),
+      ...(faq ? [faq] : []),
+    ],
+  };
+}

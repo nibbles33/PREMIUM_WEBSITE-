@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { getOpenJobs } from "@/data/jobs";
 import { getAllProductPageSlugs } from "@/data/product-pages";
 import { SITE_ORIGIN } from "@/lib/seo";
+import { GUIDES } from "@/data/guides";
 
 const BASE_URL = SITE_ORIGIN;
 
@@ -98,6 +99,7 @@ const staticRoutes = [
   "/careers/",
   "/resources/",
   "/newsletter/",
+  "/guides/",
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -106,6 +108,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...new Set([
       ...staticRoutes,
       ...getAllProductPageSlugs().map((slug) => `/${slug}/`),
+      ...GUIDES.map((guide) => `/guides/${guide.slug}/`),
     ]),
   ];
 

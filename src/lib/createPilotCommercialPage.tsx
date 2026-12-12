@@ -12,11 +12,14 @@ import {
 import { industryPages } from "@/data/commercial-industries";
 import { getProductPage } from "@/data/product-pages";
 import { buildPageMetadata } from "@/lib/seo";
+import { guidesLinkingTo } from "@/data/guides";
+import RelatedGuidesSection from "@/components/seo/RelatedGuidesSection";
+import WindsorEssexBusinessSection from "@/components/seo/WindsorEssexBusinessSection";
 
 const hubMetadata: Metadata = buildPageMetadata({
-  title: "Commercial Insurance in Windsor | Premium Insurance Brokers",
+  title: "Commercial & Business Insurance in Windsor, ON | Premium Insurance Brokers",
   description:
-    "Commercial and business insurance for Windsor-Essex and Ontario operators. Explore industry coverage with an independent brokerage — then talk to a licensed broker.",
+    "Business insurance for Windsor-Essex companies: liability, property, commercial auto, trucking, contractors and more. A local licensed broker compares 40+ insurers for you.",
   path: "/commercial-insurance/",
 });
 
@@ -110,6 +113,14 @@ export function createPilotCommercialPageExports(slug: string) {
           skipHero
           skipHeader
           afterHero={<ProductScenarios slug={slug} />}
+          beforeFaq={
+            <>
+              {slug === "commercial-insurance" ? (
+                <WindsorEssexBusinessSection />
+              ) : null}
+              <RelatedGuidesSection guides={guidesLinkingTo(`/${slug}/`)} />
+            </>
+          }
         />
       </>
     );

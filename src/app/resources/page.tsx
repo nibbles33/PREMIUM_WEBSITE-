@@ -3,6 +3,7 @@ import { buildPageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import {
   ArrowRight,
+  BookOpen,
   CreditCard,
   FileText,
   Mail,
@@ -23,6 +24,12 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 const resourceCards = [
+  {
+    title: "Business Insurance Guides",
+    description: "Plain-language guides on trucking, commercial auto, contractor insurance, surety bonds and small business coverage.",
+    href: "/guides/",
+    icon: BookOpen,
+  },
   {
     title: "Claims",
     description: "Report a loss, find your carrier's claims contact, and understand first steps.",
@@ -77,6 +84,7 @@ const resourcesJsonLd = collectionPageStructuredData({
     { name: "Resources", path: "/resources/" },
   ],
   itemListElement: [
+    { name: "Business Insurance Guides", path: "/guides/" },
     { name: "Claims", path: "/claims/" },
     { name: "Make a Payment", path: "/payment/" },
     { name: "Compliance", path: "/compliance/" },
