@@ -1,18 +1,13 @@
 import Link from "next/link";
-import {
-  CARRIER_FAQ_QUESTION,
-  carrierNetworkSentence,
-  publicPartnerCountRounded,
-} from "@/data/partners";
+import { homepageFaqItems } from "@/data/homepage-faq";
 
 /**
- * Homepage FAQ. The carrier sentence stays under the logo strip;
- * this section holds the question so it is not repeated there.
- * The matching FAQPage schema is emitted from homepageStructuredData.
+ * Homepage FAQ. Questions and answers come from homepageFaqItems so the
+ * visible text and the FAQPage schema (homepageStructuredData) always match.
+ * Answers are plain, crawlable text (no accordion).
  */
 export default function PilotHomeFaq() {
-  const count = publicPartnerCountRounded();
-  const sentence = carrierNetworkSentence(count);
+  const items = homepageFaqItems();
 
   return (
     <section
@@ -26,18 +21,29 @@ export default function PilotHomeFaq() {
         >
           Questions
         </h2>
-        <h3 className="mt-3 text-[1.35rem] font-medium tracking-[-0.02em] text-white sm:text-[1.6rem]">
-          {CARRIER_FAQ_QUESTION}
-        </h3>
-        <p className="mt-3 text-[15px] leading-relaxed text-white/85 sm:text-base">
-          {sentence}{" "}
-          <Link
-            href="/partners/"
-            className="font-medium text-gold underline decoration-gold/40 underline-offset-2 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
-          >
-            See the full list on our Partners page.
-          </Link>
-        </p>
+        <dl className="mt-3 divide-y divide-white/10">
+          {items.map((item) => (
+            <div key={item.question} className="py-6 first:pt-3 last:pb-0">
+              <dt className="text-[1.2rem] font-medium tracking-[-0.02em] text-white sm:text-[1.4rem]">
+                {item.question}
+              </dt>
+              <dd className="mt-3 text-[15px] leading-relaxed text-white/85 sm:text-base">
+                {item.answer}
+                {item.link ? (
+                  <>
+                    {" "}
+                    <Link
+                      href={item.link.href}
+                      className="font-medium text-gold underline decoration-gold/40 underline-offset-2 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+                    >
+                      {item.link.label}
+                    </Link>
+                  </>
+                ) : null}
+              </dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   );

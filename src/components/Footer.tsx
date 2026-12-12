@@ -205,6 +205,10 @@ export default function Footer() {
             <span className="hidden text-white/25 sm:inline" aria-hidden>
               |
             </span>
+            <span>Mon–Fri 9 a.m.–5 p.m.</span>
+            <span className="hidden text-white/25 sm:inline" aria-hidden>
+              |
+            </span>
             <button
               type="button"
               onClick={() => openCookiePreferencesEvent()}

@@ -32,7 +32,7 @@ export default async function PilotHomePage() {
       <Header />
       <main className="wow-scope">
         <PilotHomeHero />
-        <PilotAuthorityStrip />
+        <PilotAuthorityStrip ratingResult={googleRating} />
         <PilotCarrierMarquee />
         <PilotPersonalFilmstrip autoCarouselSrc={autoCarouselSrc} />
         <CommercialIndustryExplorer surface="homepage" />

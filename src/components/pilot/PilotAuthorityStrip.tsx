@@ -1,6 +1,7 @@
 import Link from "next/link";
 import CountUpStat from "@/components/CountUpStat";
 import { HOMEPAGE_AUTHORITY } from "@/data/homepage-authority";
+import type { GooglePlaceRatingResult } from "@/lib/google/places";
 
 const VALUE_CLASS =
   "text-[36px] font-medium leading-none tracking-[-0.04em] text-gold lg:text-[52px]";
@@ -14,13 +15,24 @@ const CELL_CLASS =
  * Continuous proof strip — Google live proof replaces the oversized Oracle cell.
  * Oracle RMS remains in hero / Windsor story / company identity.
  *
- * The Google cell shows the published profile figure: 4.7 from 82 reviews.
+ * The Google cell shows the live Places rating and count when available, so it
+ * always matches the reviews section further down the page. If the Places
+ * request fails it falls back to the owner-published profile figure.
  *
  * Note: "50+ Insurance Carriers" is intentionally NOT shown until owner confirms
  * the claim (repo currently lists 43 unique partners in allPartners).
  */
-export default function PilotAuthorityStrip() {
+export default function PilotAuthorityStrip({
+  ratingResult,
+}: {
+  ratingResult?: GooglePlaceRatingResult;
+}) {
   const { clients, awards, google } = HOMEPAGE_AUTHORITY;
+  const isLive = ratingResult?.status === "live";
+  const rating = isLive ? ratingResult.rating : google.baselineRating;
+  const reviewCount = isLive
+    ? ratingResult.reviewCount
+    : google.baselineReviewCount;
 
   return (
     <section
@@ -50,12 +62,14 @@ export default function PilotAuthorityStrip() {
 
           <li className={`${CELL_CLASS} border-l border-t border-white/10 lg:border-t-0`}>
             <div className={`flex items-baseline gap-1.5 ${VALUE_CLASS}`}>
-              <CountUpStat value={4.7} decimals={1} />
+              <CountUpStat value={Number(rating.toFixed(1))} decimals={1} />
               <span className="text-[22px] leading-none text-gold lg:text-[28px]" aria-hidden>
                 ★
               </span>
             </div>
-            <p className={LABEL_CLASS}>Google rating · 82 reviews</p>
+            <p className={LABEL_CLASS}>
+              Google rating · {reviewCount.toLocaleString("en-CA")} reviews
+            </p>
             <Link
               href={google.shareUrl}
               target="_blank"

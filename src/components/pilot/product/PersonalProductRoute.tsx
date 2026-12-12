@@ -3,6 +3,8 @@ import PilotProductPage from "@/components/pilot/product/PilotProductPage";
 import ProductHeroStatic from "@/components/pilot/product/ProductHeroStatic";
 import ProductScenarios from "@/components/pilot/product/ProductScenarios";
 import { getPilotPersonalConfig } from "@/data/pilot-personal-registry";
+import { getLocalCommunities } from "@/data/local-communities";
+import LocalCommunitiesSection from "@/components/seo/LocalCommunitiesSection";
 import {
   resolveFullbleedHeroAsset,
   resolveImageSlot,
@@ -24,6 +26,7 @@ export default function PersonalProductRoute({ slug }: PersonalProductRouteProps
     fullbleedHeroSrc: hero?.src,
     fullbleedHeroAlt: hero?.alt,
   };
+  const communities = getLocalCommunities(slug);
   return (
     <>
       <Header />
@@ -33,6 +36,9 @@ export default function PersonalProductRoute({ slug }: PersonalProductRouteProps
         skipHero
         skipHeader
         afterHero={<ProductScenarios slug={slug} />}
+        beforeFaq={
+          communities ? <LocalCommunitiesSection content={communities} /> : null
+        }
       />
     </>
   );
