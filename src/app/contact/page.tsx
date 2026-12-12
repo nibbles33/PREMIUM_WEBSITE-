@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { buildPageMetadata } from "@/lib/seo";
 import Link from "next/link";
-import { Mail, MapPin, Phone } from "lucide-react";
+import { Clock, Mail, MapPin, Phone } from "lucide-react";
+import { OPENING_HOURS_DISPLAY } from "@/data/business-hours";
 import ContactForm from "@/components/ContactForm";
 import OfficeMap from "@/components/contact/OfficeMap";
 import Header from "@/components/Header";
@@ -147,6 +148,26 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
                         >
                           info@premiumib.com
                         </a>
+                      </div>
+                    </li>
+                    <li className="flex gap-3">
+                      <Clock
+                        className="mt-0.5 h-5 w-5 shrink-0 text-gold-dark"
+                        strokeWidth={1.5}
+                        aria-hidden
+                      />
+                      <div>
+                        <p className="text-[12px] font-medium uppercase tracking-[0.08em] text-secondary">
+                          Office hours
+                        </p>
+                        <dl className="mt-0.5 text-[15px] leading-snug text-charcoal">
+                          {OPENING_HOURS_DISPLAY.map((row) => (
+                            <div key={row.label} className="flex flex-wrap gap-x-2">
+                              <dt>{row.label}:</dt>
+                              <dd>{row.value}</dd>
+                            </div>
+                          ))}
+                        </dl>
                       </div>
                     </li>
                   </ul>

@@ -11,10 +11,14 @@ import AutoRelatedProducts from "@/components/pilot/auto/AutoRelatedProducts";
 import PremiumProductFAQ from "@/components/pilot/auto/PremiumProductFAQ";
 import RevealOnScroll from "@/components/RevealOnScroll";
 import { autoFaqItems } from "@/data/pilot-auto";
+import { getLocalCommunities } from "@/data/local-communities";
+import LocalCommunitiesSection from "@/components/seo/LocalCommunitiesSection";
 import { serviceStructuredData } from "@/lib/seo/structured-data";
 
 const AUTO_PAGE_DESCRIPTION =
   "Windsor car and auto insurance from an independent Ontario broker. Liability, DCPD, accident benefits, and optional collision and comprehensive.";
+
+const autoCommunities = getLocalCommunities("auto-insurance");
 
 const jsonLd = serviceStructuredData({
   serviceName: "Auto Insurance",
@@ -94,6 +98,9 @@ export default function PilotAutoPage({
         <AutoCoverageExplorer />
         <AutoBrokerStory />
         <AutoRelatedProducts />
+        {autoCommunities ? (
+          <LocalCommunitiesSection content={autoCommunities} />
+        ) : null}
         <PremiumProductFAQ
           title="Auto insurance FAQ"
           intro="Straight answers to common Ontario auto insurance questions."

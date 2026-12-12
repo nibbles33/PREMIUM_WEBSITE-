@@ -29,6 +29,8 @@ type PilotProductPageProps = {
   skipHeader?: boolean;
   /** Server-rendered block placed directly after the hero and before What's covered. */
   afterHero?: ReactNode;
+  /** Optional server-rendered section placed directly above the FAQ. */
+  beforeFaq?: ReactNode;
 };
 
 export default function PilotProductPage({
@@ -36,6 +38,7 @@ export default function PilotProductPage({
   skipHero = false,
   skipHeader = false,
   afterHero = null,
+  beforeFaq = null,
 }: PilotProductPageProps) {
   const copy = presentHeroCopy(source);
   const config = { ...source, ...copy };
@@ -141,6 +144,7 @@ export default function PilotProductPage({
             autoPhotoSrc={config.relatedAutoPhotoSrc}
           />
         ) : null}
+        {beforeFaq}
         {config.faqItems.length > 0 ? (
           <PremiumProductFAQ
             title={config.faqTitle}

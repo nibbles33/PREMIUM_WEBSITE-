@@ -1,8 +1,7 @@
-import {
-  CARRIER_FAQ_QUESTION,
-  carrierFaqAnswer,
-  publicPartnerCountRounded,
-} from "@/data/partners";
+import { homepageFaqItems } from "@/data/homepage-faq";
+import { openingHoursSpecification } from "@/data/business-hours";
+import { ESSEX_COUNTY_COMMUNITY_NAMES } from "@/data/local-communities";
+import { HOMEPAGE_AUTHORITY } from "@/data/homepage-authority";
 import { SITE_ORIGIN } from "@/lib/seo";
 import { businessNavCategories } from "@/data/nav-business";
 import { agricultureNavLinks } from "@/data/nav-agriculture";
@@ -24,6 +23,21 @@ const SOCIAL_PROFILES = [
   "https://www.facebook.com/premiumibwindsor",
   "https://www.instagram.com/premiuminsurancebrokers",
 ] as const;
+
+/** Google Maps listing for the verified Google Business Profile (by Place ID). */
+const GOOGLE_MAPS_URL = `https://www.google.com/maps/place/?q=place_id:${HOMEPAGE_AUTHORITY.google.placeId}`;
+
+/** Region plus each Windsor-Essex community, as schema.org places. */
+function serviceAreas() {
+  return [
+    { "@type": "AdministrativeArea", name: "Windsor-Essex" },
+    ...ESSEX_COUNTY_COMMUNITY_NAMES.map((name) => ({
+      "@type": "City",
+      name: `${name}, Ontario`,
+    })),
+    { "@type": "AdministrativeArea", name: "Ontario" },
+  ];
+}
 
 export type BreadcrumbCrumb = {
   name: string;
@@ -54,10 +68,9 @@ export function brokerageLocalBusiness() {
       postalCode: BROKERAGE_POSTAL,
       addressCountry: BROKERAGE_COUNTRY,
     },
-    areaServed: {
-      "@type": "AdministrativeArea",
-      name: "Windsor-Essex",
-    },
+    areaServed: serviceAreas(),
+    openingHoursSpecification: openingHoursSpecification(),
+    hasMap: GOOGLE_MAPS_URL,
     parentOrganization: {
       "@type": "Organization",
       name: PARENT_ORG_NAME,
@@ -104,12 +117,9 @@ export function websiteSchema() {
 }
 
 export function homepageStructuredData() {
-  const faq = faqPageSchema([
-    {
-      question: CARRIER_FAQ_QUESTION,
-      answer: carrierFaqAnswer(publicPartnerCountRounded()),
-    },
-  ]);
+  const faq = faqPageSchema(
+    homepageFaqItems().map(({ question, answer }) => ({ question, answer })),
+  );
   return {
     "@context": "https://schema.org",
     "@graph": [
