@@ -34,6 +34,7 @@ const resourceLinks = [
   { label: "Claims", href: "/claims/" },
   { label: "Make a Payment", href: "/payment/" },
   { label: "Resources", href: "/resources/" },
+  { label: "Business Guides", href: "/guides/" },
   { label: "Newsletter", href: "/newsletter/" },
   { label: "Compliance", href: "/compliance/" },
   { label: "Privacy Policy", href: "/privacy-policy/" },
