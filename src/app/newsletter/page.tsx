@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { buildPageMetadata } from "@/lib/seo";
 import Header from "@/components/Header";
+import NewsletterSignup from "@/components/newsletter/NewsletterSignup";
 import RevealOnScroll from "@/components/RevealOnScroll";
 
 export const metadata: Metadata = buildPageMetadata({
@@ -47,6 +48,23 @@ export default function NewsletterPage() {
         </section>
 
         <section className="border-b border-border bg-white py-14 sm:py-16">
+          <div className="mx-auto max-w-xl px-4 sm:px-6 lg:px-8">
+            <RevealOnScroll>
+              <h2 className="text-xl font-medium text-charcoal">
+                Subscribe
+              </h2>
+              <p className="mt-3 text-[15px] leading-relaxed text-secondary">
+                Leave your email and we will send the newsletter when there is
+                something worth sharing.
+              </p>
+              <div className="mt-6">
+                <NewsletterSignup />
+              </div>
+            </RevealOnScroll>
+          </div>
+        </section>
+
+        <section className="border-b border-border bg-offwhite py-14 sm:py-16">
           <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
             <RevealOnScroll>
               <h2 className="text-xl font-medium text-charcoal">

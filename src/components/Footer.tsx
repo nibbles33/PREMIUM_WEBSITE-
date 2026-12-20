@@ -35,7 +35,7 @@ const resourceLinks = [
   { label: "Make a Payment", href: "/payment/" },
   { label: "Resources", href: "/resources/" },
   { label: "Business Guides", href: "/guides/" },
-  { label: "Newsletter", href: "/newsletter/" },
+  { label: "Subscribe to our newsletter", href: "/newsletter/" },
   { label: "Compliance", href: "/compliance/" },
   { label: "Privacy Policy", href: "/privacy-policy/" },
 ] as const;
