@@ -190,6 +190,12 @@ export default function Header() {
               <span className="hidden text-right xl:inline">
                 3063 Dougall Ave, Windsor, ON N9E 1S3
               </span>
+              <span className="hidden text-[#D0AD26]/40 xl:inline" aria-hidden>
+                ·
+              </span>
+              <span className="hidden text-right xl:inline">
+                Mon–Fri 9 a.m.–5 p.m.
+              </span>
             </div>
           </div>
         </div>

@@ -120,7 +120,7 @@ export const cannabisIndustryPages: CannabisIndustryPage[] = [
       {
         title: "OCS contractual insurance vs statutory insurance",
         description:
-          "The Cannabis Licence Act and O. Reg. 468/18 do not impose a statutory minimum insurance dollar limit. Separately, OCS retailer agreements commonly require commercial general liability of at least $5 million per occurrence, with specified coverages and OCS named as an additional insured, before wholesale ordering — confirm the current agreement and certificate form rather than assuming every policy automatically matches.",
+          "Ontario's cannabis retail rules do not set a minimum insurance amount. Separately, OCS retailer agreements commonly require commercial general liability of at least $5 million per occurrence, with specified coverages and OCS named as an additional insured, before wholesale ordering — confirm the current agreement and certificate form rather than assuming every policy automatically matches.",
       },
       {
         title: "Security systems and underwriting conditions",
@@ -163,7 +163,7 @@ export const cannabisIndustryPages: CannabisIndustryPage[] = [
       {
         question: "Does AGCO require a minimum insurance limit?",
         answer:
-          "AGCO licensing and Registrar’s Standards regulate retail operations (including security and storage). The Cannabis Licence Act and O. Reg. 468/18 do not impose a statutory minimum insurance dollar limit. Treat licensing separately from insurance contracts and confirm any insurer or counterparty requirements with your broker.",
+          "AGCO licensing and Registrar’s Standards regulate retail operations (including security and storage). Ontario's cannabis retail rules do not set a minimum insurance amount. Treat licensing separately from insurance contracts and confirm any insurer or counterparty requirements with your broker.",
       },
       {
         question: "What is the OCS insurance requirement?",
