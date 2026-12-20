@@ -1,5 +1,9 @@
 /** Alt text for public/images/heroes/<slug>.webp. Travels with that file. */
 export const HERO_PHOTO_ALT: Record<string, string> = {
+  "vending-machine-insurance": "Route driver restocking a snack vending machine in an office hallway",
+  "marketing-agency-insurance": "Two people reviewing a campaign layout on a large monitor in a small agency studio",
+  "dj-music-studio-insurance": "DJ setting up decks and speakers at a wedding venue before guests arrive",
+  "martial-arts-mma-insurance": "Instructor coaching two students sparring on mats in a martial arts gym",
   "auto-insurance": "Grey SUV driving along a two-lane country road at sunset",
   "commercial-property-insurance": "Modern single-storey commercial building with lit windows at dusk",
   "condo-insurance": "Condo living room with floor-to-ceiling windows overlooking a city skyline at sunset",

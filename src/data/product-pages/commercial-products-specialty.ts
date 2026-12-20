@@ -805,6 +805,7 @@ export const commercialProductHospitalityPages: ProductPageContent[] = [
       { label: "Event Liability", href: "/event-liability-insurance/" },
       { label: "Small Business Insurance", href: "/small-business-insurance/" },
       { label: "Salon & Barber Insurance", href: "/salon-barber-insurance/" },
+      { label: "Martial Arts & MMA", href: "/martial-arts-mma-insurance/" },
     ],
     faqTitle: "Fitness & gym FAQ",
     faqItems: [
@@ -1497,6 +1498,7 @@ export const commercialProductSpecialtyPages: ProductPageContent[] = [
       { label: "Liquor Liability", href: "/liquor-liability-insurance/" },
       { label: "Non-Profit Insurance", href: "/non-profit-insurance/" },
       { label: "Restaurant Insurance", href: "/restaurant-insurance/" },
+      { label: "DJ & Music Studio", href: "/dj-music-studio-insurance/" },
     ],
     faqTitle: "Event liability FAQ",
     faqItems: [

@@ -58,6 +58,11 @@ export const BATCH_B_PRODUCT_SLUGS = [
   "tow-truck-insurance",
   "commercial-umbrella-insurance",
   "equipment-breakdown-insurance",
+  // December 2026 additions
+  "vending-machine-insurance",
+  "marketing-agency-insurance",
+  "dj-music-studio-insurance",
+  "martial-arts-mma-insurance",
 ] as const;
 
 /** Batch C — specialty / agriculture */
