@@ -63,6 +63,7 @@ export const businessNavCategories: BusinessNavCategory[] = [
       { label: "Restaurants", href: "/restaurant-insurance/" },
       { label: "Food Truck / Trailer", href: "/food-truck-insurance/" },
       { label: "Hotel / Motel", href: "/hotel-motel-insurance/" },
+      { label: "Banquet Halls", href: "/banquet-hall-insurance/" },
       { label: "Liquor Liability", href: "/liquor-liability-insurance/" },
     ],
   },

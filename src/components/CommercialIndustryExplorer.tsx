@@ -38,6 +38,7 @@ import {
   Lock,
   Megaphone,
   Mountain,
+  PartyPopper,
   Music,
   Package,
   Pill,
@@ -229,6 +230,7 @@ const PRODUCT_ICONS: Record<string, LucideIcon> = {
   "/marketing-agency-insurance/": Megaphone,
   "/dj-music-studio-insurance/": Music,
   "/martial-arts-mma-insurance/": Swords,
+  "/banquet-hall-insurance/": PartyPopper,
 };
 
 const INDUSTRY_IDS = [

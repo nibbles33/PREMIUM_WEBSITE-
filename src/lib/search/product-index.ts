@@ -48,6 +48,14 @@ const SYNONYMS: Record<string, string[]> = {
     "muay thai",
     "dojo",
   ],
+  "/banquet-hall-insurance/": [
+    "banquet",
+    "banquet hall",
+    "event venue",
+    "wedding venue",
+    "reception hall",
+    "event hall",
+  ],
   "/vending-machine-insurance/": ["vending", "vending machine", "micro market"],
   "/marketing-agency-insurance/": [
     "marketing",
