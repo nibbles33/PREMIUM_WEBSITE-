@@ -276,7 +276,8 @@ export function adaptCommercialProductContent(
       content.slug === "vending-machine-insurance" ||
       content.slug === "marketing-agency-insurance" ||
       content.slug === "dj-music-studio-insurance" ||
-      content.slug === "martial-arts-mma-insurance"
+      content.slug === "martial-arts-mma-insurance" ||
+      content.slug === "banquet-hall-insurance"
         ? "expandable"
         : "grid",
   });
@@ -315,6 +316,7 @@ const industryRelatedLinks: Record<string, RelatedLink[]> = {
     { label: "Commercial Insurance Hub", href: "/commercial-insurance/" },
     { label: "Liquor Liability", href: "/liquor-liability-insurance/" },
     { label: "Business Interruption", href: "/business-interruption-insurance/" },
+    { label: "Banquet Halls", href: "/banquet-hall-insurance/" },
   ],
   "professional-offices-insurance": [
     { label: "Commercial Insurance Hub", href: "/commercial-insurance/" },

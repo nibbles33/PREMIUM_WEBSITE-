@@ -1,6 +1,8 @@
 import {
   Briefcase,
   Building2,
+  CalendarX,
+  FileCheck,
   Laptop,
   Lock,
   Package,
@@ -8,12 +10,14 @@ import {
   Speaker,
   Truck,
   Users,
+  Wine,
   Wrench,
 } from "lucide-react";
 import { QUOTE_BUSINESS } from "@/data/commercial-industries";
 import type { ProductPageContent } from "@/data/product-pages/types";
 
 const QUOTE_RETAIL = `${QUOTE_BUSINESS}&businessType=retail`;
+const QUOTE_RESTAURANT = `${QUOTE_BUSINESS}&businessType=restaurant`;
 const QUOTE_PROFESSIONAL = `${QUOTE_BUSINESS}&businessType=professional`;
 
 /**
@@ -567,5 +571,139 @@ export const commercialProductDec20Pages: ProductPageContent[] = [
     ctaSubhead:
       "Tell us what you teach, who you teach and how you spar — we'll compare programs built for contact training.",
     serviceName: "Martial Arts & MMA Gym Insurance",
+  },
+  // ─── Banquet halls and event venues ─────────────────────────────────────
+  {
+    slug: "banquet-hall-insurance",
+    category: "commercial",
+    photographySlug: "hotel-motel-insurance",
+    metaTitle: "Banquet Hall Insurance in Ontario | Premium Insurance Brokers",
+    metaDescription:
+      "Insurance for banquet halls and event venues in Windsor-Essex and across Ontario — guest injuries, liquor at events, renters and outside vendors, building damage and cancelled bookings.",
+    headline: "Banquet Hall Insurance",
+    subhead:
+      "Insurance for banquet halls, reception centres and event venues — built around the guests, renters, caterers and bars that pass through your building every week. A banquet hall hosts hundreds of people it doesn't know, at events it doesn't always run itself. Weddings, fundraisers and corporate dinners bring alcohol, outside caterers, DJs and decorators into one room, and a single cancelled weekend can mean lost deposits and income.",
+    quoteHref: QUOTE_RESTAURANT,
+    quoteLabel: "Get a Banquet Hall Quote",
+    coverageIntro:
+      "Banquet hall coverage is organized around guests and liquor at events, the renters and vendors who use your space, the building itself, and the bookings a loss can cancel — because a fall on the dance floor, a damaged ballroom and a lost wedding season are different claims.",
+    coverageTypes: [
+      {
+        id: "guest-liability",
+        title: "Guest & Premises Liability",
+        shortLabel: "Liability",
+        description:
+          "Commercial general liability may help respond to certain claims from guests or visitors injured at your venue — a fall on a wet dance floor, a collapsed table, a crowded stairway — subject to policy terms, exclusions and limits.",
+        detailTitle: "Hundreds of strangers every weekend",
+        detailDescription:
+          "A banquet hall's liability exposure grows with every event: guests who don't know the building, temporary staging and décor, dancing and late nights. Insurers may ask about capacity, the types of events you host, security, lighting and how floors and stairs are maintained during events. Keep incident logs and clean-up routines; they help both safety and claims.",
+        icon: Users,
+      },
+      {
+        id: "liquor-liability",
+        title: "Liquor at Events",
+        shortLabel: "Liquor",
+        description:
+          "Where purchased, liquor liability may help respond to certain claims alleging injury caused by an intoxicated guest served at your venue — subject to policy terms, exclusions and limits.",
+        detailTitle: "Who's pouring matters",
+        detailDescription:
+          "Some halls run their own bar; others let renters or outside caterers serve. Each setup changes who carries the liquor risk and what your policy needs to say. Insurers may ask about server training, last-call times, how you handle visibly intoxicated guests and whether renters bring their own bartenders. Your policy, your renters' policies and your licence conditions should line up.",
+        icon: Wine,
+      },
+      {
+        id: "renters-vendors",
+        title: "Renters, Caterers & Vendors",
+        shortLabel: "Vendors",
+        description:
+          "Your own policy may respond to certain claims arising from events held at your hall, but outside caterers, DJs and decorators usually need their own coverage. Collecting their certificates helps keep claims where they belong.",
+        detailTitle: "Make sure everyone brings their own insurance",
+        detailDescription:
+          "When a caterer's equipment starts a fire or a decorator's rigging falls, the claim may still name you. Rental agreements commonly require renters and vendors to carry their own liability insurance, name your hall as an additional insured and sign hold-harmless wording. Ask your broker to review your rental contract, and keep certificates on file for every event.",
+        icon: FileCheck,
+      },
+      {
+        id: "building-bookings",
+        title: "Building, Contents & Lost Bookings",
+        shortLabel: "Property",
+        description:
+          "Commercial property may help cover the building, kitchen, furniture, décor and sound and lighting against covered loss, and business interruption, where purchased, may help replace certain lost income when a covered loss cancels events.",
+        detailTitle: "A fire in June can cancel the whole summer",
+        detailDescription:
+          "Banquet halls book months ahead, so a covered fire or water loss can wipe out a season of weddings. Business interruption is designed for that kind of income loss after a covered event, subject to the policy. Ask how deposits you may have to refund are treated, and whether equipment breakdown covers kitchen equipment, coolers and HVAC that events depend on.",
+        icon: CalendarX,
+      },
+    ],
+    whoItIsFor:
+      "For banquet halls, reception centres, event and wedding venues, community and cultural halls that rent space, and catering halls across Windsor-Essex and Ontario — reviewed through an independent broker who can place liability, liquor and property together.",
+    considerations: [
+      {
+        title: "Your bar setup",
+        description:
+          "Running your own bar, letting renters serve, or bringing in a licensed caterer are rated very differently. Tell your broker exactly how alcohol is served at your events, and keep that consistent with your licence.",
+      },
+      {
+        title: "Rental agreements",
+        description:
+          "A strong rental contract asks renters and vendors to carry their own insurance, name your hall as an additional insured and accept responsibility for their own actions. Have your broker review it before peak season.",
+      },
+      {
+        title: "Certificates from every vendor",
+        description:
+          "Collect certificates from caterers, DJs, photographers, decorators and rental companies before each event, and check the dates. An expired certificate offers little help when something goes wrong.",
+      },
+      {
+        title: "Capacity and security",
+        description:
+          "Event size, late finishes and the types of events you host affect how insurers view your hall. Security staff, controlled entrances and a clear capacity limit help.",
+      },
+      {
+        title: "Deposits and cancellations",
+        description:
+          "Know how your policy treats lost income and refunded deposits after a covered loss, and keep booking records that show what each event was worth.",
+      },
+    ],
+    relatedLinks: [
+      { label: "Event Liability", href: "/event-liability-insurance/" },
+      { label: "Liquor Liability", href: "/liquor-liability-insurance/" },
+      { label: "Restaurant Insurance", href: "/restaurant-insurance/" },
+      { label: "Business Interruption", href: "/business-interruption-insurance/" },
+    ],
+    faqTitle: "Banquet hall insurance FAQ",
+    faqItems: [
+      {
+        question: "How is banquet hall insurance different from event liability?",
+        answer:
+          "Event liability is usually bought by the person or group hosting one event. Banquet hall insurance is the venue's own ongoing program, covering your building, your staff and your liability for every event you host. Many halls require renters to buy event liability as well, so that a claim from their event isn't left only on your policy.",
+      },
+      {
+        question: "Am I covered if a renter's guest is hurt after drinking?",
+        answer:
+          "It depends on who served the alcohol and what your policy includes. Where you run the bar, liquor liability on your policy may respond, subject to its terms. Where a renter or caterer serves, their coverage should usually respond first, which is why rental agreements should require it. A broker can review your setup so your policy matches how alcohol is actually served.",
+      },
+      {
+        question: "Should I require renters and caterers to have their own insurance?",
+        answer:
+          "Most venues do. Asking renters and vendors to carry liability insurance, name your hall as an additional insured and sign hold-harmless wording helps keep claims from their events with their insurers. Collect certificates before each event and check the dates and limits. Your broker can suggest wording for your rental agreement.",
+      },
+      {
+        question: "What happens to booked events if the hall is damaged?",
+        answer:
+          "Property coverage may help repair the building after a covered loss, and business interruption, where purchased, may help replace certain lost income while you're closed. How refunded deposits and future bookings are treated depends on the policy wording, so ask your broker to walk through a scenario like a fire in peak season before it happens.",
+      },
+      {
+        question: "Does my policy cover damage that guests cause to the hall?",
+        answer:
+          "Your property policy may cover certain accidental damage to your building, subject to deductibles and exclusions. Many halls also take a damage deposit and make renters responsible in the rental agreement, so smaller damage can be recovered from the renter instead of becoming a claim on your policy.",
+      },
+      {
+        question: "What details help with a banquet hall insurance quote?",
+        answer:
+          "Your building details and capacity, number of events per year and the types of events, how alcohol is served, whether you have an in-house kitchen or allow outside caterers, your rental agreement, security arrangements, annual revenue, the value of furniture, décor and sound and lighting equipment, and any past claims.",
+      },
+    ],
+    ctaHeading: "Running a banquet hall or event venue?",
+    ctaSubhead:
+      "Tell us about your hall, your events and how your bar runs — we'll compare programs that fit a busy venue.",
+    serviceName: "Banquet Hall Insurance",
   },
 ];

@@ -89,6 +89,7 @@ const PATH_QUOTE_ALLOWLIST: Readonly<Record<string, string>> = {
   "marketing-agency-insurance": `${QUOTE_BUSINESS}&businessType=professional`,
   "dj-music-studio-insurance": QUOTE_BUSINESS,
   "martial-arts-mma-insurance": QUOTE_BUSINESS,
+  "banquet-hall-insurance": `${QUOTE_BUSINESS}&businessType=restaurant`,
 
   // Seasonal home: cottage type plus secondary occupancy.
   "cottage-insurance":

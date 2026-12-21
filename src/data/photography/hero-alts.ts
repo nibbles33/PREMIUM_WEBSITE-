@@ -1,5 +1,6 @@
 /** Alt text for public/images/heroes/<slug>.webp. Travels with that file. */
 export const HERO_PHOTO_ALT: Record<string, string> = {
+  "banquet-hall-insurance": "Staff setting tables with linens and place settings in a banquet hall before an evening event",
   "vending-machine-insurance": "Route driver restocking a snack vending machine in an office hallway",
   "marketing-agency-insurance": "Two people reviewing a campaign layout on a large monitor in a small agency studio",
   "dj-music-studio-insurance": "DJ setting up decks and speakers at a wedding venue before guests arrive",

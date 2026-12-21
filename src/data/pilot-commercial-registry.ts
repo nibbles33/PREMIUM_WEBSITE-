@@ -63,6 +63,7 @@ export const BATCH_B_PRODUCT_SLUGS = [
   "marketing-agency-insurance",
   "dj-music-studio-insurance",
   "martial-arts-mma-insurance",
+  "banquet-hall-insurance",
 ] as const;
 
 /** Batch C — specialty / agriculture */

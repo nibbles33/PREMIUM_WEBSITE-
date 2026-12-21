@@ -92,6 +92,7 @@ const staticRoutes = [
   "/marketing-agency-insurance/",
   "/dj-music-studio-insurance/",
   "/martial-arts-mma-insurance/",
+  "/banquet-hall-insurance/",
   "/get-a-quote/",
   "/contact/",
   "/team/",

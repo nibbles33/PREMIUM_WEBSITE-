@@ -1499,6 +1499,7 @@ export const commercialProductSpecialtyPages: ProductPageContent[] = [
       { label: "Non-Profit Insurance", href: "/non-profit-insurance/" },
       { label: "Restaurant Insurance", href: "/restaurant-insurance/" },
       { label: "DJ & Music Studio", href: "/dj-music-studio-insurance/" },
+      { label: "Banquet Halls", href: "/banquet-hall-insurance/" },
     ],
     faqTitle: "Event liability FAQ",
     faqItems: [

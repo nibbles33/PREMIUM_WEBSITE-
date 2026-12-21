@@ -6,7 +6,9 @@
         "icon": "lock-open",
         "situation": "A machine is broken into overnight",
         "whatHappens": "Someone pries open a machine in an office lobby and takes the cash and stock.",
-        "coverage": ["Machines, cash & stock"],
+        "coverage": [
+          "Machines, cash & stock"
+        ],
         "answer": "Where theft and money coverage is purchased, it may help address certain losses to the machine, the stock and the cash inside, subject to limits and conditions.",
         "watchOut": "Cash usually has a lower limit than equipment. Frequent collections and card readers keep less money at risk.",
         "source": "Machines, Cash & Stock card; FAQ"
@@ -15,7 +17,10 @@
         "icon": "fridge",
         "situation": "A drink machine stops cooling",
         "whatHappens": "A compressor fails over a long weekend and a full machine of drinks and fresh food spoils.",
-        "coverage": ["Equipment breakdown", "Spoilage"],
+        "coverage": [
+          "Equipment breakdown",
+          "Spoilage"
+        ],
         "answer": "Where purchased, equipment breakdown may help with certain repair costs, and spoilage coverage may address perishable stock lost when refrigeration fails.",
         "watchOut": "Standard property forms often exclude mechanical breakdown. It usually has to be added.",
         "source": "Breakdown & Spoiled Stock card; FAQ"
@@ -24,7 +29,9 @@
         "icon": "mood-sick",
         "situation": "A customer says a sandwich made them sick",
         "whatHappens": "Someone alleges food poisoning from a fresh item bought at one of your machines.",
-        "coverage": ["Product liability"],
+        "coverage": [
+          "Product liability"
+        ],
         "answer": "Products coverage under commercial general liability may help respond to certain claims alleging illness or injury from products you sell, subject to the policy.",
         "watchOut": "Fresh and prepared food gets closer review than sealed snacks. Describe your full product mix when you apply.",
         "source": "Product & Premises Liability card; Fresh food consideration"
@@ -33,7 +40,9 @@
         "icon": "file-certificate",
         "situation": "A new location wants proof of insurance",
         "whatHappens": "A factory agrees to host three machines but asks for a certificate naming them as additional insured.",
-        "coverage": ["Contract requirements"],
+        "coverage": [
+          "Contract requirements"
+        ],
         "answer": "Your broker can issue a certificate and add the host as an additional insured where your policy allows it, so the agreement's requirements match your coverage.",
         "watchOut": "Read the agreement for limits and hold-harmless wording before you sign.",
         "source": "Location agreements and certificates consideration"
@@ -47,7 +56,9 @@
         "icon": "calendar-time",
         "situation": "A campaign launches with the wrong price",
         "whatHappens": "An ad runs for a week showing a discount your client never approved, and they say it cost them thousands.",
-        "coverage": ["Errors & omissions"],
+        "coverage": [
+          "Errors & omissions"
+        ],
         "answer": "Errors and omissions may help respond to certain claims alleging your work caused a client financial loss, subject to policy terms and limits.",
         "watchOut": "E&O is usually claims-made. Keep coverage continuous so older work stays protected.",
         "source": "Errors & Omissions card; Claims-made consideration"
@@ -56,7 +67,9 @@
         "icon": "gavel",
         "situation": "A photographer says you used their image",
         "whatHappens": "A photo in a client's social campaign turns out to be unlicensed, and the photographer sends a demand letter.",
-        "coverage": ["Media & content liability"],
+        "coverage": [
+          "Media & content liability"
+        ],
         "answer": "Where media liability is included or added, it may help respond to certain copyright and trademark claims over content you created, subject to wording.",
         "watchOut": "Basic professional liability often excludes copyright claims. Keep licence records for every image and track.",
         "source": "Media & Content Liability card; FAQ"
@@ -65,7 +78,9 @@
         "icon": "shield-lock",
         "situation": "A client's social account is hijacked",
         "whatHappens": "A phishing email gives someone access to the logins you manage, and a client's account posts scam content.",
-        "coverage": ["Cyber & privacy"],
+        "coverage": [
+          "Cyber & privacy"
+        ],
         "answer": "Cyber insurance may help address certain response costs and claims after an account takeover or breach, subject to policy terms and security requirements.",
         "watchOut": "Insurers often require multi-factor authentication. Funds-transfer fraud is usually limited or added separately.",
         "source": "Cyber & Privacy card; FAQ"
@@ -74,7 +89,9 @@
         "icon": "file-certificate",
         "situation": "A new client sends a contract with insurance requirements",
         "whatHappens": "A large client wants proof of professional, general and cyber liability before you start.",
-        "coverage": ["Contract requirements"],
+        "coverage": [
+          "Contract requirements"
+        ],
         "answer": "Your broker can check whether your program meets the contract's requirements and issue a certificate, or tell you what would need to change.",
         "watchOut": "Indemnity clauses can promise more than insurance will respond to. Have them reviewed before signing.",
         "source": "Client contracts consideration; FAQ"
@@ -88,7 +105,9 @@
         "icon": "car",
         "situation": "Your gear is stolen from your van after a gig",
         "whatHappens": "You stop for food on the way home and someone breaks into the van and takes your controller and speakers.",
-        "coverage": ["Gear at venues & in transit"],
+        "coverage": [
+          "Gear at venues & in transit"
+        ],
         "answer": "An equipment floater may help cover certain theft of your gear away from home, subject to the policy's conditions and limits.",
         "watchOut": "Theft from vehicles often has conditions, like the vehicle being locked and gear out of sight.",
         "source": "Gear at Venues & in Transit card; Vehicle theft consideration"
@@ -97,7 +116,9 @@
         "icon": "user-exclamation",
         "situation": "A guest trips over your speaker cable",
         "whatHappens": "A wedding guest catches a cable on the dance floor, falls and breaks a wrist.",
-        "coverage": ["Venue & event liability"],
+        "coverage": [
+          "Venue & event liability"
+        ],
         "answer": "Commercial general liability may help respond to certain bodily injury claims from people at venues where you work, subject to policy terms and limits.",
         "watchOut": null,
         "source": "Venue & Event Liability card"
@@ -106,7 +127,10 @@
         "icon": "zap",
         "situation": "A power surge damages your studio console",
         "whatHappens": "A storm sends a surge through the building and your mixing desk and monitors stop working.",
-        "coverage": ["Studio equipment", "Equipment breakdown (if purchased)"],
+        "coverage": [
+          "Studio equipment",
+          "Equipment breakdown (if purchased)"
+        ],
         "answer": "Depending on the policy, surge damage may fall under property or under equipment breakdown where purchased. Ask which applies to your electronics.",
         "watchOut": "Surge and electrical damage is a common gap. Confirm it before you need it.",
         "source": "Studio Equipment & Premises card"
@@ -115,7 +139,9 @@
         "icon": "file-certificate",
         "situation": "A venue won't let you load in without a certificate",
         "whatHappens": "The banquet hall asks for proof of liability insurance naming them as additional insured, two days before the wedding.",
-        "coverage": ["Contract requirements"],
+        "coverage": [
+          "Contract requirements"
+        ],
         "answer": "Your broker can issue a certificate and add the venue where your policy allows it. Most can be turned around in a business day or two.",
         "watchOut": "Give as much notice as you can in wedding season.",
         "source": "Venue & Event Liability card; FAQ"
@@ -129,7 +155,9 @@
         "icon": "first-aid-kit",
         "situation": "A student is hurt during sparring",
         "whatHappens": "Two students spar at the end of class and one suffers a serious knee injury, then files a claim.",
-        "coverage": ["Participant liability"],
+        "coverage": [
+          "Participant liability"
+        ],
         "answer": "Liability written for martial arts may help respond to certain participant injury claims, subject to the policy and any exclusions for specific activities.",
         "watchOut": "Many general gym policies limit or exclude sparring. Ask whether student-to-student injuries are covered.",
         "source": "Participant & Premises Liability card; FAQ"
@@ -138,7 +166,9 @@
         "icon": "user-question",
         "situation": "A parent says the instructor mismatched students",
         "whatHappens": "A teenager is injured sparring an older, heavier student, and the family says the coach shouldn't have allowed it.",
-        "coverage": ["Instructor & coaching liability"],
+        "coverage": [
+          "Instructor & coaching liability"
+        ],
         "answer": "Instructor or professional liability may help respond to certain claims alleging improper supervision or instruction, subject to policy terms.",
         "watchOut": null,
         "source": "Instructor & Coaching Liability card"
@@ -147,7 +177,10 @@
         "icon": "confetti",
         "situation": "You host a tournament at a rented hall",
         "whatHappens": "Your club runs a weekend competition with outside fighters and a few hundred spectators.",
-        "coverage": ["Event coverage", "Insurer approval"],
+        "coverage": [
+          "Event coverage",
+          "Insurer approval"
+        ],
         "answer": "Events may need their own coverage or your insurer's approval. Your broker can check what your policy allows before you book.",
         "watchOut": "The venue contract will likely ask for a certificate and its own limits.",
         "source": "Competitions, seminars and fight nights consideration; FAQ"
@@ -156,10 +189,63 @@
         "icon": "baby-carriage",
         "situation": "You're expanding your kids' program",
         "whatHappens": "Youth classes now make up half your members, and a new school partnership asks about your safeguarding.",
-        "coverage": ["Abuse & misconduct (where available)"],
+        "coverage": [
+          "Abuse & misconduct (where available)"
+        ],
         "answer": "Abuse coverage is usually reviewed separately from general liability. Background checks and supervision rules affect whether it's available.",
         "watchOut": "Many general liability forms exclude abuse claims.",
         "source": "Abuse & Misconduct card; Youth programs consideration"
+      }
+    ]
+  },
+  "banquet-hall-insurance": {
+    "title": "Real banquet hall situations, and what may respond",
+    "scenarios": [
+      {
+        "icon": "user-exclamation",
+        "situation": "A guest slips on a wet dance floor",
+        "whatHappens": "Late in a wedding reception, a guest slips on spilled drinks and breaks a hip.",
+        "coverage": [
+          "Guest & premises liability"
+        ],
+        "answer": "Commercial general liability may help respond to certain bodily injury claims from guests at your venue, subject to policy terms and limits.",
+        "watchOut": "Clean-up routines and incident logs during events help both safety and the defence of a claim.",
+        "source": "Guest & Premises Liability card"
+      },
+      {
+        "icon": "glass",
+        "situation": "A guest drives home after the open bar",
+        "whatHappens": "A guest leaves a fundraiser after several drinks and causes a crash on the way home.",
+        "coverage": [
+          "Liquor liability (if purchased)",
+          "Renter or caterer coverage"
+        ],
+        "answer": "Where you served the alcohol, liquor liability on your policy may respond, subject to its terms. Where a caterer or renter served, their coverage should usually respond first.",
+        "watchOut": "Your policy should match how alcohol is actually served at your events.",
+        "source": "Liquor at Events card; FAQ"
+      },
+      {
+        "icon": "flame",
+        "situation": "A caterer's equipment starts a fire",
+        "whatHappens": "An outside caterer's chafing fuel tips over and fire damages the kitchen and part of the ballroom.",
+        "coverage": [
+          "Building & contents",
+          "Vendor's own coverage"
+        ],
+        "answer": "Your property coverage may help with certain repairs after a covered fire. The caterer's liability policy may be asked to respond for damage they caused.",
+        "watchOut": "Collect each vendor's certificate before the event and check the dates.",
+        "source": "Renters, Caterers & Vendors card"
+      },
+      {
+        "icon": "calendar-time",
+        "situation": "A water leak closes the hall in peak season",
+        "whatHappens": "A burst pipe floods the main room in May, and six weddings have to be moved or cancelled.",
+        "coverage": [
+          "Business interruption (if purchased)"
+        ],
+        "answer": "Where purchased, business interruption may help replace certain lost income while the hall is closed after a covered loss.",
+        "watchOut": "Ask how refunded deposits are treated under your policy before it happens.",
+        "source": "Building, Contents & Lost Bookings card; FAQ"
       }
     ]
   }
