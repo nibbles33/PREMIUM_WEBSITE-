@@ -40,7 +40,7 @@ export default function PilotHomeHero() {
 
       <div className="pilot-hero-texture pointer-events-none absolute inset-0" aria-hidden />
 
-      <div className="relative z-10 mx-auto flex min-h-[85vh] max-w-6xl flex-col justify-center px-4 pb-16 pt-22 sm:px-6 lg:min-h-[min(86vh,820px)] lg:px-8 xl:max-w-7xl">
+      <div className="relative z-10 mx-auto flex min-h-[85vh] max-w-6xl flex-col justify-center px-4 pb-24 pt-22 sm:px-6 lg:min-h-[min(86vh,820px)] lg:px-8 xl:max-w-7xl">
         <div className="max-w-2xl">
             <p className="wow-rise text-[11px] font-medium uppercase tracking-[0.18em] text-gold sm:text-xs">
               Windsor-based · Serving all of Ontario · A division of Oracle RMS
@@ -75,34 +75,35 @@ export default function PilotHomeHero() {
               <HeroPhoneLink tone="dark" />
             </div>
         </div>
+      </div>
 
-        <div className="mt-8 text-center xl:mt-10">
-          <button
-            type="button"
-            onClick={() => {
-              const target = document.getElementById(COMMERCIAL_EXPLORER_ID);
-              if (!target) return;
-              track("hero_explore_click", {
-                cta_id: "explore_commercial",
-                surface: "homepage",
-                destination_id: COMMERCIAL_EXPLORER_ID,
-              });
-              target.scrollIntoView({
-                behavior: reduceMotion ? "auto" : "smooth",
-                block: "start",
-              });
-            }}
-            className="group inline-flex min-h-11 flex-col items-center justify-center rounded-md px-4 text-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
-            aria-label="Explore commercial coverage"
-          >
-            <span className="text-[11px] font-medium uppercase tracking-[0.14em] text-white transition-colors group-hover:text-gold">
-              Explore commercial coverage
-            </span>
-            <span className="mt-0.5 block text-gold" aria-hidden>
-              ↓
-            </span>
-          </button>
-        </div>
+      {/* Scroll cue sits at the bottom edge of the hero, just above the stats band. */}
+      <div className="absolute inset-x-0 bottom-4 z-10 flex justify-center sm:bottom-6">
+        <button
+          type="button"
+          onClick={() => {
+            const target = document.getElementById(COMMERCIAL_EXPLORER_ID);
+            if (!target) return;
+            track("hero_explore_click", {
+              cta_id: "explore_commercial",
+              surface: "homepage",
+              destination_id: COMMERCIAL_EXPLORER_ID,
+            });
+            target.scrollIntoView({
+              behavior: reduceMotion ? "auto" : "smooth",
+              block: "start",
+            });
+          }}
+          className="group inline-flex min-h-11 flex-col items-center justify-center rounded-md px-4 text-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
+          aria-label="Explore commercial coverage"
+        >
+          <span className="text-[11px] font-medium uppercase tracking-[0.14em] text-white transition-colors group-hover:text-gold">
+            Explore commercial coverage
+          </span>
+          <span className="mt-0.5 block text-gold" aria-hidden>
+            ↓
+          </span>
+        </button>
       </div>
     </section>
   );
