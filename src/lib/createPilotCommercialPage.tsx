@@ -96,7 +96,14 @@ export function createPilotCommercialPageExports(slug: string) {
   function Page() {
     const slots = resolvePageImageSlots(slug);
     const relatedAutoPhotoSrc = resolveImageSlot("AU2") ?? undefined;
-    const hero = resolveFullbleedHeroAsset(slug);
+    // New pages can borrow a related page's full-bleed photo (photographySlug)
+    // until their own public/images/heroes/<slug>.webp is added.
+    const borrowedSlug = getProductPage(slug)?.photographySlug;
+    const hero =
+      resolveFullbleedHeroAsset(slug) ??
+      (borrowedSlug && borrowedSlug !== slug
+        ? resolveFullbleedHeroAsset(borrowedSlug)
+        : null);
     const config = {
       ...getPilotCommercialConfig(slug),
       ...slots,

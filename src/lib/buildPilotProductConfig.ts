@@ -272,7 +272,11 @@ export function adaptCommercialProductContent(
       content.slug === "mixed-use-property-insurance" ||
       content.slug === "tow-truck-insurance" ||
       content.slug === "commercial-umbrella-insurance" ||
-      content.slug === "equipment-breakdown-insurance"
+      content.slug === "equipment-breakdown-insurance" ||
+      content.slug === "vending-machine-insurance" ||
+      content.slug === "marketing-agency-insurance" ||
+      content.slug === "dj-music-studio-insurance" ||
+      content.slug === "martial-arts-mma-insurance"
         ? "expandable"
         : "grid",
   });
@@ -316,6 +320,7 @@ const industryRelatedLinks: Record<string, RelatedLink[]> = {
     { label: "Commercial Insurance Hub", href: "/commercial-insurance/" },
     { label: "Professional Liability", href: "/professional-liability-insurance/" },
     { label: "Cyber Insurance", href: "/cyber-insurance/" },
+    { label: "Marketing Agencies", href: "/marketing-agency-insurance/" },
   ],
   "real-estate-insurance": [
     { label: "Commercial Insurance Hub", href: "/commercial-insurance/" },
@@ -337,6 +342,7 @@ const industryRelatedLinks: Record<string, RelatedLink[]> = {
     { label: "Convenience Store", href: "/convenience-store-insurance/" },
     { label: "Pharmacy", href: "/pharmacy-insurance/" },
     { label: "Cannabis Retail", href: "/cannabis-retail-insurance/" },
+    { label: "Vending Machines", href: "/vending-machine-insurance/" },
   ],
   "food-truck-insurance": [
     { label: "Commercial Insurance Hub", href: "/commercial-insurance/" },

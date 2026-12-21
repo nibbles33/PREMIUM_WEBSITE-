@@ -7,6 +7,7 @@ import batch6 from "./batch6.json";
 import batch7 from "./batch7.json";
 import batch8 from "./batch8.json";
 import batch9 from "./batch9.json";
+import batch10 from "./batch10.json";
 import { SPECIALIST_PRODUCT_HREFS } from "@/lib/quote/entry";
 
 export type Scenario = {
@@ -43,6 +44,7 @@ const data = {
     ...batch7,
     ...batch8,
     ...batch9,
+    ...batch10,
   },
 } as ScenarioFile;
 

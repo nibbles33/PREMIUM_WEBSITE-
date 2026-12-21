@@ -21,6 +21,7 @@ import {
   Church,
   ClipboardList,
   Container,
+  CupSoda,
   Droplets,
   Dumbbell,
   Factory,
@@ -35,7 +36,9 @@ import {
   Layers,
   Leaf,
   Lock,
+  Megaphone,
   Mountain,
+  Music,
   Package,
   Pill,
   Scale,
@@ -46,6 +49,7 @@ import {
   Sprout,
   Stethoscope,
   Store,
+  Swords,
   Timer,
   Truck,
   Umbrella,
@@ -221,6 +225,10 @@ const PRODUCT_ICONS: Record<string, LucideIcon> = {
   "/daycare-private-school-insurance/": School,
   "/event-liability-insurance/": Calendar,
   "/commercial-umbrella-insurance/": Umbrella,
+  "/vending-machine-insurance/": CupSoda,
+  "/marketing-agency-insurance/": Megaphone,
+  "/dj-music-studio-insurance/": Music,
+  "/martial-arts-mma-insurance/": Swords,
 };
 
 const INDUSTRY_IDS = [

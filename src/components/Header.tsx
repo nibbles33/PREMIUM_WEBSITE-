@@ -184,16 +184,16 @@ export default function Header() {
               >
                 {BROKERAGE_PHONE_DISPLAY}
               </a>
-              <span className="hidden text-[#D0AD26]/40 xl:inline" aria-hidden>
+              <span className="hidden text-[#D0AD26]/40 lg:inline" aria-hidden>
                 ·
               </span>
-              <span className="hidden text-right xl:inline">
+              <span className="hidden text-right lg:inline">
                 3063 Dougall Ave, Windsor, ON N9E 1S3
               </span>
-              <span className="hidden text-[#D0AD26]/40 xl:inline" aria-hidden>
+              <span className="hidden text-[#D0AD26]/40 lg:inline" aria-hidden>
                 ·
               </span>
-              <span className="hidden text-right xl:inline">
+              <span className="hidden text-right lg:inline">
                 Mon–Fri 9 a.m.–5 p.m.
               </span>
             </div>
