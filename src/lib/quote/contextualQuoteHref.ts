@@ -91,6 +91,19 @@ const PATH_QUOTE_ALLOWLIST: Readonly<Record<string, string>> = {
   "martial-arts-mma-insurance": QUOTE_BUSINESS,
   "banquet-hall-insurance": `${QUOTE_BUSINESS}&businessType=restaurant`,
 
+  // Batch B (December 2026)
+  "bar-pub-insurance": `${QUOTE_BUSINESS}&businessType=restaurant`,
+  "catering-insurance": `${QUOTE_BUSINESS}&businessType=restaurant`,
+  "courier-delivery-insurance": QUOTE_COMMERCIAL_VEHICLES,
+  "vacant-building-insurance": QUOTE_BUSINESS,
+  "contractors-equipment-insurance": `${QUOTE_BUSINESS}&businessType=contractor`,
+  "insulation-contractors-insurance": `${QUOTE_BUSINESS}&businessType=contractor`,
+  "restoration-contractors-insurance": `${QUOTE_BUSINESS}&businessType=contractor`,
+  "tool-die-mould-insurance": `${QUOTE_BUSINESS}&businessType=manufacturing`,
+  "winery-brewery-distillery-insurance": `${QUOTE_BUSINESS}&businessType=manufacturing`,
+  "cleaning-janitorial-insurance": QUOTE_BUSINESS,
+  "freight-broker-insurance": QUOTE_BUSINESS,
+
   // Seasonal home: cottage type plus secondary occupancy.
   "cottage-insurance":
     "/get-a-quote?type=home&homeType=cottage&occupancy=secondary",

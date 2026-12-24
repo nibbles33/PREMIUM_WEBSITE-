@@ -64,6 +64,18 @@ export const BATCH_B_PRODUCT_SLUGS = [
   "dj-music-studio-insurance",
   "martial-arts-mma-insurance",
   "banquet-hall-insurance",
+  // Batch B (December 2026)
+  "bar-pub-insurance",
+  "catering-insurance",
+  "courier-delivery-insurance",
+  "vacant-building-insurance",
+  "contractors-equipment-insurance",
+  "insulation-contractors-insurance",
+  "restoration-contractors-insurance",
+  "tool-die-mould-insurance",
+  "winery-brewery-distillery-insurance",
+  "cleaning-janitorial-insurance",
+  "freight-broker-insurance",
 ] as const;
 
 /** Batch C — specialty / agriculture */

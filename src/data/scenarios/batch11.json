@@ -1,0 +1,546 @@
+{
+  "bar-pub-insurance": {
+    "title": "Real bar situations, and what may respond",
+    "scenarios": [
+      {
+        "icon": "car-crash",
+        "situation": "A patron crashes after leaving your bar",
+        "whatHappens": "A regular has several drinks on a Friday night, drives home and injures another driver.",
+        "coverage": [
+          "Liquor liability"
+        ],
+        "answer": "Liquor liability may help respond to certain claims alleging over-service contributed to injury, subject to the policy.",
+        "watchOut": "Refusal logs, server training and safe-ride offers matter when the claim arrives months later.",
+        "source": "Liquor Liability card; FAQ"
+      },
+      {
+        "icon": "hand-stop",
+        "situation": "A fight breaks out at closing",
+        "whatHappens": "Two customers fight near the door and one says your doorman made it worse.",
+        "coverage": [
+          "Assault & battery (if added)"
+        ],
+        "answer": "Where purchased, assault and battery coverage may help respond to certain claims arising from altercations, including how staff responded.",
+        "watchOut": "Many general liability policies limit or exclude assault and battery unless it's added.",
+        "source": "Assault & Battery and Security card; FAQ"
+      },
+      {
+        "icon": "user-exclamation",
+        "situation": "A guest slips near the bar",
+        "whatHappens": "Spilled drinks leave the floor wet and a guest falls and breaks a wrist on a busy night.",
+        "coverage": [
+          "Premises liability"
+        ],
+        "answer": "Commercial general liability may help respond to certain bodily injury claims on your premises, subject to policy terms.",
+        "watchOut": null,
+        "source": "Premises & Guest Liability card"
+      },
+      {
+        "icon": "fridge",
+        "situation": "The walk-in cooler fails",
+        "whatHappens": "A compressor dies overnight and you lose kegs and food, then close for two days for repairs.",
+        "coverage": [
+          "Equipment breakdown (if purchased)",
+          "Business interruption"
+        ],
+        "answer": "Where purchased, equipment breakdown and business interruption may help with certain repair costs, spoiled stock and lost income.",
+        "watchOut": "Ask whether spoiled stock is included, not just the repair.",
+        "source": "Building, Equipment & Lost Income card"
+      }
+    ]
+  },
+  "catering-insurance": {
+    "title": "Real catering situations, and what may respond",
+    "scenarios": [
+      {
+        "icon": "mood-sick",
+        "situation": "Wedding guests get sick",
+        "whatHappens": "Several guests report food poisoning the day after a wedding you catered.",
+        "coverage": [
+          "Food & product liability"
+        ],
+        "answer": "Products coverage under general liability may help respond to certain illness claims from food you served, subject to the policy.",
+        "watchOut": "Temperature logs and ingredient records for each event help.",
+        "source": "Food & Product Liability card; FAQ"
+      },
+      {
+        "icon": "flame",
+        "situation": "A chafing burner scorches the venue floor",
+        "whatHappens": "A fuel can tips and burns a hall's hardwood floor during service.",
+        "coverage": [
+          "Venue & event liability"
+        ],
+        "answer": "General liability may help respond to certain property damage you cause at a venue, subject to policy terms.",
+        "watchOut": "Read venue contracts for indemnity wording that goes beyond your own work.",
+        "source": "Venue & Event Liability card"
+      },
+      {
+        "icon": "truck-delivery",
+        "situation": "Your van is rear-ended on the way to an event",
+        "whatHappens": "Equipment and food for 150 guests are damaged in a crash.",
+        "coverage": [
+          "Commercial auto",
+          "Equipment & food in transit"
+        ],
+        "answer": "Commercial auto may respond to the vehicle claim. Equipment and food in transit need their own coverage to respond.",
+        "watchOut": "A personal auto policy may not respond to a catering van.",
+        "source": "Vehicles & Liquor at Events card; Equipment card"
+      },
+      {
+        "icon": "file-certificate",
+        "situation": "A venue wants your certificate tomorrow",
+        "whatHappens": "A banquet hall won't let you load in without a certificate naming them as additional insured.",
+        "coverage": [
+          "Contract requirements"
+        ],
+        "answer": "Your broker can issue a certificate and add the venue where your policy allows it.",
+        "watchOut": "Give as much notice as you can in busy season.",
+        "source": "Venue & Event Liability card; FAQ"
+      }
+    ]
+  },
+  "courier-delivery-insurance": {
+    "title": "Real courier situations, and what may respond",
+    "scenarios": [
+      {
+        "icon": "lock-open",
+        "situation": "Parcels are stolen during a stop",
+        "whatHappens": "A driver runs a package to a door and returns to find the van broken into.",
+        "coverage": [
+          "Cargo / goods in transit"
+        ],
+        "answer": "Cargo coverage may respond to certain theft of customers' goods, subject to conditions about locked, unattended vehicles.",
+        "watchOut": "Read the unattended-vehicle conditions carefully.",
+        "source": "Cargo & Goods in Transit card; FAQ"
+      },
+      {
+        "icon": "car-crash",
+        "situation": "A van backs into a customer's car",
+        "whatHappens": "While reversing out of a tight driveway, your driver hits a parked vehicle.",
+        "coverage": [
+          "Commercial auto"
+        ],
+        "answer": "Commercial auto may help respond to certain claims for damage caused by your vehicle, subject to Ontario auto policy terms.",
+        "watchOut": null,
+        "source": "Commercial Auto card"
+      },
+      {
+        "icon": "package",
+        "situation": "A dolly damages a client's floor",
+        "whatHappens": "A heavy delivery on a hand truck gouges an office's new flooring.",
+        "coverage": [
+          "General liability"
+        ],
+        "answer": "Commercial general liability may help respond to certain property damage at delivery points, subject to policy terms.",
+        "watchOut": "Auto policies cover driving; on-foot incidents usually fall under general liability.",
+        "source": "General Liability at Pickup & Delivery card"
+      },
+      {
+        "icon": "file-certificate",
+        "situation": "A retailer sends a contract with insurance limits",
+        "whatHappens": "A new client requires set auto, cargo and liability limits before your first route.",
+        "coverage": [
+          "Contract requirements"
+        ],
+        "answer": "Your broker can check the contract against your program and issue the certificate.",
+        "watchOut": "Some contracts shift extra liability to you — review before signing.",
+        "source": "Contracts & Driver Arrangements card"
+      }
+    ]
+  },
+  "vacant-building-insurance": {
+    "title": "Real vacant building situations, and what may respond",
+    "scenarios": [
+      {
+        "icon": "snowflake",
+        "situation": "A pipe bursts in an empty unit",
+        "whatHappens": "The heat fails in January and a frozen pipe floods a vacant retail unit for days before anyone notices.",
+        "coverage": [
+          "Vacant property (water & freezing)"
+        ],
+        "answer": "Coverage may respond where the policy includes it and its heat or drain condition was met.",
+        "watchOut": "Follow your policy's heat-or-drain condition and keep a record.",
+        "source": "Water, Freezing & Heat card; FAQ"
+      },
+      {
+        "icon": "lock-open",
+        "situation": "Copper is stripped from the building",
+        "whatHappens": "Thieves break in and remove wiring and plumbing from an empty industrial building.",
+        "coverage": [
+          "Vandalism & theft (limited)"
+        ],
+        "answer": "Vandalism may be included on some vacant policies, but theft of fixtures and copper is often limited or excluded.",
+        "watchOut": "Securing openings and regular inspections may be policy conditions.",
+        "source": "Vandalism, Break-ins & Theft card"
+      },
+      {
+        "icon": "home-x",
+        "situation": "Your tenant leaves and coverage quietly changes",
+        "whatHappens": "A building sits empty past the vacancy period in your regular policy and a vandalism loss is declined.",
+        "coverage": [
+          "Vacancy permit or vacant policy"
+        ],
+        "answer": "A vacancy endorsement or vacant building policy is designed for this gap. Tell your broker as soon as a building is vacant.",
+        "watchOut": null,
+        "source": "Vacant Property Coverage card; FAQ"
+      },
+      {
+        "icon": "user-exclamation",
+        "situation": "Someone falls on your icy walkway",
+        "whatHappens": "A passer-by slips on an uncleared walkway outside your empty property.",
+        "coverage": [
+          "Liability for an empty property"
+        ],
+        "answer": "Commercial general liability may help respond to certain injury claims on your property, subject to policy terms.",
+        "watchOut": "Keep snow and ice clearing going even when the building is empty.",
+        "source": "Liability for an Empty Property card"
+      }
+    ]
+  },
+  "contractors-equipment-insurance": {
+    "title": "Real equipment situations, and what may respond",
+    "scenarios": [
+      {
+        "icon": "lock-open",
+        "situation": "A skid steer is stolen from the job site",
+        "whatHappens": "Over a long weekend, your skid steer disappears from an unfenced residential site.",
+        "coverage": [
+          "Owned machinery floater"
+        ],
+        "answer": "A contractors' equipment floater may help with certain theft of scheduled machines, subject to deductibles and conditions.",
+        "watchOut": "GPS and immobilizers help recovery and may be required.",
+        "source": "Owned Machinery card; Considerations"
+      },
+      {
+        "icon": "tools",
+        "situation": "Tools are taken from your truck",
+        "whatHappens": "Someone breaks into your work truck overnight and takes your power tools.",
+        "coverage": [
+          "Tools & small equipment"
+        ],
+        "answer": "Tool coverage may respond to certain theft from vehicles, subject to per-item limits and forced-entry conditions.",
+        "watchOut": "Many policies require locked vehicles or boxes.",
+        "source": "Tools & Small Equipment card; FAQ"
+      },
+      {
+        "icon": "forklift",
+        "situation": "A rented excavator is damaged",
+        "whatHappens": "A rented mini excavator rolls on a slope and the rental company bills you for repairs and loss of use.",
+        "coverage": [
+          "Rented equipment"
+        ],
+        "answer": "Rented equipment coverage, where included, may help with certain physical damage. Check whether loss-of-use charges are included.",
+        "watchOut": "Make sure the limit covers the most expensive machine you rent.",
+        "source": "Rented & Leased Equipment card"
+      },
+      {
+        "icon": "engine",
+        "situation": "A loader's engine fails mid-job",
+        "whatHappens": "A hydraulic failure takes your loader out for three weeks during a paving season.",
+        "coverage": [
+          "Equipment breakdown",
+          "Rental reimbursement"
+        ],
+        "answer": "Where purchased, breakdown and rental reimbursement may help with certain repair costs and renting a replacement.",
+        "watchOut": "Standard floaters often exclude wear and mechanical breakdown.",
+        "source": "Breakdown & Rental Reimbursement card"
+      }
+    ]
+  },
+  "insulation-contractors-insurance": {
+    "title": "Real insulation situations, and what may respond",
+    "scenarios": [
+      {
+        "icon": "flame",
+        "situation": "An attic fire during installation",
+        "whatHappens": "Insulation placed too close to a recessed light ignites and damages a client's home.",
+        "coverage": [
+          "General liability"
+        ],
+        "answer": "General liability may help respond to certain property damage you cause, subject to policy terms.",
+        "watchOut": "Document clearances from heat sources on every job.",
+        "source": "General Liability While You Work card"
+      },
+      {
+        "icon": "cloud-rain",
+        "situation": "Mould appears months later",
+        "whatHappens": "A homeowner finds mould and blames moisture trapped behind your spray foam.",
+        "coverage": [
+          "Contractors pollution (if purchased)"
+        ],
+        "answer": "Contractors pollution liability may respond to certain mould and contamination claims that general liability excludes.",
+        "watchOut": "Ask whether your pollution policy specifically includes mould.",
+        "source": "Pollution & Air-Quality Claims card; FAQ"
+      },
+      {
+        "icon": "mask",
+        "situation": "Odour complaints after spray foam",
+        "whatHappens": "A family says lingering odours forced them out of their home for a week.",
+        "coverage": [
+          "Contractors pollution (if purchased)"
+        ],
+        "answer": "Where purchased, pollution liability may help with certain air-quality claims connected to your work.",
+        "watchOut": "Standard general liability often excludes pollution claims.",
+        "source": "Pollution & Air-Quality Claims card"
+      },
+      {
+        "icon": "history",
+        "situation": "A builder's client finds a problem a year later",
+        "whatHappens": "Ventilation blocked by your work leads to water damage in a new home.",
+        "coverage": [
+          "Completed operations"
+        ],
+        "answer": "Completed operations coverage may respond to certain claims after the job is done. Redoing the work itself is usually not covered.",
+        "watchOut": null,
+        "source": "Completed Operations card; FAQ"
+      }
+    ]
+  },
+  "restoration-contractors-insurance": {
+    "title": "Real restoration situations, and what may respond",
+    "scenarios": [
+      {
+        "icon": "virus",
+        "situation": "Mould returns after you dried a basement",
+        "whatHappens": "Weeks after your drying job, the owner finds mould and says the job wasn't finished.",
+        "coverage": [
+          "Mould & pollution liability"
+        ],
+        "answer": "Contractors pollution liability that includes mould, where purchased, may respond to certain claims.",
+        "watchOut": "Moisture readings and photos from every visit are your best defence.",
+        "source": "Mould & Pollution Liability card; FAQ"
+      },
+      {
+        "icon": "package",
+        "situation": "Pack-out contents are damaged in your warehouse",
+        "whatHappens": "A sprinkler leak in your storage area damages a client's furniture you packed out.",
+        "coverage": [
+          "Contents in your care"
+        ],
+        "answer": "Care, custody or control coverage, where included, may help with certain damage to customers' property you store.",
+        "watchOut": "General liability commonly excludes property in your care.",
+        "source": "Customers' Contents in Your Care card"
+      },
+      {
+        "icon": "file-alert",
+        "situation": "An insurer disputes your drying plan",
+        "whatHappens": "The property insurer says your equipment ran longer than needed and refuses part of the bill, then the owner claims losses.",
+        "coverage": [
+          "Professional liability (if purchased)"
+        ],
+        "answer": "Professional liability may respond to certain claims alleging errors in assessments or remediation decisions.",
+        "watchOut": null,
+        "source": "Professional & Remediation Errors card"
+      },
+      {
+        "icon": "lock-open",
+        "situation": "Air movers disappear from a job site",
+        "whatHappens": "Six fans and a dehumidifier are stolen from a vacant flooded building.",
+        "coverage": [
+          "Drying equipment floater"
+        ],
+        "answer": "An equipment floater covering job sites may help with certain theft of your equipment.",
+        "watchOut": "Keep a log of which machines are at which site.",
+        "source": "Drying Equipment & Vehicles card"
+      }
+    ]
+  },
+  "tool-die-mould-insurance": {
+    "title": "Real tool and die situations, and what may respond",
+    "scenarios": [
+      {
+        "icon": "bolt",
+        "situation": "A power surge fries a CNC controller",
+        "whatHappens": "A storm surge damages the controller on your largest machining centre and production stops.",
+        "coverage": [
+          "Equipment breakdown (if purchased)",
+          "Business interruption"
+        ],
+        "answer": "Where purchased, equipment breakdown may help with certain repair costs, and business interruption with certain lost income.",
+        "watchOut": "Long lead times on parts affect how much business interruption you need.",
+        "source": "Equipment Breakdown & Lost Production card; FAQ"
+      },
+      {
+        "icon": "flame",
+        "situation": "A fire damages a customer's mould",
+        "whatHappens": "A shop fire damages a customer-owned injection mould worth more than your building.",
+        "coverage": [
+          "Property of others (declared)"
+        ],
+        "answer": "Property of others coverage, where included at a high enough limit, may help with certain damage to customer tooling.",
+        "watchOut": "Declare the value of customer tooling you hold.",
+        "source": "Customers' Tooling & Property card; FAQ"
+      },
+      {
+        "icon": "alert-triangle",
+        "situation": "A defective part reaches a vehicle line",
+        "whatHappens": "A part you machined fails and the automotive customer pursues you for the damage it caused.",
+        "coverage": [
+          "Products liability"
+        ],
+        "answer": "Products liability may respond to certain claims alleging injury or damage caused by your part, subject to the policy.",
+        "watchOut": "Recall costs are usually excluded and need separate coverage.",
+        "source": "Product Liability & Recall card"
+      },
+      {
+        "icon": "building-factory-2",
+        "situation": "Your customer requires recall coverage",
+        "whatHappens": "A new automotive supply agreement asks for product recall coverage and U.S. liability limits.",
+        "coverage": [
+          "Contract requirements"
+        ],
+        "answer": "Your broker can review the agreement and quote product recall and the required liability limits.",
+        "watchOut": null,
+        "source": "Customer supply agreements consideration; FAQ"
+      }
+    ]
+  },
+  "winery-brewery-distillery-insurance": {
+    "title": "Real craft beverage situations, and what may respond",
+    "scenarios": [
+      {
+        "icon": "fridge",
+        "situation": "The glycol system fails mid-fermentation",
+        "whatHappens": "A chiller breaks down over a weekend and two tanks of beer spoil.",
+        "coverage": [
+          "Spoilage & breakdown (if purchased)"
+        ],
+        "answer": "Where purchased, spoilage and equipment breakdown may help with certain losses when temperature control fails.",
+        "watchOut": "Gradual deterioration and sanitation issues are commonly excluded.",
+        "source": "Spoilage, Contamination & Breakdown card; FAQ"
+      },
+      {
+        "icon": "flame",
+        "situation": "A fire in the barrel room",
+        "whatHappens": "A fire damages a barrel room holding three years of aging spirits.",
+        "coverage": [
+          "Production equipment & stock"
+        ],
+        "answer": "Commercial property may help with certain fire losses to equipment and stock, depending on how stock is valued.",
+        "watchOut": "Agree on a valuation method that reflects aging inventory.",
+        "source": "Production Equipment & Stock card; FAQ"
+      },
+      {
+        "icon": "stairs",
+        "situation": "A guest falls on a brewery tour",
+        "whatHappens": "A visitor slips on a wet floor near the brewhouse during a Saturday tour.",
+        "coverage": [
+          "Tasting room & tours liability"
+        ],
+        "answer": "General liability may help respond to certain visitor injury claims, subject to the policy.",
+        "watchOut": "Supervised routes and clear walkways help.",
+        "source": "Tasting Room, Tours & Events card"
+      },
+      {
+        "icon": "bottle",
+        "situation": "Glass found in a bottle at a retailer",
+        "whatHappens": "A customer reports glass in a bottle bought at a local store, and the batch is pulled.",
+        "coverage": [
+          "Products liability",
+          "Product recall (if purchased)"
+        ],
+        "answer": "Products liability may respond to certain injury claims. Recall costs usually need separate recall coverage.",
+        "watchOut": null,
+        "source": "Product Liability & Recall card"
+      }
+    ]
+  },
+  "cleaning-janitorial-insurance": {
+    "title": "Real cleaning situations, and what may respond",
+    "scenarios": [
+      {
+        "icon": "user-exclamation",
+        "situation": "An office worker slips on a wet floor",
+        "whatHappens": "An early-arriving employee slips on a floor your crew just mopped.",
+        "coverage": [
+          "General liability"
+        ],
+        "answer": "Commercial general liability may help respond to certain bodily injury claims, subject to policy terms.",
+        "watchOut": "Wet-floor signs and staff training help.",
+        "source": "General Liability card"
+      },
+      {
+        "icon": "file-alert",
+        "situation": "A client says jewellery went missing",
+        "whatHappens": "A homeowner reports a ring missing after your cleaner's visit.",
+        "coverage": [
+          "Janitorial bond"
+        ],
+        "answer": "A janitorial bond may respond to certain losses when an employee is found responsible for theft.",
+        "watchOut": "General liability doesn't cover theft by your own staff.",
+        "source": "Janitorial Bond & Employee Theft card; FAQ"
+      },
+      {
+        "icon": "droplet",
+        "situation": "The wrong product damages a countertop",
+        "whatHappens": "A cleaner uses an acidic product on a client's marble reception desk.",
+        "coverage": [
+          "Client property in your care"
+        ],
+        "answer": "Depending on the policy, damage to property you're working on may be excluded unless care, custody or control coverage is added.",
+        "watchOut": "Match products to surfaces and keep safety data sheets.",
+        "source": "Client Property in Your Care card"
+      },
+      {
+        "icon": "lock",
+        "situation": "Master keys are lost",
+        "whatHappens": "A supervisor loses a ring with a client building's master keys.",
+        "coverage": [
+          "Lost key coverage (if included)"
+        ],
+        "answer": "Where included, lost key coverage may help with certain re-keying costs.",
+        "watchOut": "Keep a key log and report losses right away.",
+        "source": "Lost Keys, Equipment & Vehicles card"
+      }
+    ]
+  },
+  "freight-broker-insurance": {
+    "title": "Real freight broker situations, and what may respond",
+    "scenarios": [
+      {
+        "icon": "package",
+        "situation": "A load is stolen and the carrier's policy lapsed",
+        "whatHappens": "A full trailer of electronics disappears and you learn the carrier's cargo policy had been cancelled.",
+        "coverage": [
+          "Contingent cargo"
+        ],
+        "answer": "Contingent cargo may respond to certain losses when the carrier's own cargo insurance doesn't, subject to its terms.",
+        "watchOut": "It sits behind the carrier's coverage — vetting still matters.",
+        "source": "Contingent Cargo card; FAQ"
+      },
+      {
+        "icon": "car-crash",
+        "situation": "A carrier you booked causes a serious crash",
+        "whatHappens": "An injured motorist names your brokerage, saying you hired an unsafe carrier.",
+        "coverage": [
+          "Contingent auto liability"
+        ],
+        "answer": "Contingent auto liability may respond to certain claims alleging careless carrier selection.",
+        "watchOut": "Documented carrier vetting is your first defence.",
+        "source": "Contingent Auto Liability card"
+      },
+      {
+        "icon": "fridge",
+        "situation": "A reefer load is sent at the wrong temperature",
+        "whatHappens": "Your rate confirmation lists the wrong setpoint and a pharmaceutical load is ruined.",
+        "coverage": [
+          "Errors & omissions"
+        ],
+        "answer": "Freight broker E&O may respond to certain claims alleging errors in arranging shipments.",
+        "watchOut": null,
+        "source": "Errors & Omissions card; FAQ"
+      },
+      {
+        "icon": "mail-exclamation",
+        "situation": "A carrier's payment is diverted",
+        "whatHappens": "An email that looks like your carrier's asks you to update their bank details, and the payment goes to a fraudster.",
+        "coverage": [
+          "Social engineering (if added)"
+        ],
+        "answer": "Social engineering or funds-transfer fraud coverage, where added, may help with certain diverted payment losses.",
+        "watchOut": "Always confirm banking changes by phone using a number you already have.",
+        "source": "Cyber & Payment Fraud card"
+      }
+    ]
+  }
+}
