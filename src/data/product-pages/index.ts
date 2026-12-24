@@ -5,6 +5,7 @@ import {
   commercialProductHospitalityPages,
   commercialProductSpecialtyPages,
 } from "@/data/product-pages/commercial-products-specialty";
+import { commercialProductBatchB2Pages } from "@/data/product-pages/commercial-products-batch-b2";
 import { commercialProductDec20Pages } from "@/data/product-pages/commercial-products-dec20";
 import { personalSpecialtyPages } from "@/data/product-pages/personal-specialty";
 import type { ProductPageContent } from "@/data/product-pages/types";
@@ -17,6 +18,7 @@ export const allProductPages: ProductPageContent[] = [
   ...commercialProductSpecialtyPages,
   ...commercialProductBatchAPages,
   ...commercialProductDec20Pages,
+  ...commercialProductBatchB2Pages,
 ];
 
 const productPageBySlug = new Map(

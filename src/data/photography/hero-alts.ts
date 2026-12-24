@@ -1,5 +1,16 @@
 /** Alt text for public/images/heroes/<slug>.webp. Travels with that file. */
 export const HERO_PHOTO_ALT: Record<string, string> = {
+  "bar-pub-insurance": "Bartender pulling a draft beer behind a busy pub bar in the evening",
+  "catering-insurance": "Caterers plating appetizers in a venue kitchen before service",
+  "courier-delivery-insurance": "Courier closing the rear doors of a cargo van with parcels inside",
+  "vacant-building-insurance": "Property manager checking the locked door of an empty commercial building at dusk",
+  "contractors-equipment-insurance": "Compact excavator being unloaded from a trailer at a job site",
+  "insulation-contractors-insurance": "Installer spraying foam insulation between wall studs",
+  "restoration-contractors-insurance": "Restoration technician setting up drying fans in a water-damaged basement",
+  "tool-die-mould-insurance": "Toolmaker inspecting a steel injection mould on a CNC machine",
+  "winery-brewery-distillery-insurance": "Brewer checking a gauge on stainless steel fermentation tanks",
+  "cleaning-janitorial-insurance": "Commercial cleaner running a floor scrubber in an office lobby after hours",
+  "freight-broker-insurance": "Freight broker at a desk with load-board screens and trucks in a yard outside",
   "banquet-hall-insurance": "Staff setting tables with linens and place settings in a banquet hall before an evening event",
   "vending-machine-insurance": "Route driver restocking a snack vending machine in an office hallway",
   "marketing-agency-insurance": "Two people reviewing a campaign layout on a large monitor in a small agency studio",

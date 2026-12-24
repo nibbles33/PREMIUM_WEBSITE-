@@ -277,11 +277,26 @@ export function adaptCommercialProductContent(
       content.slug === "marketing-agency-insurance" ||
       content.slug === "dj-music-studio-insurance" ||
       content.slug === "martial-arts-mma-insurance" ||
-      content.slug === "banquet-hall-insurance"
+      content.slug === "banquet-hall-insurance" ||
+      BATCH_B2_EXPANDABLE.has(content.slug)
         ? "expandable"
         : "grid",
   });
 }
+
+const BATCH_B2_EXPANDABLE = new Set<string>([
+  "bar-pub-insurance",
+  "catering-insurance",
+  "courier-delivery-insurance",
+  "vacant-building-insurance",
+  "contractors-equipment-insurance",
+  "insulation-contractors-insurance",
+  "restoration-contractors-insurance",
+  "tool-die-mould-insurance",
+  "winery-brewery-distillery-insurance",
+  "cleaning-janitorial-insurance",
+  "freight-broker-insurance",
+]);
 
 const industryRelatedLinks: Record<string, RelatedLink[]> = {
   "contractors-insurance": [
@@ -298,6 +313,9 @@ const industryRelatedLinks: Record<string, RelatedLink[]> = {
       label: "Landscaping & Snow Removal Insurance",
       href: "/landscaping-snow-removal-insurance/",
     },
+    { label: "Contractors' Equipment", href: "/contractors-equipment-insurance/" },
+    { label: "Insulation Contractors", href: "/insulation-contractors-insurance/" },
+    { label: "Restoration Contractors", href: "/restoration-contractors-insurance/" },
   ],
   "manufacturing-insurance": [
     { label: "Commercial Insurance Hub", href: "/commercial-insurance/" },
@@ -305,18 +323,23 @@ const industryRelatedLinks: Record<string, RelatedLink[]> = {
     { label: "Business Interruption", href: "/business-interruption-insurance/" },
     { label: "Product Recall", href: "/product-recall-insurance/" },
     { label: "Cannabis Producer", href: "/cannabis-producer-insurance/" },
+    { label: "Tool, Die & Mould", href: "/tool-die-mould-insurance/" },
+    { label: "Wineries, Breweries & Distilleries", href: "/winery-brewery-distillery-insurance/" },
   ],
   "commercial-property-insurance": [
     { label: "Commercial Insurance Hub", href: "/commercial-insurance/" },
     { label: "Business Interruption", href: "/business-interruption-insurance/" },
     { label: "Equipment Breakdown", href: "/equipment-breakdown-insurance/" },
     { label: "Small Business", href: "/small-business-insurance/" },
+    { label: "Vacant Buildings", href: "/vacant-building-insurance/" },
   ],
   "restaurant-insurance": [
     { label: "Commercial Insurance Hub", href: "/commercial-insurance/" },
     { label: "Liquor Liability", href: "/liquor-liability-insurance/" },
     { label: "Business Interruption", href: "/business-interruption-insurance/" },
     { label: "Banquet Halls", href: "/banquet-hall-insurance/" },
+    { label: "Bars & Pubs", href: "/bar-pub-insurance/" },
+    { label: "Catering", href: "/catering-insurance/" },
   ],
   "professional-offices-insurance": [
     { label: "Commercial Insurance Hub", href: "/commercial-insurance/" },
